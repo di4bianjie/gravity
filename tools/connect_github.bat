@@ -4,6 +4,13 @@ rem A browser window is NOT needed; you only paste a Personal Access Token here.
 chcp 65001 >nul
 setlocal
 
+pushd "%~dp0.." >nul 2>&1
+if errorlevel 1 (
+  echo [ERROR] cannot enter the repo root. Keep this file in tools/.
+  pause
+  exit /b 1
+)
+
 set "OWNER=%~1"
 set "REPO=%~2"
 set "PEOPLE=%~3"
@@ -14,6 +21,47 @@ if "%REPO%"=="" set "REPO=gravity-lab"
 echo.
 echo Owner: %OWNER%   Repo: %REPO%
 echo.
+
+rem ---- If identity is still the placeholder, fix it BEFORE the first push ----
+set "CURNAME="
+for /f "delims=" %%i in ('git config --local --get user.name 2^>nul') do set "CURNAME=%%i"
+if "%CURNAME%"=="" goto need_identity
+if /i "%CURNAME%"=="Gravity E" goto need_identity
+goto identity_ok
+
+:need_identity
+echo [!] Commit identity is still the placeholder "Gravity E" (or not set).
+echo     A Git record exported under your real name would be EMPTY and rejected.
+echo     Let's fix it now. This only changes your local repo, nothing is pushed.
+echo.
+set "REALNAME="
+set "REALEMAIL="
+set /p "REALNAME=Your REAL name (Chinese OK): "
+set /p "REALEMAIL=Your email: "
+if "%REALNAME%"=="" goto identity_missing
+if "%REALEMAIL%"=="" goto identity_missing
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0set_real_name.ps1" -Name "%REALNAME%" -Email "%REALEMAIL%" -Role "E"
+if errorlevel 1 goto identity_fail
+set "CURNAME2="
+for /f "delims=" %%i in ('git config --local --get user.name 2^>nul') do set "CURNAME2=%%i"
+if "%CURNAME2%"=="" goto identity_fail
+if /i "%CURNAME2%"=="Gravity E" goto identity_fail
+echo.
+echo [OK] Identity is now %CURNAME2%. Remember to commit the regenerated Git record later.
+echo.
+goto identity_ok
+
+:identity_missing
+echo [ERROR] Name/email is required. Nothing was pushed.
+pause
+exit /b 1
+
+:identity_fail
+echo [ERROR] Failed to set the identity. Nothing was pushed.
+pause
+exit /b 1
+
+:identity_ok
 echo Step 1 - open this link, it pre-selects the repo permission:
 echo   https://github.com/settings/tokens/new?scopes=repo^&description=gravity-setup
 echo   Set expiration to 30 days, click Generate token, copy the ghp_ string.
@@ -28,4 +76,5 @@ echo.
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0connect_github.ps1" -Owner "%OWNER%" -Repo "%REPO%" -Collaborators "%PEOPLE%"
 
 echo.
+popd
 pause

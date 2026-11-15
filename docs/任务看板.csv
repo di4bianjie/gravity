@@ -9,7 +9,7 @@ E-07,标签冻结与归档,E,回归通过,B,他人可复建,未开始,M5,release
 E-08,中期汇报与演示脚本,E,各岗材料,C,4分钟可演,未开始,T_M-1,docs/07
 E-09,连接GitHub远端并推送,E,用户提供PAT,-,remote非空且main同步/保护生效,进行中,尽快,tools/connect_github.bat
 E-10,补齐剩余2位协作者,E,E-09,-,Collaborators共4人,未开始,尽快,脚本 -Collaborators 参数
-E-11,改掉占位提交身份并通知各岗设置,E,-,-,git config user.name 为真名,未开始,尽快,docs/09 第2节
+E-11,改掉占位提交身份并通知各岗设置,E,-,-,6条历史作者+标签tagger+导出记录均为真名,未开始,尽快,tools/set_real_name.bat / docs/11
 A-01,固件并入 firmware/,A,-,E,他人能编译通过,未开始,T_M-7,待收包
 A-02,固件改为 8000,A,B端口确认,E,串口日志显示目标地址,未开始,T_M-6,
 A-03,合法上报样例(脱敏),A,B接口,B,含完整字段,未开始,T_M-5,

@@ -26,6 +26,15 @@ evidence/
     integration-API回归-20261120.log
 ```
 
+## `git/` 目录特别说明
+
+`evidence/git/` 下的个人 Git 记录**一律由 `tools/export_git_record.bat "<真名>" <岗位码>` 现场生成**，仓库里不预置、也不要手工改：
+
+- 生成器按 `git log --author="<真名>"` 过滤，所以 `user.name` 必须是本名；
+- 仓库里原来那份署名 `Gravity E` 的占位记录已删除（那不是可提交的证据）；
+- 生成后自己开一眼：姓名一行写对、至少 3 条提交、中文不是乱码；
+- 每岗把整个 `evidence/git/` 目录放进自己的附件包，并在 `docs/02` 自查表打勾。
+
 ## 提交要求
 
 - 文本类（日志、json、csv）**必须入库**，评审要能直接读。

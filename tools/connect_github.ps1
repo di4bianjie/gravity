@@ -17,6 +17,8 @@ param(
 
 $ErrorActionPreference = "Stop"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
+$OutputEncoding = [Text.Encoding]::UTF8
 
 # ---- 定位仓库根 ----
 $root = Split-Path -Parent $PSScriptRoot
@@ -26,6 +28,13 @@ if (-not (Test-Path (Join-Path $root ".git"))) {
 }
 Set-Location $root
 Write-Host "仓库：$root`n"
+
+# 双保险：身份没改真名就不要推，否则历史里全是占位名，附件会退回来
+$who = (& git config --local --get user.name 2>$null | Out-String).Trim()
+if ([string]::IsNullOrWhiteSpace($who) -or $who -eq "Gravity E") {
+    Write-Error "提交身份还是占位（$who）。请先双击 tools\set_real_name.bat 改成真名，或在 .bat 里启动本流程。"
+    exit 1
+}
 
 # ---- 读 token（不回显、不落盘）----
 Write-Host "请粘贴 Personal Access Token（输入不会显示，也不会保存）：" -ForegroundColor Cyan
@@ -101,8 +110,12 @@ try {
     }
 
     # ---- 3. 设置 remote 并推送 ----
+    # git push / ls-remote 会把进度写到 stderr；PS 5.1 的 Stop 模式会把 native stderr
+    # 误判成致命错误，因此这一段切到 Continue，靠 $LASTEXITCODE 判断成败。
+    $ErrorActionPreference = "Continue"
     $url = "https://github.com/$Owner/$Repo.git"
-    $current = (& git remote get-url origin 2>$null | Out-String).Trim()
+    # 不用 `git remote get-url`：还没设 origin 时会往 stderr 写 "No such remote"
+    $current = (& git config --get remote.origin.url 2>$null | Out-String).Trim()
     if ([string]::IsNullOrWhiteSpace($current)) {
         & git remote add origin $url
     }
@@ -127,6 +140,9 @@ try {
     & git -c $extra push origin v0.1.0-scaffold
     if ($LASTEXITCODE -ne 0) { Write-Warning "标签推送失败（不影响代码）" }
     Write-Host "[3/5] 已推送 main 与标签 v0.1.0-scaffold" -ForegroundColor Green
+
+    # API 段恢复 Stop，让 Invoke-Gh 的失败能被外层 catch 捕获
+    $ErrorActionPreference = "Stop"
 
     # ---- 4. 核对已有协作者，补请剩下的 ----
     $existing = @(Invoke-Gh Get "/repos/$Owner/$Repo/collaborators?per_page=100")

@@ -20,6 +20,9 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+# PowerShell 5.1 默认按 GBK 解码 Git 的 UTF-8 输出，不设这两行中文会写成乱码
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
+$OutputEncoding = [Text.Encoding]::UTF8
 
 # 确认在仓库内；不在的话自动切到脚本所在的仓库根（双击 .bat 也能用）
 $ErrorActionPreference = "Continue"
@@ -38,10 +41,13 @@ if ($inside -ne "true") {
 $ErrorActionPreference = "Stop"
 
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
+& git config core.quotepath false     # 路径显示中文，不再输出 \344\273\223 这类转义
 $stamp = Get-Date -Format "yyyy-MM-dd HH:mm"
 $head = git rev-parse --short HEAD
 
-function Write-Section([string]$file, [string]$text) {
+function Write-Section([string]$file, $text) {
+    # git 命令返回字符串数组；不 join 的话 [string] 会用空格拼成一大行
+    if ($text -is [System.Array]) { $text = $text -join "`n" }
     Add-Content -Path $file -Value $text -Encoding UTF8
 }
 

@@ -1,6 +1,0 @@
-﻿
-提交前检查（Gravity E / E）  2026-11-15 13:36
-[注意] 有未提交改动：
- M tools/export_git_record.ps1 ?? evidence/env-20261115.md ?? evidence/git/
-
-[OK] 已跟踪文件中无 .env / 数据库 / 密钥 / node_modules

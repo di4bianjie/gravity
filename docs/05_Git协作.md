@@ -77,6 +77,10 @@ git push -u origin main
 
 远端已有历史时先 `clone` 并审阅，**禁止强推覆盖**。
 
+> 完整的「本地怎么搭 + 远端私有库怎么建 + 五人怎么接进来」见 `docs/09_仓库搭建手册.md`。
+> 当前仓库**还没有 `origin`**，且本地身份是占位的 `Gravity E`：每人 clone 后必须先设自己的
+> `user.name` / `user.email`，否则按真名导出的 Git 记录会是空的。
+
 ## 6 导出个人 Git 记录（附件硬性项）
 
 ```powershell

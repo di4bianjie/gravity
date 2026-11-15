@@ -4,9 +4,19 @@
 # 核对命令（仓库根目录）：
 #   sha256sum -c assets/SHA256.txt
 #
-# D-2 要核对的就是「发布件在 assets/ 里和前端里是不是同一份」：
-#   下面第 1 行与第 3 行必须完全相同。
-#   如果 C 换了模型而这里还没更新，两行就会不一样 —— 那就是「新名字配旧几何」。
+# 三处哈希的含义：
+#   第 1 行  assets/gravity_lab_v0.1.0.glb          —— 本岗归档的发布件
+#   第 2 行  assets/gravity_lab_v0.1.0.blend        —— 与发布件同版本号的 Blender 源
+#   第 3 行  web/public/models/lab/00_scene.glb     —— 前端实际装载的那份
+#
+# D-2 核对的就是第 1 行与第 3 行：必须完全相同。
+# 两行不一致 = C 换了模型而这边没更新 = 「新名字配旧几何」：点不到书架，却查不出是谁的问题。
+# 现状：第 1 行 = 第 3 行（逐字节相同）。
+#
+# 说明：.blend 是本机 Blender 5.2.1 导入同一份 GLB 后「另存为」的源文件，
+# 几何、命名、材质都取自发布件本身，没有二次建模，所以第 2 行与第 1 行不必相同
+# （容器格式不同，字节必然不同）；核对关系是「同版本、同来源」，不是哈希相等。
 
 b0fce572092c25d3941f39e126e1076f711b238c03baad110cf6d887cb4cf7d1 *assets/gravity_lab_v0.1.0.glb
+f10a398af98102214bfdbb5d4dfa3ad3d0f842787a0b26422375ae6651d25f7a *assets/gravity_lab_v0.1.0.blend
 b0fce572092c25d3941f39e126e1076f711b238c03baad110cf6d887cb4cf7d1 *web/public/models/lab/00_scene.glb

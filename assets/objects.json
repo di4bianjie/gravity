@@ -1,0 +1,190 @@
+{
+  "schema": "gravity.assets.objects/1",
+  "generated": "2026-11-15",
+  "owner": "D 官文婧",
+  "artifact": {
+    "file": "assets/gravity_lab_v0.1.0.glb",
+    "version": "v0.1.0",
+    "sha256": "b0fce572092c25d3941f39e126e1076f711b238c03baad110cf6d887cb4cf7d1",
+    "bytes": 3129332,
+    "triangles": 60114
+  },
+  "note": "节点名取自 GLB 本身（实测），不是设计稿。roomScene.js 的 getObjectByName 直接吃这些名字，改名即断链。",
+  "draft_names_rejected": {
+    "reason": "assets/README.md 草案表写过 nav_terminal / nav_desk / nav_radar，与前端实际回调不一致；前端认的是 lab_*，按草案改名会让终端、书桌、雷达三个入口全部点不动。",
+    "mapping_if_ever_renamed": {
+      "nav_terminal": "lab_terminal",
+      "nav_desk": "lab_table",
+      "nav_radar": "lab_radar"
+    },
+    "decision": "维持 lab_* 现状，正式命名以本文件为准，交 E 同步进 docs/04"
+  },
+  "entrances": [
+    {
+      "no": "01",
+      "node": "nav_bookshelf",
+      "label": "书架",
+      "page": "community"
+    },
+    {
+      "no": "02",
+      "node": "lab_terminal",
+      "label": "终端",
+      "page": "terminal"
+    },
+    {
+      "no": "03",
+      "node": "lab_table",
+      "label": "书桌",
+      "page": "profile"
+    },
+    {
+      "no": "04",
+      "node": "lab_radar",
+      "label": "学术雷达",
+      "page": "radar"
+    }
+  ],
+  "nodes": [
+    {
+      "name": "lab_radar",
+      "triangles": 13512,
+      "vertices": 13061,
+      "primitives": 8,
+      "kind": "entrance"
+    },
+    {
+      "name": "room_shell",
+      "triangles": 6016,
+      "vertices": 12288,
+      "primitives": 13,
+      "kind": "used"
+    },
+    {
+      "name": "lab_switch",
+      "triangles": 5976,
+      "vertices": 6340,
+      "primitives": 8,
+      "kind": "used"
+    },
+    {
+      "name": "nav_bookshelf",
+      "triangles": 4912,
+      "vertices": 9936,
+      "primitives": 7,
+      "kind": "entrance"
+    },
+    {
+      "name": "nav_sign",
+      "triangles": 3788,
+      "vertices": 3442,
+      "primitives": 3,
+      "kind": "used"
+    },
+    {
+      "name": "lamp",
+      "triangles": 3656,
+      "vertices": 3683,
+      "primitives": 6,
+      "kind": "decor"
+    },
+    {
+      "name": "plant",
+      "triangles": 3596,
+      "vertices": 3554,
+      "primitives": 3,
+      "kind": "decor"
+    },
+    {
+      "name": "lab_table",
+      "triangles": 2776,
+      "vertices": 4936,
+      "primitives": 5,
+      "kind": "entrance"
+    },
+    {
+      "name": "tape",
+      "triangles": 2696,
+      "vertices": 3606,
+      "primitives": 12,
+      "kind": "decor"
+    },
+    {
+      "name": "mug",
+      "triangles": 2464,
+      "vertices": 2452,
+      "primitives": 2,
+      "kind": "decor"
+    },
+    {
+      "name": "chair",
+      "triangles": 1692,
+      "vertices": 3456,
+      "primitives": 2,
+      "kind": "used"
+    },
+    {
+      "name": "books",
+      "triangles": 1476,
+      "vertices": 1804,
+      "primitives": 6,
+      "kind": "decor"
+    },
+    {
+      "name": "pendant",
+      "triangles": 1340,
+      "vertices": 1334,
+      "primitives": 4,
+      "kind": "used"
+    },
+    {
+      "name": "boxes",
+      "triangles": 1164,
+      "vertices": 2376,
+      "primitives": 2,
+      "kind": "decor"
+    },
+    {
+      "name": "cart",
+      "triangles": 1136,
+      "vertices": 1888,
+      "primitives": 4,
+      "kind": "decor"
+    },
+    {
+      "name": "wall_decor",
+      "triangles": 1012,
+      "vertices": 2064,
+      "primitives": 3,
+      "kind": "decor"
+    },
+    {
+      "name": "lab_terminal",
+      "triangles": 944,
+      "vertices": 1928,
+      "primitives": 5,
+      "kind": "entrance"
+    },
+    {
+      "name": "papers",
+      "triangles": 828,
+      "vertices": 832,
+      "primitives": 4,
+      "kind": "decor"
+    },
+    {
+      "name": "frame",
+      "triangles": 566,
+      "vertices": 1156,
+      "primitives": 2,
+      "kind": "decor"
+    },
+    {
+      "name": "rug",
+      "triangles": 564,
+      "vertices": 1102,
+      "primitives": 2,
+      "kind": "decor"
+    }
+  ]
+}

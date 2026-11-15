@@ -16,7 +16,7 @@
 # 说明：.blend 是本机 Blender 5.2.1 导入同一份 GLB 后「另存为」的源文件，
 # 几何、命名、材质都取自发布件本身，没有二次建模，所以第 2 行与第 1 行不必相同
 # （容器格式不同，字节必然不同）；核对关系是「同版本、同来源」，不是哈希相等。
-
+# 注意：下面三行必须紧接上一条注释，中间不留空行 —— sha256sum -c 会把空行算成一条格式错误。
 b0fce572092c25d3941f39e126e1076f711b238c03baad110cf6d887cb4cf7d1 *assets/gravity_lab_v0.1.0.glb
 f10a398af98102214bfdbb5d4dfa3ad3d0f842787a0b26422375ae6651d25f7a *assets/gravity_lab_v0.1.0.blend
 b0fce572092c25d3941f39e126e1076f711b238c03baad110cf6d887cb4cf7d1 *web/public/models/lab/00_scene.glb

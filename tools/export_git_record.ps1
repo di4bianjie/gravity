@@ -1,4 +1,4 @@
-# Gravity · 个人 Git 记录导出（附件硬性项）
+﻿# Gravity · 个人 Git 记录导出（附件硬性项）
 #
 # 用法（在仓库根目录）：
 #   .\tools\export_git_record.ps1 -Name "张三" -Role "B"
@@ -21,12 +21,21 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-# 确认在仓库内
-$inside = git rev-parse --is-inside-work-tree 2>$null
+# 确认在仓库内；不在的话自动切到脚本所在的仓库根（双击 .bat 也能用）
+$ErrorActionPreference = "Continue"
+$inside = (& git rev-parse --is-inside-work-tree 2>$null | Out-String).Trim()
 if ($inside -ne "true") {
-    Write-Error "当前目录不是 Git 仓库，请先 cd 到仓库根目录。"
-    exit 1
+    $candidate = Split-Path -Parent $PSScriptRoot
+    if (Test-Path (Join-Path $candidate ".git")) {
+        Set-Location $candidate
+        Write-Host "已切换到仓库根：$candidate"
+    }
+    else {
+        Write-Error "当前目录不是 Git 仓库，也没在脚本上一级找到 .git。请把本脚本放在仓库的 tools/ 下。"
+        exit 1
+    }
 }
+$ErrorActionPreference = "Stop"
 
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 $stamp = Get-Date -Format "yyyy-MM-dd HH:mm"
@@ -107,7 +116,7 @@ if ([string]::IsNullOrWhiteSpace($status)) {
 }
 else {
     Write-Section $checkFile "[注意] 有未提交改动："
-    Write-Section $checkFile $status
+    Write-Section $checkFile ($status -join "`n")
 }
 
 $tracked = git ls-files

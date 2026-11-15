@@ -4,13 +4,13 @@
 # token 只在内存里，不写 .git/config、不写文件、不进日志。
 #
 # 用法（双击 connect_github.bat 即可）：
-#   .\tools\connect_github.ps1 -Owner zhiyuanqing -Repo gravity-lab -Collaborators "user3,user4,user5"
+#   .\tools\connect_github.ps1 -Owner zhiyuanqing -Repo gravity -Collaborators "user3,user4"
 #
-# 参数都可省略：Owner 默认 zhiyuanqing，Repo 默认 gravity-lab，协作者留空表示今天不邀请。
+# 参数都可省略：Owner 默认 zhiyuanqing，Repo 默认 gravity（实际私有库名），协作者留空表示今天不邀请。
 
 param(
     [string]$Owner = "zhiyuanqing",
-    [string]$Repo = "gravity-lab",
+    [string]$Repo = "gravity",
     [string]$Collaborators = "",
     [string]$GitName = ""
 )
@@ -125,9 +125,28 @@ try {
     }
     Write-Host "[3/5] remote = $url（地址里不含 token）"
 
-    # 远端若已有别人的历史，先停下，绝不强推
-    $extra = "http.extraheader=AUTHORIZATION: bearer $token"
-    $refs = (& git -c $extra ls-remote origin 2>$null | Out-String).Trim()
+    # git 的 smart HTTP 只认 Basic（用户名任意 + token 当密码）；Bearer 只对 REST API 有效。
+    # 同时显式禁用 credential.helper：Windows 的 Git Credential Manager 会另塞一份凭据，
+    # 与 extraheader 里的 Authorization 冲突，GitHub 会回 "remote: invalid credentials"。
+    # 本机 PortableGit 的 system 级 gitconfig 写死了 credential.helper=manager，
+    # 用 -c 追加空值未必压得住，故让本次进程直接忽略 system 配置；
+    # GCM_INTERACTIVE=Never 保证万一残留也不会弹浏览器把窗口挂死。
+    $env:GIT_CONFIG_NOSYSTEM = "1"
+    $env:GCM_INTERACTIVE = "Never"
+    $basic = [Convert]::ToBase64String(
+        [Text.Encoding]::ASCII.GetBytes("x-access-token:$token"))
+    $gitAuth = @(
+        "-c", "credential.helper=",
+        "-c", "http.extraheader=AUTHORIZATION: basic $basic"
+    )
+    $helpers = (& git config --get-all credential.helper 2>$null | Out-String).Trim()
+    if ($helpers) { Write-Warning "仍有凭据管理器：$helpers（可能干扰推送）" }
+
+    # 先探远端：必须看退出码。认证失败时输出同样是空的，不能误判成「空库」继续推。
+    $refs = (& git @gitAuth ls-remote origin 2>$null | Out-String).Trim()
+    if ($LASTEXITCODE -ne 0) {
+        throw "读取远端失败（认证或网络）。token 需勾 repo 权限且未过期；若仍失败请检查网络/代理。"
+    }
     if (-not [string]::IsNullOrWhiteSpace($refs)) {
         Write-Warning "远端不是空库，已有提交。为避免覆盖他人历史，脚本停止推送。"
         Write-Warning "请先人工审阅：git fetch origin → git log origin/main，再决定 merge 或 rebase。"
@@ -135,9 +154,9 @@ try {
         return
     }
 
-    & git -c $extra push -u origin main
+    & git @gitAuth push -u origin main
     if ($LASTEXITCODE -ne 0) { throw "推送 main 失败" }
-    & git -c $extra push origin v0.1.0-scaffold
+    & git @gitAuth push origin v0.1.0-scaffold
     if ($LASTEXITCODE -ne 0) { Write-Warning "标签推送失败（不影响代码）" }
     Write-Host "[3/5] 已推送 main 与标签 v0.1.0-scaffold" -ForegroundColor Green
 
@@ -203,9 +222,9 @@ try {
     & git remote -v
     & git log --oneline --decorate -1
     Write-Host "`n下一步：让每人在自己电脑上 clone，并设自己的 git config user.name / user.email。"
-    if ($GitName -ne "") {
-        & git config user.name $GitName
-        Write-Host "本地提交身份已设为 $GitName（历史提交不受影响）"
+    $finalName = (& git config --local --get user.name 2>$null | Out-String).Trim()
+    if ($finalName -and $finalName -ne "Gravity E") {
+        Write-Host "本地提交身份：$finalName（历史提交已一并改为真名）"
     }
     else {
         Write-Warning "本地身份仍是占位的 Gravity E。请执行：git config user.name `"你的真名`""
@@ -213,7 +232,7 @@ try {
 }
 catch {
     Write-Error "出错了：$($_.Exception.Message)"
-    Write-Host "常见原因：token 权限不够（需勾 repo）、token 过期、仓库名重复、网络波动。"
+    Write-Host "排查顺序：① token 是否勾了 repo 且未过期 ② 网络/代理是否正常 ③ 远端已有他人提交时脚本会主动停下（不是失败）"
     exit 1
 }
 finally {

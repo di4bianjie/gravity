@@ -1,0 +1,178 @@
+﻿
+Gravity 个人 Git 记录
+=====================
+姓名：刘慧
+岗位：E
+仓库：C:/Users/ASUS/WorkBuddy/2026-11-15-13-27-42/Gravity
+当前 HEAD：825298e
+导出时间：2026-11-15 14:54
+
+825298e|2026-11-15 14:32| (HEAD -> main)|docs: 把已实测的 Git Bash 路径列为首选，补双击失败时的回退提示
+4	2	docs/09_仓库搭建手册.md
+2	2	docs/10_队员接入通知_可直接转发.md
+4	4	docs/11_实名与账号登记.md
+2	0	tools/connect_github.bat
+
+f71ef47|2026-11-15 14:30||feat(tools): 真名改写脚本与队员接入通知，修导出记录乱码
+3	0	README.md
+1	1	docs/00_项目进度.md
+5	3	docs/02_附件整合清单.md
+6	3	docs/08_通知_各岗提交要求.md
+299	237	docs/09_仓库搭建手册.md
+89	0	docs/10_队员接入通知_可直接转发.md
+131	0	docs/11_实名与账号登记.md
+6	0	docs/12_成员账号对照表.csv
+1	1	docs/任务看板.csv
+9	0	evidence/README.md
+0	13	evidence/git/E_Git记录.txt
+0	2	evidence/git/E_PR清单.csv
+0	6	evidence/git/E_提交前检查.txt
+0	12	evidence/git/E_贡献统计.txt
+0	7	evidence/git/Git记录_团队图.txt
+49	0	tools/connect_github.bat
+17	1	tools/connect_github.ps1
+7	1	tools/export_git_record.ps1
+43	0	tools/set_real_name.bat
+149	0	tools/set_real_name.ps1
+131	0	tools/set_real_name.sh
+
+7dd987f|2026-11-15 13:54||docs: 增加 token 生成直达链接，脚本启动即提示
+6	5	docs/09_仓库搭建手册.md
+9	4	tools/connect_github.bat
+
+6b4d288|2026-11-15 13:54||feat(tools): 一键连接 GitHub（认库/推送/补邀请/保护 main）
+4	1	docs/00_项目进度.md
+9	0	docs/08_通知_各岗提交要求.md
+51	4	docs/09_仓库搭建手册.md
+3	0	docs/任务看板.csv
+26	0	tools/connect_github.bat
+207	0	tools/connect_github.ps1
+
+ba4f89b|2026-11-15 13:44||docs: 增加仓库搭建手册（本地复现/远端建库/五人接入/报错对照）
+4	1	README.md
+2	0	docs/00_项目进度.md
+4	0	docs/05_Git协作.md
+189	0	docs/09_仓库搭建手册.md
+
+c5bbaa6|2026-11-15 13:38||docs: 增加中期检查看板（状态与 CSV 一致，可直接投屏/打印）
+204	0	docs/看板.html
+
+779f020|2026-11-15 13:37||feat(tools): 导出脚本适配 Windows 执行策略与编码，补各岗提交通知
+70	68	docs/00_项目进度.md
+70	0	docs/08_通知_各岗提交要求.md
+25	0	evidence/env-20261115.md
+13	0	evidence/git/E_Git记录.txt
+2	0	evidence/git/E_PR清单.csv
+6	0	evidence/git/E_提交前检查.txt
+12	0	evidence/git/E_贡献统计.txt
+7	0	evidence/git/Git记录_团队图.txt
+22	0	tools/export_git_record.bat
+148	139	tools/export_git_record.ps1
+
+2900100|2026-11-15 13:35| (tag: v0.1.0-scaffold)|chore: 初始化 Gravity 主仓库（阶段0 架构边界与目录归属）
+26	0	.github/pull_request_template.md
+87	0	.github/workflows/software-lab.yml
+51	0	.gitignore
+75	0	README.md
+32	0	assets/README.md
+32	0	backend/README.md
+68	0	docs/00_项目进度.md
+118	0	docs/01_任务分工与里程碑.md
+116	0	docs/02_附件整合清单.md
+122	0	docs/03_情况申报.md
+110	0	docs/04_接口契约.md
+108	0	docs/05_Git协作.md
+97	0	docs/06_目录与环境.md
+110	0	docs/07_部署与发布.md
+-	-	docs/reference/Gravity_岗位06_系统架构工程协作与系统集成执行手册.pdf
+-	-	docs/reference/Gravity_总项目策划教材_V2.0.0.pdf
+36	0	docs/任务看板.csv
+10	0	docs/阶段验收.csv
+8	0	docs/附件总目录.csv
+56	0	docs/项目记录.md
+44	0	evidence/README.md
+38	0	firmware/README.md
+48	0	integration/README.md
+204	0	integration/doctor.py
+111	0	integration/git_drill.py
+210	0	integration/run.py
+139	0	tools/export_git_record.ps1
+89	0	tools/export_git_record.sh
+89	0	tools/serve_web.py
+12	0	web/.env.example
+8	0	web/.gitignore
+351	0	web/README.md
+18	0	web/index.html
+899	0	web/package-lock.json
+22	0	web/package.json
+7	0	web/public/favicon.svg
+-	-	web/public/models/lab/00_scene.glb
+656	0	web/src/App.jsx
+125	0	web/src/Common.jsx
+308	0	web/src/MiniPanel.jsx
+94	0	web/src/SceneHost.jsx
+113	0	web/src/api/contract.js
+9	0	web/src/api/errors.js
+86	0	web/src/api/http.js
+57	0	web/src/api/liveApi.js
+296	0	web/src/api/mockApi.js
+289	0	web/src/auth/Auth.jsx
+287	0	web/src/auth/auth.css
+330	0	web/src/auth/auth.js
+60	0	web/src/auth/session.js
+1806	0	web/src/desk/desk.css
+865	0	web/src/desk/sections.jsx
+283	0	web/src/desk/store.js
+64	0	web/src/hooks.js
+11	0	web/src/integrations/d-scene.js
+180	0	web/src/interest/Chat.jsx
+445	0	web/src/interest/Friends.jsx
+363	0	web/src/interest/InterestRadar.jsx
+74	0	web/src/interest/NearAlert.jsx
+108	0	web/src/interest/Onboard.jsx
+161	0	web/src/interest/Preferences.jsx
+63	0	web/src/interest/PreferencesPage.jsx
+96	0	web/src/interest/TagRadar.jsx
+329	0	web/src/interest/TagSetting.jsx
+155	0	web/src/interest/bluetooth.js
+1891	0	web/src/interest/interest.css
+415	0	web/src/interest/social.js
+492	0	web/src/interest/tags.js
+19	0	web/src/main.jsx
+94	0	web/src/nav/routes.js
+402	0	web/src/onboarding/Guide.jsx
+228	0	web/src/onboarding/Intro.jsx
+122	0	web/src/onboarding/Loading.jsx
+39	0	web/src/onboarding/Offer.jsx
+192	0	web/src/onboarding/copy.js
+254	0	web/src/pages/Community.jsx
+405	0	web/src/pages/Lab.jsx
+858	0	web/src/pages/Profile.jsx
+389	0	web/src/pages/Radar.jsx
+131	0	web/src/pages/Terminal.jsx
+64	0	web/src/polling.js
+3771	0	web/src/style.css
+93	0	web/src/three/ambientMode.js
+133	0	web/src/three/deskLamp.js
+268	0	web/src/three/extras.config.js
+168	0	web/src/three/lampControl.js
+78	0	web/src/three/lib.js
+324	0	web/src/three/plaqueMotion.js
+206	0	web/src/three/radarMotion.js
+371	0	web/src/three/radarScene.js
+1156	0	web/src/three/roomScene.js
+195	0	web/src/three/sceneTweaks.js
+360	0	web/src/three/textures.js
+25	0	web/src/useRadar.js
+33	0	web/src/utils.js
+52	0	web/vite.config.js
+-	-	web/截图/01_首页_实验室.png
+-	-	web/截图/02_器物01_书架.png
+-	-	web/截图/03_器物02_终端.png
+-	-	web/截图/04_器物03_书桌.png
+-	-	web/截图/05_器物04_雷达.png
+118	0	web/数据来源.txt
+144	0	web/说明.txt
+
+----
+提交总数：8

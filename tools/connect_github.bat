@@ -16,7 +16,7 @@ set "REPO=%~2"
 set "PEOPLE=%~3"
 
 if "%OWNER%"=="" set "OWNER=zhiyuanqing"
-if "%REPO%"=="" set "REPO=gravity-lab"
+if "%REPO%"=="" set "REPO=gravity"
 
 echo.
 echo Owner: %OWNER%   Repo: %REPO%
@@ -72,7 +72,7 @@ echo Step 2 - paste it below. It is NOT shown, NOT saved,
 echo   and is only sent to github.com.
 echo.
 echo Optional: pass extra collaborators as 3rd argument, e.g.
-echo   connect_github.bat zhiyuanqing gravity-lab user3,user4
+echo   connect_github.bat zhiyuanqing gravity user3,user4
 echo.
 
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0connect_github.ps1" -Owner "%OWNER%" -Repo "%REPO%" -Collaborators "%PEOPLE%"

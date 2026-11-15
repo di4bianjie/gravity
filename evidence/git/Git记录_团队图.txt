@@ -1,0 +1,14 @@
+﻿
+Gravity 全队提交图   导出时间：2026-11-15 14:54
+
+* 825298e (HEAD -> main) docs: 把已实测的 Git Bash 路径列为首选，补双击失败时的回退提示
+* f71ef47 feat(tools): 真名改写脚本与队员接入通知，修导出记录乱码
+* 7dd987f docs: 增加 token 生成直达链接，脚本启动即提示
+* 6b4d288 feat(tools): 一键连接 GitHub（认库/推送/补邀请/保护 main）
+* ba4f89b docs: 增加仓库搭建手册（本地复现/远端建库/五人接入/报错对照）
+* c5bbaa6 docs: 增加中期检查看板（状态与 CSV 一致，可直接投屏/打印）
+* 779f020 feat(tools): 导出脚本适配 Windows 执行策略与编码，补各岗提交通知
+* 2900100 (tag: v0.1.0-scaffold) chore: 初始化 Gravity 主仓库（阶段0 架构边界与目录归属）
+
+[标签]
+v0.1.0-scaffold 阶段0 冻结版：仓库骨架 + 文档基线 + 前端并入

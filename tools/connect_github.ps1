@@ -1,0 +1,207 @@
+﻿# Gravity · 一键连接 GitHub
+#
+# 做五件事：验证 token → 没有私有库就建一个 → 推送 main 与标签 → 邀请协作者 → 保护 main
+# token 只在内存里，不写 .git/config、不写文件、不进日志。
+#
+# 用法（双击 connect_github.bat 即可）：
+#   .\tools\connect_github.ps1 -Owner zhiyuanqing -Repo gravity-lab -Collaborators "user3,user4,user5"
+#
+# 参数都可省略：Owner 默认 zhiyuanqing，Repo 默认 gravity-lab，协作者留空表示今天不邀请。
+
+param(
+    [string]$Owner = "zhiyuanqing",
+    [string]$Repo = "gravity-lab",
+    [string]$Collaborators = "",
+    [string]$GitName = ""
+)
+
+$ErrorActionPreference = "Stop"
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+
+# ---- 定位仓库根 ----
+$root = Split-Path -Parent $PSScriptRoot
+if (-not (Test-Path (Join-Path $root ".git"))) {
+    Write-Error "没在 $root 找到 .git，请把脚本放在仓库的 tools/ 下。"
+    exit 1
+}
+Set-Location $root
+Write-Host "仓库：$root`n"
+
+# ---- 读 token（不回显、不落盘）----
+Write-Host "请粘贴 Personal Access Token（输入不会显示，也不会保存）：" -ForegroundColor Cyan
+$secure = Read-Host -AsSecureString
+$token = [Runtime.InteropServices.Marshal]::PtrToStringAuto(
+    [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure))
+if ([string]::IsNullOrWhiteSpace($token)) {
+    Write-Error "没有读到 token，已取消。"
+    exit 1
+}
+
+$headers = @{
+    Authorization = "Bearer $token"
+    Accept = "application/vnd.github+json"
+    "X-GitHub-Api-Version" = "2022-11-28"
+    "User-Agent" = "gravity-e-setup"
+}
+$api = "https://api.github.com"
+
+function Invoke-Gh {
+    param([string]$Method, [string]$Path, $Body = $null)
+    $params = @{ Method = $Method; Uri = "$api$Path"; Headers = $headers;
+                 ContentType = "application/json" }
+    if ($null -ne $Body) { $params.Body = ($Body | ConvertTo-Json -Depth 6) }
+    return Invoke-RestMethod @params
+}
+
+try {
+    # ---- 1. 验证 token ----
+    $me = Invoke-Gh Get "/user"
+    Write-Host "[1/5] 已登录为 $($me.login)" -ForegroundColor Green
+    if ($Owner -eq "zhiyuanqing" -and $me.login -ne "zhiyuanqing") {
+        Write-Warning "token 属于 $($me.login)，但 Owner 写的是 $Owner。如不对请用 -Owner 指定。"
+    }
+
+    # ---- 2. 找出已有仓库（含私有），找不到才新建 ----
+    $all = @(Invoke-Gh Get "/user/repos?per_page=100&affiliation=owner")
+    $chosen = $null
+    $exact = @($all | Where-Object { $_.name -eq $Repo })
+    if ($exact.Count -ge 1) {
+        $chosen = $exact[0]
+    }
+    elseif ($all.Count -eq 1) {
+        $chosen = $all[0]
+        Write-Host "只找到一个仓库 $($chosen.full_name)，自动采用（默认名 $Repo 与实际不同）"
+    }
+    elseif ($all.Count -gt 1) {
+        Write-Host "账号下有多个仓库，请选一个："
+        for ($i = 0; $i -lt $all.Count; $i++) {
+            $vis = if ($all[$i].private) { "私有" } else { "公开" }
+            Write-Host ("  {0}. {1} ({2})" -f ($i + 1), $all[$i].full_name, $vis)
+        }
+        $pick = Read-Host "输入序号（直接回车则新建 $Repo）"
+        if ($pick -match '^\d+$' -and [int]$pick -ge 1 -and [int]$pick -le $all.Count) {
+            $chosen = $all[[int]$pick - 1]
+        }
+    }
+
+    if ($null -eq $chosen) {
+        $chosen = Invoke-Gh Post "/user/repos" @{
+            name = $Repo
+            private = $true
+            auto_init = $false
+            description = "Gravity · 学术引力实验室 | 东南大学新生团队 | AI 创客大赛"
+        }
+        Write-Host "[2/5] 已新建私有空库 $($chosen.full_name)" -ForegroundColor Green
+    }
+    else {
+        $Repo = $chosen.name
+        $Owner = $chosen.owner.login
+        $vis = if ($chosen.private) { "私有" } else { "公开" }
+        Write-Host "[2/5] 沿用已有仓库 $($chosen.full_name)（$vis），不覆盖任何内容" -ForegroundColor Green
+    }
+
+    # ---- 3. 设置 remote 并推送 ----
+    $url = "https://github.com/$Owner/$Repo.git"
+    $current = (& git remote get-url origin 2>$null | Out-String).Trim()
+    if ([string]::IsNullOrWhiteSpace($current)) {
+        & git remote add origin $url
+    }
+    elseif ($current -ne $url) {
+        Write-Host "原 remote 为 $current，改为 $url"
+        & git remote set-url origin $url
+    }
+    Write-Host "[3/5] remote = $url（地址里不含 token）"
+
+    # 远端若已有别人的历史，先停下，绝不强推
+    $extra = "http.extraheader=AUTHORIZATION: bearer $token"
+    $refs = (& git -c $extra ls-remote origin 2>$null | Out-String).Trim()
+    if (-not [string]::IsNullOrWhiteSpace($refs)) {
+        Write-Warning "远端不是空库，已有提交。为避免覆盖他人历史，脚本停止推送。"
+        Write-Warning "请先人工审阅：git fetch origin → git log origin/main，再决定 merge 或 rebase。"
+        Write-Host "`n远端内容：`n$refs"
+        return
+    }
+
+    & git -c $extra push -u origin main
+    if ($LASTEXITCODE -ne 0) { throw "推送 main 失败" }
+    & git -c $extra push origin v0.1.0-scaffold
+    if ($LASTEXITCODE -ne 0) { Write-Warning "标签推送失败（不影响代码）" }
+    Write-Host "[3/5] 已推送 main 与标签 v0.1.0-scaffold" -ForegroundColor Green
+
+    # ---- 4. 核对已有协作者，补请剩下的 ----
+    $existing = @(Invoke-Gh Get "/repos/$Owner/$Repo/collaborators?per_page=100")
+    $names = @($existing | ForEach-Object { $_.login })
+    Write-Host "    已有协作者 $($names.Count) 人：$($names -join ', ')"
+    $teamSize = 4    # A/B/C/D 四位同学；E 本人是仓库主，不用邀请自己
+    $left = $teamSize - $names.Count
+    if ($left -gt 0) {
+        Write-Host "    按五人团队还差 $left 人（把用户名用 -Collaborators 传进来会自动邀请）"
+    }
+    else {
+        Write-Host "    四位同学都齐了"
+    }
+
+    $people = @($Collaborators.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne "" })
+    $todo = @($people | Where-Object { $names -notcontains $_ })
+    if ($todo.Count -eq 0) {
+        Write-Host "[4/5] 没有需要新邀请的人" -ForegroundColor Green
+    }
+    else {
+        foreach ($u in $todo) {
+            try {
+                $null = Invoke-Gh Put "/repos/$Owner/$Repo/collaborators/$u" @{ permission = "push" }
+                Write-Host "  已邀请 $u"
+            }
+            catch {
+                Write-Warning "邀请 $u 失败：$($_.Exception.Message)。请到 Settings → Collaborators 手动加。"
+            }
+        }
+        Write-Host "[4/5] 协作者处理完毕" -ForegroundColor Green
+    }
+
+    # ---- 5. 保护 main ----
+    $protection = @{
+        required_status_checks = $null
+        enforce_admins = $false
+        required_pull_request_reviews = @{
+            required_approving_review_count = 1
+            dismiss_stale_reviews = $true
+        }
+        restrictions = $null
+        required_linear_history = $false
+        allow_force_pushes = $false
+        allow_deletions = $false
+    }
+    try {
+        $null = Invoke-Gh Put "/repos/$Owner/$Repo/branches/main/protection" $protection
+        Write-Host "[5/5] main 已保护：必须 PR + 1 人复核，禁止强推" -ForegroundColor Green
+    }
+    catch {
+        Write-Warning "自动设保护失败（免费私有库常见 403）：$($_.Exception.Message)"
+        Write-Warning "手动做：Settings → Branches → Add rule → 勾 Require a pull request + 1 approval"
+        Write-Warning "若账号不支持保护，由 E 按 docs/05 的清单人工审核并记在 docs/项目记录.md。"
+    }
+
+    # ---- 收尾 ----
+    Write-Host "`n完成。当前状态：" -ForegroundColor Cyan
+    & git remote -v
+    & git log --oneline --decorate -1
+    Write-Host "`n下一步：让每人在自己电脑上 clone，并设自己的 git config user.name / user.email。"
+    if ($GitName -ne "") {
+        & git config user.name $GitName
+        Write-Host "本地提交身份已设为 $GitName（历史提交不受影响）"
+    }
+    else {
+        Write-Warning "本地身份仍是占位的 Gravity E。请执行：git config user.name `"你的真名`""
+    }
+}
+catch {
+    Write-Error "出错了：$($_.Exception.Message)"
+    Write-Host "常见原因：token 权限不够（需勾 repo）、token 过期、仓库名重复、网络波动。"
+    exit 1
+}
+finally {
+    $token = $null
+    $secure = $null
+    [GC]::Collect()
+}

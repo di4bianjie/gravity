@@ -1,9 +1,8 @@
 ﻿岗位,真实姓名,GitHub用户名,注册邮箱,邀请状态,身份已设,首次提交日期,备注
-A,待填,待填,选填,待确认,否,待填,firmware/
-B,待填,待填,选填,待确认,否,待填,backend/
-C,待填,待填,选填,待确认,否,待填,web/
-D,待填,待填,选填,待确认,否,待填,assets/
+A,朱墨涵,zhumohan632-rgb,待本人确认,待邀请,否,待填,firmware/；2026-11-15 收齐账号
+B,刘昊昱,haoyuliu109,待本人确认,待邀请,否,待填,backend/；与旧记录 LiuHaoyu_LITTLEFOX 不一致；须本人确认后撤销错的邀请
+C,练晓莹,2641215315-hub,待本人确认,待邀请,否,待填,web/；请确认这是 GitHub @用户名而非邮箱前缀或昵称
+D,官文婧,davidggg314,待本人确认,待接受(Pending Invite),否,待填,assets/；已有邀请；本人点 Accept 即可；不要重复邀请
 E,刘慧,zhiyuanqing,3089104645@qq.com,仓库主-无需邀请,是,2026-11-15,docs/ integration/ evidence/；历史提交已改真名
-待确认,待填,Vertin,选填,已接受,否,待填,2026-11-15 Settings-Collaborators 截图；岗位待本人确认
-待确认,待填,davidggg314,选填,待接受(Pending Invite),否,待填,需本人去邮箱点 Accept invitation（7天内有效）
-待确认,待填,LiuHaoyu_LITTLEFOX,选填,待接受(Pending Invite),否,待填,需本人去邮箱点 Accept invitation（7天内有效）
+待确认,待填,Vertin,待本人确认,已接受,否,待填,2026-11-15 截图；不在 A/B/C/D 名单内；需确认是谁；疑似旧号或第五人
+待确认,待填,LiuHaoyu_LITTLEFOX,待本人确认,待接受(Pending Invite),否,待填,疑似 B 的旧号；与本次 haoyuliu109 冲突；确认后撤销此邀请

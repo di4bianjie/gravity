@@ -2,16 +2,21 @@
 #
 # 做五件事：验证 token → 没有私有库就建一个 → 推送 main 与标签 → 邀请协作者 → 保护 main
 # token 只在内存里，不写 .git/config、不写文件、不进日志。
+# 【v5】token 必须同时有 repo 和 workflow 两个 scope：仓库含 .github/workflows/software-lab.yml，
+#       只勾 repo 会被服务端拒绝推送（2026-11-15 实测）。网址见 .bat 打印的链接。
 #
-# 用法（双击 connect_github.bat 即可）：
-#   .\tools\connect_github.ps1 -Owner zhiyuanqing -Repo gravity -Collaborators "user3,user4"
+# 用法（直接双击桌面 Gravity_一键推送.bat 或 tools\connect_github.bat 即可）：
+#   .\tools\connect_github.ps1 -Owner zhiyuanqing -Repo gravity
 #
-# 参数都可省略：Owner 默认 zhiyuanqing，Repo 默认 gravity（实际私有库名），协作者留空表示今天不邀请。
+# 参数都可省略：Owner 默认 zhiyuanqing，Repo 默认 gravity（实际私有库名）；
+# Collaborators 默认已带 A/B/C/D 四位同学账号，需要换名单才显式传入（逗号分隔）。
 
 param(
     [string]$Owner = "zhiyuanqing",
     [string]$Repo = "gravity",
-    [string]$Collaborators = "",
+    # A/B/C/D 四位同学 2026-11-15 报上来的账号，双击即可自动补邀请。
+    # 脚本只加人、不删人；名单外的账号会打印出来提醒人工核对。
+    [string]$Collaborators = "zhumohan632-rgb,haoyuliu109,2641215315-hub,davidggg314",
     [string]$GitName = ""
 )
 
@@ -30,10 +35,11 @@ Set-Location $root
 
 # 版本横幅：旧脚本没有这几行。跑起来先看到它，就不会误执行旧副本。
 Write-Host "============================================================" -ForegroundColor Cyan
-Write-Host " Gravity · GitHub 连接脚本 v4（去掉多余的空库阻断 / 2026-11-15）" -ForegroundColor Cyan
+Write-Host " Gravity · GitHub 连接脚本 v5（repo+workflow 权限 / 默认带 4 位队员 / 2026-11-15）" -ForegroundColor Cyan
 Write-Host " 脚本路径：$PSCommandPath" -ForegroundColor Cyan
 Write-Host "============================================================" -ForegroundColor Cyan
 Write-Host "仓库：$root`n"
+Write-Host "Token 必须勾选 repo 和 workflow 两项（仓库含 .github/workflows/）。`n" -ForegroundColor Yellow
 
 # 双保险：身份没改真名就不要推，否则历史里全是占位名，附件会退回来
 $who = (& git config --local --get user.name 2>$null | Out-String).Trim()
@@ -77,11 +83,22 @@ try {
         $scope = [string]$probe.Headers["X-OAuth-Scopes"]
     }
     catch { $scope = "" }
-    $shownScope = if ($scope) { $scope } else { "(响应头无 scopes，按普通 PAT 继续)" }
+    $shownScope = if ($scope) { $scope } else { "(响应头无 scopes，无法提前校验)" }
     Write-Host "[1/5] 已登录为 $($me.login)；token 权限：$shownScope" -ForegroundColor Green
     if ($scope -and $scope -notmatch "repo") {
         Write-Error "这把 token 没有 repo 权限，推代码必然失败。请重新生成并勾选 repo 后重跑。"
         exit 1
+    }
+    # 【2026-11-15 实测】只勾 repo 会被服务端拒绝：仓库含 .github/workflows/software-lab.yml，
+    # 改工作流文件必须额外要 workflow scope，报错是
+    # "refusing to allow a Personal Access Token to create or update workflow ... without 'workflow' scope"。
+    # 提前在这里拦下，免得三条推送路线白跑一遍才看到原因。
+    if ($scope -and $scope -notmatch "workflow") {
+        Write-Error "token 缺少 workflow 权限：本仓库含 .github/workflows/software-lab.yml，GitHub 会拒绝推送。请打开 https://github.com/settings/tokens/new?scopes=repo,workflow&description=gravity-setup 重新生成（勾 repo + workflow 两项），再重跑本脚本。"
+        exit 1
+    }
+    if (-not $scope) {
+        Write-Warning "没读到 scopes 响应头。若后面报 'without workflow scope'，请按上面的网址重新生成 token。"
     }
     if ($Owner -eq "zhiyuanqing" -and $me.login -ne "zhiyuanqing") {
         Write-Warning "token 属于 $($me.login)，但 Owner 写的是 $Owner。如不对请用 -Owner 指定。"
@@ -262,7 +279,14 @@ try {
             $item = Get-Variable -Name $v -ErrorAction SilentlyContinue
             if ($item -and $item.Value.Text) { $errText += $item.Value.Text + "`n" }
         }
-        if ($errText -match "fetch first|non-fast-forward|rejected") {
+        # 顺序很重要：workflow scope 拒绝也含 "remote rejected"，必须放在非快进判断之前，
+        # 否则会被误报成「远端已有提交」，把人引去 fetch / merge。
+        if ($errText -match "without 'workflow' scope|workflow.*scope") {
+            Write-Warning "[3/5] token 缺少 workflow 权限：仓库含 .github/workflows/software-lab.yml。"
+            Write-Warning "请打开 https://github.com/settings/tokens/new?scopes=repo,workflow&description=gravity-setup"
+            Write-Warning "重新生成一把（勾 repo + workflow 两项，30 天）后重跑。这是权限问题，不是网络或认证失败。"
+        }
+        elseif ($errText -match "fetch first|non-fast-forward") {
             Write-Warning "[3/5] 远端有本地没有的提交，被 Git 的非快进保护挡下（保护生效，不是认证失败）。"
             Write-Warning "多半是建库时勾了 Add a README。请把窗口截图发 E，按安全合并处理："
             Write-Warning "  git fetch origin main → git merge --allow-unrelated-histories -X ours FETCH_HEAD → 重跑本脚本"
@@ -288,17 +312,21 @@ try {
     $allInvited = @($names + $pendNames | Where-Object { $_ } | Select-Object -Unique)
     Write-Host "    已接受 $($names.Count) 人：$($names -join ', ')"
     Write-Host "    待接受 $($pendNames.Count) 人：$($pendNames -join ', ')（需本人去邮箱点 Accept）"
-    $teamSize = 4    # A/B/C/D 四位同学；E 本人是仓库主，不用邀请自己
-    $left = $teamSize - $allInvited.Count
-    if ($left -gt 0) {
-        Write-Host "    按五人团队还差 $left 人（把用户名用 -Collaborators 传进来会自动邀请）"
+    # 以「名单」为准，不再按人数猜。名单外的账号（旧号 / 误邀请）只提醒，绝不自动删。
+    $expected = @($Collaborators.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne "" })
+    $missing = @($expected | Where-Object { $allInvited -notcontains $_ })
+    if ($missing.Count -gt 0) {
+        Write-Host "    名单内还差 $($missing.Count) 人未发出邀请：$($missing -join ', ')（脚本会自动邀请）"
     }
     else {
         Write-Host "    四位同学的邀请都已发出 ✓"
     }
+    $extra = @($allInvited | Where-Object { $expected -notcontains $_ })
+    if ($extra.Count -gt 0) {
+        Write-Warning "    名单外但已邀请/已接受：$($extra -join ', ')。请到 https://github.com/$Owner/$Repo/settings/access 人工核对，确认是旧号再移除；脚本不会自动删人。"
+    }
 
-    $people = @($Collaborators.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne "" })
-    $todo = @($people | Where-Object { $allInvited -notcontains $_ })
+    $todo = $missing
     if ($todo.Count -eq 0) {
         Write-Host "[4/5] 没有需要新邀请的人" -ForegroundColor Green
     }

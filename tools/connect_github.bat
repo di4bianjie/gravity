@@ -17,10 +17,12 @@ set "PEOPLE=%~3"
 
 if "%OWNER%"=="" set "OWNER=zhiyuanqing"
 if "%REPO%"=="" set "REPO=gravity"
+rem A/B/C/D preloaded: an empty 3rd arg must NOT override the ps1 default.
+if "%PEOPLE%"=="" set "PEOPLE=zhumohan632-rgb,haoyuliu109,2641215315-hub,davidggg314"
 
 echo.
 echo  ============================================================
-echo   Gravity GitHub setup v4  (no early-stop fix / 2026-11-15)
+echo   Gravity GitHub setup v5  (repo+workflow / 4 teammates preloaded)
 echo   If you do NOT see this line, you are running an OLD copy.
 echo  ============================================================
 echo.
@@ -69,15 +71,19 @@ pause
 exit /b 1
 
 :identity_ok
-echo Step 1 - open this link, it pre-selects the repo permission:
-echo   https://github.com/settings/tokens/new?scopes=repo^&description=gravity-setup
-echo   Set expiration to 30 days, click Generate token, copy the ghp_ string.
+echo Step 1 - open this link; it pre-selects BOTH required scopes:
+echo   https://github.com/settings/tokens/new?scopes=repo,workflow^&description=gravity-setup
+echo   Tick "repo" AND "workflow". workflow is REQUIRED because this repo
+echo   contains .github/workflows/software-lab.yml. Without it GitHub rejects
+echo   the push with "without workflow scope". Only these two, nothing else.
+echo   Set expiration to 30 days, Generate token, copy the ghp_ string.
 echo.
 echo Step 2 - paste it below. It is NOT shown, NOT saved,
 echo   and is only sent to github.com.
 echo.
-echo Optional: pass extra collaborators as 3rd argument, e.g.
-echo   connect_github.bat zhiyuanqing gravity user3,user4
+echo Optional: 3rd arg overrides the collaborator list, e.g.
+echo   connect_github.bat zhiyuanqing gravity "user3,user4"
+echo   (A/B/C/D are already preloaded; no argument needed today)
 echo.
 
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0connect_github.ps1" -Owner "%OWNER%" -Repo "%REPO%" -Collaborators "%PEOPLE%"

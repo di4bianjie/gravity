@@ -209,7 +209,11 @@ export default function Lab({
             <i className="dot dot--live" aria-hidden="true" />
             {mode === 'live' ? '正式接口' : '模拟数据'}
           </span>
-          <span className="chip chip--plain chip--rig">实体雷达 · 未连接</span>
+          {/* 网页不与硬件配对：LED 由 A 板收后端的 feedback 自己闪，前端只读 /radar。
+              写「未连接」会让人以为还差一次配对，联调时最容易被误判。 */}
+          <span className="chip chip--plain chip--rig">
+            {mode === 'live' ? 'LED 反馈 · 硬件独立' : '实体雷达 · 未接入'}
+          </span>
 
               <button
                 type="button"

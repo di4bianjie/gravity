@@ -2,10 +2,10 @@
 # 只发 GET 请求：不改任何设置、不邀请、不撤销、不推送、不合并。
 # token 只在内存里，不写文件、不写日志、不打印。
 # 用法：双击 tools\check_members.bat 或桌面 Gravity_查看成员接受情况.bat
-#   也可手动： .\tools\check_members.ps1 -Owner zhiyuanqing -Repo gravity
+#   也可手动： .\tools\check_members.ps1 -Owner di4bianjie -Repo gravity
 
 param(
-    [string]$Owner = "zhiyuanqing",
+    [string]$Owner = "di4bianjie",
     [string]$Repo  = "gravity"
 )
 
@@ -22,7 +22,7 @@ if (-not (Test-Path (Join-Path $root ".git"))) {
 Set-Location $root
 
 Write-Host "============================================================" -ForegroundColor Cyan
-Write-Host " Gravity · 成员接受情况 只读查询 v1（不会改动仓库）" -ForegroundColor Cyan
+Write-Host " Gravity · 成员接受情况 只读查询 v2（不会改动仓库 / 组织 di4bianjie）" -ForegroundColor Cyan
 Write-Host " 脚本路径：$PSCommandPath" -ForegroundColor Cyan
 Write-Host "============================================================" -ForegroundColor Cyan
 Write-Host "仓库：$Owner/$Repo`n"
@@ -82,8 +82,10 @@ try {
     $me = ($probe.Content | ConvertFrom-Json).login
     $scopes = [string]$probe.Headers["X-OAuth-Scopes"]
     Emit ("[1/4] 登录账号：$me ；token 权限：" + $(if ($scopes) { $scopes } else { "(响应头未返回 scopes)" })) "Green"
-    if ($me -ne $Owner) {
-        Emit ("     注意：这把 token 属于 $me，不是仓库主 $Owner；可能读不到成员列表。") "Yellow"
+    # Owner 现在是组织名 di4bianjie，token 属于个人账号 zhiyuanqing，两者本来就不相等；
+    # 只要 token 是 E 本人（组织 Owner）的，就能读到组织仓库的成员列表。
+    if ($me -ne "zhiyuanqing") {
+        Emit ("     注意：这把 token 属于 $me，不是 E 的账号 zhiyuanqing；可能读不到组织仓库成员列表。") "Yellow"
     }
 }
 catch {
@@ -100,7 +102,7 @@ try {
 }
 catch {
     Write-Warning ("读取仓库信息失败：" + (Clean $_.Exception.Message))
-    Write-Warning "常见原因：登录错账号、token 没有 repo 权限、仓库已转移到组织（需改 -Owner）。"
+    Write-Warning "常见原因：登录错账号、token 没有 repo 权限、或仓库还未转移到组织（临时用 -Owner zhiyuanqing 查旧地址）。"
     exit 1
 }
 
@@ -173,7 +175,7 @@ if ($outside.Count -gt 0) {
 
 Emit "" "Gray"
 if ($missing.Count -eq 0) {
-    Emit "结论：A/B/C/D 四位主账号都已接受，可以开始 clone + 建分支 + 开 PR。" "Green"
+    Emit "结论：A/B/C/D 四位主账号都已接受。下一步核对每个人的角色是否为 Read（组织模式），然后各自 Fork + 发 PR。" "Green"
 }
 else {
     Emit ("结论：还有 " + $missing.Count + " 位主账号未接受 → " + ($missing -join "；")) "Yellow"

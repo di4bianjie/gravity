@@ -13,14 +13,15 @@ if errorlevel 1 (
 
 set "OWNER=%~1"
 set "REPO=%~2"
-if "%OWNER%"=="" set "OWNER=zhiyuanqing"
+if "%OWNER%"=="" set "OWNER=di4bianjie"
 if "%REPO%"=="" set "REPO=gravity"
 
 echo.
 echo  ============================================================
-echo   Gravity member status check v1  (READ ONLY / 2026-11-15)
-echo   If you do NOT see this line, you are running an OLD copy.
+echo   Gravity member status check v2  (READ ONLY / org di4bianjie)
+echo   If you do NOT see "v2" below, you are running an OLD copy.
 echo   Repo: %OWNER%/%REPO%
+echo   Look at each person's ROLE: it must be "read" in Fork mode.
 echo  ============================================================
 echo.
 echo  Step 1 - generate a token (READ ONLY needs just "repo", NOT workflow):

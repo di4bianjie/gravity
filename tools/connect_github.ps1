@@ -1,23 +1,21 @@
 ﻿# Gravity · 一键连接 GitHub
 #
-# 做五件事：验证 token → 没有私有库就建一个 → 推送 main 与标签 → 邀请协作者 → 保护 main
-# token 只在内存里，不写 .git/config、不写文件、不进日志。
-# 【v5】token 必须同时有 repo 和 workflow 两个 scope：仓库含 .github/workflows/software-lab.yml，
-#       只勾 repo 会被服务端拒绝推送（2026-11-15 实测）。网址见 .bat 打印的链接。
-# 【v6】[5/5] 的 403 是套餐限制（GitHub Free + 私有库不提供分支保护/规则集），
-#       不是 token 权限、不是空库、不是脚本写错，重跑不会生效。改为打印准确诊断与三条可行路径。
-# 【v7】18:40 学生包（学校邮箱 / Education 认证）确认走不通，不再推荐它。
-#       403 诊断改为指向 docs/17 的新三条路：免费组织 + Read + Fork PR（首选）/ 买 Pro / 人工兜底。
-#       另修正非 403 分支里「重跑就能补设」的残留误导（Free 私有库仍会 403）。
+# 【v8 / 组织 Fork 模式】仓库归组织 di4bianjie 所有，四位队员只有 Read 角色：
+#   做五件事：验证 token → 确认仓库归属 → 推送 main 与标签 → 把 A/B/C/D 设为 Read → 开 Fork 开关
+#   token 只在内存里，不写 .git/config、不写文件、不进日志。
+#   绝不在组织里自动新建空库：转移没做完就安全地停下并打印网页步骤。
+# 【v5】token 必须同时有 repo 和 workflow 两个 scope（仓库含 .github/workflows/software-lab.yml）。
+# 【v6/v7】分支保护/规则集在 Free 私有库必然 403；学生包认证走不通，已放弃。
+#   v8 不再尝试分支保护 —— 队员连 push 权限都没有，比保护 main 更彻底。见 docs/17。
 #
-# 用法（直接双击桌面 Gravity_一键推送.bat 或 tools\connect_github.bat 即可）：
-#   .\tools\connect_github.ps1 -Owner zhiyuanqing -Repo gravity
+# 用法（直接双击桌面 Gravity_一键推送.bat）：
+#   .\tools\connect_github.ps1 -Owner di4bianjie -Repo gravity
 #
-# 参数都可省略：Owner 默认 zhiyuanqing，Repo 默认 gravity（实际私有库名）；
+# 参数都可省略：Owner 默认 di4bianjie，Repo 默认 gravity（实际私有库名）；
 # Collaborators 默认已带 A/B/C/D 四位同学账号，需要换名单才显式传入（逗号分隔）。
 
 param(
-    [string]$Owner = "zhiyuanqing",
+    [string]$Owner = "di4bianjie",
     [string]$Repo = "gravity",
     # A/B/C/D 四位同学 2026-11-15 报上来的账号，双击即可自动补邀请。
     # 脚本只加人、不删人；名单外的账号会打印出来提醒人工核对。
@@ -46,11 +44,13 @@ Set-Location $root
 
 # 版本横幅：旧脚本没有这几行。跑起来先看到它，就不会误执行旧副本。
 Write-Host "============================================================" -ForegroundColor Cyan
-Write-Host " Gravity · GitHub 连接脚本 v7（学生包不可用 → docs/17 新三条路 / 2026-11-15）" -ForegroundColor Cyan
+Write-Host " Gravity · GitHub 连接脚本 v8（组织 Fork 模式 / di4bianjie / 2026-11-15）" -ForegroundColor Cyan
 Write-Host " 脚本路径：$PSCommandPath" -ForegroundColor Cyan
 Write-Host "============================================================" -ForegroundColor Cyan
-Write-Host "仓库：$root`n"
-Write-Host "Token 必须勾选 repo 和 workflow 两项（仓库含 .github/workflows/）。`n" -ForegroundColor Yellow
+Write-Host "仓库：$root"
+Write-Host "目标远端：https://github.com/$Owner/$Repo`n"
+Write-Host "Token 必须勾选 repo 和 workflow 两项（仓库含 .github/workflows/）。" -ForegroundColor Yellow
+Write-Host "本版不会在组织里新建空库；若尚未完成网页 Transfer，会安全停止。`n" -ForegroundColor Yellow
 
 # 双保险：身份没改真名就不要推，否则历史里全是占位名，附件会退回来
 $who = (& git config --local --get user.name 2>$null | Out-String).Trim()
@@ -111,47 +111,61 @@ try {
     if (-not $scope) {
         Write-Warning "没读到 scopes 响应头。若后面报 'without workflow scope'，请按上面的网址重新生成 token。"
     }
-    if ($Owner -eq "zhiyuanqing" -and $me.login -ne "zhiyuanqing") {
-        Write-Warning "token 属于 $($me.login)，但 Owner 写的是 $Owner。如不对请用 -Owner 指定。"
+    # 组织仓库的 Owner 是组织名，token 却属于个人账号 zhiyuanqing，
+    # 所以不能再用 "$me.login -eq $Owner" 判断。要改权限/开 Fork 必须是 E 本人的 admin token。
+    if ($me.login -ne "zhiyuanqing") {
+        Write-Error "这把 token 属于 $($me.login)，不是仓库主 zhiyuanqing。改 Read 角色与 Fork 开关需要组织 Owner 权限，请用 zhiyuanqing 的 token 重跑。"
+        exit 1
     }
 
-    # ---- 2. 找出已有仓库（含私有），找不到才新建 ----
-    $all = @(Invoke-Gh Get "/user/repos?per_page=100&affiliation=owner")
+    # ---- 2. 确认仓库归属（组织模式）----
+    # 【v8 关键改动】旧逻辑用 /user/repos?affiliation=owner 找库，转移到组织后
+    # 组织仓库不在这个列表里，脚本会误判「没有仓库」并 POST /user/repos 新建一个
+    # 个人空库 —— 那会把 remote 指到错误的库。现在直接按 owner/repo 精确认库，
+    # 找不到就安全地停下，绝不自动新建。
+    $inOrg = $false
     $chosen = $null
-    $exact = @($all | Where-Object { $_.name -eq $Repo })
-    if ($exact.Count -ge 1) {
-        $chosen = $exact[0]
+    try {
+        $probeRepo = Invoke-Gh Get "/repos/$Owner/$Repo"
+        if ($probeRepo -and $probeRepo.full_name) { $chosen = $probeRepo; $inOrg = $true }
     }
-    elseif ($all.Count -eq 1) {
-        $chosen = $all[0]
-        Write-Host "只找到一个仓库 $($chosen.full_name)，自动采用（默认名 $Repo 与实际不同）"
-    }
-    elseif ($all.Count -gt 1) {
-        Write-Host "账号下有多个仓库，请选一个："
-        for ($i = 0; $i -lt $all.Count; $i++) {
-            $vis = if ($all[$i].private) { "私有" } else { "公开" }
-            Write-Host ("  {0}. {1} ({2})" -f ($i + 1), $all[$i].full_name, $vis)
-        }
-        $pick = Read-Host "输入序号（直接回车则新建 $Repo）"
-        if ($pick -match '^\d+$' -and [int]$pick -ge 1 -and [int]$pick -le $all.Count) {
-            $chosen = $all[[int]$pick - 1]
-        }
+    catch {
+        Write-Warning "读取组织仓库 $Owner/$Repo 失败（带 token 仍 404 = 尚未 Transfer）：$($_.Exception.Message)"
     }
 
     if ($null -eq $chosen) {
-        $chosen = Invoke-Gh Post "/user/repos" @{
-            name = $Repo
-            private = $true
-            auto_init = $false
-            description = "Gravity · 学术引力实验室 | 东南大学新生团队 | AI 创客大赛"
+        $personal = $null
+        try { $personal = Invoke-Gh Get "/repos/zhiyuanqing/$Repo" } catch { }
+        if ($personal -and $personal.full_name) {
+            if ($personal.owner.login -eq $Owner) {
+                # 旧 owner 路径被 GitHub 301 重定向到组织仓库 —— 转移其实已经完成，
+                # 只是直接 GET 组织路径那一次因缓存/网络失败。别误判成「还没转移」。
+                Write-Host "[2/5] 旧地址已重定向到组织仓库 $($personal.full_name)，按组织模式继续" -ForegroundColor Green
+                $chosen = $personal
+                $inOrg = $true
+            }
+            else {
+                Write-Warning "============================================================"
+                Write-Warning " 仓库还在个人账号 zhiyuanqing/$Repo 下，尚未转移到组织 $Owner。"
+                Write-Warning " 本次只把代码推到旧地址（转移后旧 URL 会自动重定向）；"
+                Write-Warning " 【不会】设置 Read 角色，【不会】开 Fork 开关，【不会】新建空库。"
+                Write-Warning " 请到旧仓库 Settings → General → Danger Zone → Transfer，"
+                Write-Warning " New owner 选 $Owner，输入 $Repo 确认，然后重跑本脚本（v8）。"
+                Write-Warning "============================================================"
+                $chosen = $personal
+                $Owner = "zhiyuanqing"
+                $inOrg = $false
+            }
         }
-        Write-Host "[2/5] 已新建私有空库 $($chosen.full_name)" -ForegroundColor Green
+        else {
+            throw "找不到组织仓库 $Owner/$Repo，也找不到个人仓库 zhiyuanqing/$Repo。请先完成网页 Transfer；脚本不会自动新建空库。"
+        }
     }
     else {
         $Repo = $chosen.name
         $Owner = $chosen.owner.login
         $vis = if ($chosen.private) { "私有" } else { "公开" }
-        Write-Host "[2/5] 沿用已有仓库 $($chosen.full_name)（$vis），不覆盖任何内容" -ForegroundColor Green
+        Write-Host "[2/5] 沿用组织仓库 $($chosen.full_name)（$vis），不新建、不覆盖" -ForegroundColor Green
     }
 
     # ---- 3. 设置 remote 并推送 ----
@@ -321,8 +335,10 @@ try {
     catch { Write-Warning "读取待接受邀请失败（不影响推送）：$($_.Exception.Message)" }
     $pendNames = @($pending | ForEach-Object { $_.invitee.login })
     $allInvited = @($names + $pendNames | Where-Object { $_ } | Select-Object -Unique)
-    Write-Host "    已接受 $($names.Count) 人：$($names -join ', ')"
+    $accDetail = @($existing | ForEach-Object { "$($_.login)($($_.role_name))" })
+    Write-Host "    已接受 $($names.Count) 人：$($accDetail -join ', ')"
     Write-Host "    待接受 $($pendNames.Count) 人：$($pendNames -join ', ')（需本人去邮箱点 Accept）"
+    if ($inOrg) { Write-Host "    组织模式：下面把名单内的人统一设为 Read（不能 push 主仓库，但可 Fork + 发 PR）" -ForegroundColor Yellow }
     # 以「名单」为准，不再按人数猜。名单外的账号（旧号 / 误邀请）只提醒，绝不自动删。
     $expected = @($Collaborators.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne "" })
     $missing = @($expected | Where-Object { $allInvited -notcontains $_ })
@@ -338,65 +354,91 @@ try {
     }
 
     $todo = $missing
-    if ($todo.Count -eq 0) {
-        Write-Host "[4/5] 没有需要新邀请的人" -ForegroundColor Green
-    }
-    else {
-        foreach ($u in $todo) {
+    # 【2026-11-15 查证 GitHub REST 官方文档 · Add a repository collaborator】
+    #   PUT /repos/{owner}/{repo}/collaborators/{username} 的请求体只有 permission 一个参数，
+    #   且原文写明 "Only valid on organization-owned repositories"；
+    #   合法取值：pull / triage / moderate / push / maintain / admin（+ 组织自定义角色名）。
+    #   pull = 标准 Read 角色，push = Write，默认就是 push。
+    #   ⚠ "read" / "write" / role_name 都不是合法请求值，写 "read" 会 422；
+    #     role_name 只出现在【响应】里（这也是上面 $accDetail 读它的原因）。
+    #   个人私有库不接受这些档位，只能给 push。
+    $perm = if ($inOrg) { "pull" } else { "push" }
+
+    # 【v8 核心】转移会原样保留协作者（角色仍是 Write），也会保留 pending invitation。
+    # 因此不能只处理「名单里还缺的人」，也不能只处理「已接受的人」：
+    # 名单内四种状态（已接受 / 待接受 / 未邀请）都必须统一 PUT 成 pull，
+    # 否则队员照样能直接 push 主仓库，整个 Fork 方案等于白做。
+    # PUT 对已存在者是降权、对 pending 者是改邀请权限、对不存在者是新建邀请，三次都安全。
+    $downgraded = 0
+    if ($inOrg) {
+        foreach ($u in $expected) {
             try {
-                $null = Invoke-Gh Put "/repos/$Owner/$Repo/collaborators/$u" @{ permission = "push" }
-                Write-Host "  已邀请 $u"
+                $null = Invoke-Gh Put "/repos/$Owner/$Repo/collaborators/$u" @{ permission = $perm }
+                $state = if ($names -contains $u) { "已接受 → 降为 Read" }
+                         elseif ($pendNames -contains $u) { "待接受 → 邀请权限改为 Read" }
+                         else { "已发出邀请（Read）" }
+                Write-Host "  ✓ $u：$state" -ForegroundColor Green
+                $downgraded++
             }
             catch {
-                Write-Warning "邀请 $u 失败：$($_.Exception.Message)。请到 Settings → Collaborators 手动加。"
+                Write-Warning "  ✗ $u 设置 Read 失败：$($_.Exception.Message)"
+                Write-Warning "    请到 https://github.com/$Owner/$Repo/settings/access 把 Role 手动改成 Read。"
             }
         }
-        Write-Host "[4/5] 协作者处理完毕" -ForegroundColor Green
+        Write-Host "[4/5] 名单内 $downgraded/$($expected.Count) 人已设为 Read（API 值 pull）；名单外账号未改动" -ForegroundColor Green
     }
-
-    # ---- 5. 保护 main ----
-    $protection = @{
-        required_status_checks = $null
-        enforce_admins = $false
-        required_pull_request_reviews = @{
-            required_approving_review_count = 1
-            dismiss_stale_reviews = $true
-        }
-        restrictions = $null
-        required_linear_history = $false
-        allow_force_pushes = $false
-        allow_deletions = $false
-    }
-    try {
-        $null = Invoke-Gh Put "/repos/$Owner/$Repo/branches/main/protection" $protection
-        Write-Host "[5/5] main 已保护：必须 PR + 1 人复核，禁止强推" -ForegroundColor Green
-    }
-    catch {
-        $protMsg = $_.Exception.Message
-        Write-Warning "[5/5] main 保护未设置成功：$protMsg"
-
-        # 顺便读回仓库可见性，用来区分「套餐限制」和「空库还没有 main 分支」
-        $vis = "未知"
-        try {
-            $repoInfo = Invoke-Gh Get "/repos/$Owner/$Repo"
-            $vis = if ($repoInfo.private) { "私有 (private)" } else { "公开 (public)" }
-        } catch { }
-        Write-Host "    仓库可见性：$vis" -ForegroundColor Yellow
-
-        if ($protMsg -match "Upgrade to GitHub Pro|make this repository public|403|Forbidden") {
-            Write-Warning "    这是【套餐限制】，不是 token 权限不够、不是脚本写错、也不是空库。"
-            Write-Warning "    GitHub Free + 私有库不提供 Branch Protection / Rulesets，重跑本脚本多少次都不会生效。"
-            Write-Warning "    个人账号的私有库协作者也只能被授予 Write，网页里没有 Read 选项，降权这条路同样不通。"
-            Write-Host "    学生包（学校邮箱 / Education 认证）已确认走不通，不要再试。当前三条路详见 docs/17_学生包不可用时的替代方案.md：" -ForegroundColor Cyan
-            Write-Host "      A' 免费组织 + Read 角色 + Fork 发 PR：零成本、仍私有、服务端强制『队员不能 WRITE』（首选）" -ForegroundColor Cyan
-            Write-Host "      C  直接买 GitHub Pro（约 4 USD/月）：地址不变、全队无感，生效后重跑本脚本即可设保护" -ForegroundColor Cyan
-            Write-Host "      B  保持私有免费：人工 PR 复核 + 自动告警，E 每次合并记进 docs/项目记录.md（兜底，非系统强制）" -ForegroundColor Cyan
-            Write-Host "      改 Public 不推荐：会公开教材 PDF、真名邮箱台账与提交历史" -ForegroundColor Cyan
+    else {
+        if ($todo.Count -eq 0) {
+            Write-Host "[4/5] 名单里没有需要新邀请的人（个人模式，暂不降权）" -ForegroundColor Green
         }
         else {
-            Write-Warning "    多半是 main 还没推上去（空库没有这个分支）。先把代码推上去；但 Free 私有库仍会 403，替代方案见 docs/17。"
+            foreach ($u in $todo) {
+                try {
+                    $null = Invoke-Gh Put "/repos/$Owner/$Repo/collaborators/$u" @{ permission = $perm }
+                    Write-Host "  已邀请 $u（push；完成 Transfer 后重跑 v8 会自动降为 Read）"
+                }
+                catch {
+                    Write-Warning "邀请 $u 失败：$($_.Exception.Message)。请到 settings/access → Add people 手动加。"
+                }
+            }
+            Write-Host "[4/5] 协作者处理完毕（个人模式，尚未降权）" -ForegroundColor Green
         }
-        Write-Warning "    手动设置入口：Settings → Branches → Add rule → 勾 Require a pull request before merging + Require approvals(1)"
+    }
+
+    # ---- 5. Fork PR 模式配置（v8：不再尝试必然 403 的分支保护）----
+    # 免费私有库没有 Branch Protection / Rulesets；靠第 4 步的 Read 角色，
+    # 队员连主仓库的 push 权限都没有，比「保护 main」更彻底。
+    $orgPrivUrl = "https://github.com/organizations/$Owner/settings/member_privileges"
+    $repoSetUrl = "https://github.com/$Owner/$Repo/settings"
+    if ($inOrg) {
+        # 仓库层开关可以用 API 开；组织层开关 GitHub 没有公开 API，必须本人到网页勾。
+        try {
+            $null = Invoke-Gh Patch "/repos/$Owner/$Repo" @{ allow_forking = $true }
+            Write-Host "[5/5] 仓库级 Allow forking 已开启 ✓" -ForegroundColor Green
+        }
+        catch {
+            Write-Warning "[5/5] 仓库级 Allow forking 自动设置失败：$($_.Exception.Message)"
+            Write-Warning "     请到 $repoSetUrl → Features → 勾 Allow forking"
+        }
+        Write-Host ""
+        Write-Host "    ⚠ 组织层开关【必须本人到网页勾一次，API 不提供】：" -ForegroundColor Yellow
+        Write-Host "      $orgPrivUrl" -ForegroundColor Cyan
+        Write-Host "      Settings → Access → Member privileges → Repository forking" -ForegroundColor Cyan
+        Write-Host "      ☑ Allow forking of private repositories → Save" -ForegroundColor Cyan
+        Write-Host "      新组织默认禁止；不勾队员就看不到 Fork 按钮。" -ForegroundColor Cyan
+        Write-Host ""
+        Write-Host "    验证清单（docs/17 第 2.6 节）：" -ForegroundColor Cyan
+        Write-Host "      1) 换队员账号打开 https://github.com/$Owner/$Repo，应看到 Fork 按钮"
+        Write-Host "      2) 队员 Fork 到自己的个人账号，在 fork 里建分支并提交"
+        Write-Host "      3) 队员执行 git push https://github.com/$Owner/$Repo.git main"
+        Write-Host "         应返回 Permission denied —— 这是服务端强制，不是口头约定"
+        Write-Host "      4) 队员能从 fork 开 PR；E 用 Create a merge commit 合并（别用 Squash）"
+        Write-Host "    口径：不要说『已启用分支保护』；本方案靠 Read 角色，见 docs/17 第 2.5 节。" -ForegroundColor Yellow
+        Write-Host "    桌面入口 Gravity_开Fork开关_双击.bat 可直接打开这两个设置页。" -ForegroundColor Cyan
+    }
+    else {
+        Write-Host "[5/5] 仓库仍在个人账号下，跳过 Read/Fork 配置；完成网页 Transfer 后重跑本脚本（v8）。" -ForegroundColor Yellow
+        Write-Host "    转移入口：旧仓库 Settings → General → Danger Zone → Transfer → New owner 选 di4bianjie。" -ForegroundColor Yellow
     }
 
     # ---- 收尾 ----
@@ -408,7 +450,10 @@ try {
     }
     & git remote -v
     & git log --oneline --decorate -1
-    Write-Host "`n下一步：让每人在自己电脑上 clone，并设自己的 git config user.name / user.email。"
+    Write-Host "`n下一步（组织 Fork 模式）：主仓库 https://github.com/$Owner/$Repo"
+    Write-Host "  队员各自 Fork 到个人账号 → 在自己的 fork 里设 git config user.name / user.email"
+    Write-Host "  → 建 feat 分支提交 → 从 fork 开 PR → 非作者复核 → E 用 Merge Commit 合并。"
+    Write-Host "  把 docs/10（可直接转发）发群里；E 每次合并记一行到 docs/项目记录.md。"
     $finalName = (& git config --local --get user.name 2>$null | Out-String).Trim()
     if ($finalName -and $finalName -ne "Gravity E") {
         Write-Host "本地提交身份：$finalName（历史提交已一并改为真名）"

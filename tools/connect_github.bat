@@ -15,19 +15,21 @@ set "OWNER=%~1"
 set "REPO=%~2"
 set "PEOPLE=%~3"
 
-if "%OWNER%"=="" set "OWNER=zhiyuanqing"
+if "%OWNER%"=="" set "OWNER=di4bianjie"
 if "%REPO%"=="" set "REPO=gravity"
 rem A/B/C/D preloaded: an empty 3rd arg must NOT override the ps1 default.
 if "%PEOPLE%"=="" set "PEOPLE=zhumohan632-rgb,haoyuliu109,2641215315-hub,davidggg314"
 
 echo.
 echo  ============================================================
-echo   Gravity GitHub setup v7  (student pack unavailable - see docs/17)
-echo   If you do NOT see this line, you are running an OLD copy.
-echo   NOTE: branch protection is NOT available on Free + private repos.
-echo         Student pack / school email verification FAILED; do NOT retry it.
-echo         Script now points to docs/17: free org + Read + Fork PR (best),
-echo         buy GitHub Pro, or manual PR review fallback.
+echo   Gravity GitHub setup v8  (ORG MODE / di4bianjie / Fork PR)
+echo   If you do NOT see "v8" below, you are running an OLD copy.
+echo   BEFORE: the repo must be TRANSFERRED to org di4bianjie.
+echo           If not, the script stops safely and creates NOTHING.
+echo   THIS RUN: push main + tag, set A/B/C/D to READ,
+echo           enable repo-level forking, print the org-level switch link.
+echo   Branch protection is NOT used (Free private repo = 403).
+echo   Student pack / school email verification FAILED - do NOT retry.
 echo  ============================================================
 echo.
 echo Owner: %OWNER%   Repo: %REPO%
@@ -86,7 +88,7 @@ echo Step 2 - paste it below. It is NOT shown, NOT saved,
 echo   and is only sent to github.com.
 echo.
 echo Optional: 3rd arg overrides the collaborator list, e.g.
-echo   connect_github.bat zhiyuanqing gravity "user3,user4"
+echo   connect_github.bat di4bianjie gravity "user3,user4"
 echo   (A/B/C/D are already preloaded; no argument needed today)
 echo.
 

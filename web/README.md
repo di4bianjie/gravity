@@ -93,10 +93,17 @@ npm run build     # dist/
 同一桌面位置运行时生成石墨圆盘底座 + 细铜杆 + 磨砂球罩，球罩本身就是发光体，
 开 / 关仍由 `lampControl` 统一淡入淡出，聚光从球心发出、灯口柔光落在球罩下沿。
 
-截图放在 [`preview/`](preview)：主页、悬停标签、雷达四种状态、书桌（09）、另外两页、
-场景道具（13 全屋明亮 / 14 吊牌翻面）、
-移动端四张（主页 / 雷达 / 书桌 / 小卡片 16）；
-[`preview/onboarding/`](preview/onboarding) 是载入、介绍六站、教程六步。
+截图都在 [`preview/`](preview)（16 张：主页、悬停标签、雷达四种状态、书桌、另外两页、
+场景道具、移动端四张）和 [`preview/onboarding/`](preview/onboarding)（15 张：载入、介绍六站、教程六步），
+文件名即顺序，直接用 GitHub 的图片浏览即可。
+
+| 实验室主页 `01-lab-home` | 悬停标签 `02-lab-hover-radar` | 雷达 · 有节点 `03-radar-idle` |
+| --- | --- | --- |
+| ![实验室主页](preview/01-lab-home.jpg) | ![悬停标签](preview/02-lab-hover-radar.jpg) | ![雷达有节点](preview/03-radar-idle.jpg) |
+
+| 雷达 · 空结果 `05-radar-empty` | 书桌 · 个人空间 `09-profile` | 载入 `onboarding/00-loading` |
+| --- | --- | --- |
+| ![空结果](preview/05-radar-empty.jpg) | ![书桌](preview/09-profile.jpg) | ![载入](preview/onboarding/00-loading.jpg) |
 
 演示用参数：`?intro=1` 强制看介绍，`?guide=1` 直接进新手教程。
 

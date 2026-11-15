@@ -30,7 +30,7 @@ Set-Location $root
 
 # 版本横幅：旧脚本没有这几行。跑起来先看到它，就不会误执行旧副本。
 Write-Host "============================================================" -ForegroundColor Cyan
-Write-Host " Gravity · GitHub 连接脚本 v3（修证书链 / 2026-11-15）" -ForegroundColor Cyan
+Write-Host " Gravity · GitHub 连接脚本 v4（去掉多余的空库阻断 / 2026-11-15）" -ForegroundColor Cyan
 Write-Host " 脚本路径：$PSCommandPath" -ForegroundColor Cyan
 Write-Host "============================================================" -ForegroundColor Cyan
 Write-Host "仓库：$root`n"
@@ -180,14 +180,25 @@ try {
     # git 探测一旦因证书/网络失败，输出同样是空的，容易被误判成「空库」继续推。
     $ErrorActionPreference = "Stop"
     $remoteBranches = @()
-    try { $remoteBranches = @(Invoke-Gh Get "/repos/$Owner/$Repo/branches?per_page=100") }
-    catch { Write-Warning "读取远端分支列表失败（空库常返回 409，按空库继续）：$($_.Exception.Message)" }
-    if ($remoteBranches.Count -gt 0) {
-        Write-Warning "远端已有分支：$($remoteBranches.name -join ', ')。为避免覆盖他人历史，停止推送。"
-        Write-Warning "请先人工审阅：git fetch origin → git log origin/main，再决定 merge 或 rebase。"
-        return
+    $rawBranches = ""
+    try {
+        $remoteBranches = @(Invoke-Gh Get "/repos/$Owner/$Repo/branches?per_page=100")
+        $rawBranches = (@($remoteBranches) | ConvertTo-Json -Depth 2 -Compress) -join ""
+        if (-not $rawBranches) { $rawBranches = "[]" }
     }
-    Write-Host "    远端为空库（API 确认无分支），可以安全推送"
+    catch {
+        Write-Warning "读取远端分支列表失败（空库常返回 409，按空库继续）：$($_.Exception.Message)"
+        $rawBranches = "(读取失败)"
+    }
+    $branchNames = @($remoteBranches | Where-Object { $_ -and $_.name } | ForEach-Object { $_.name })
+    if ($branchNames.Count -gt 0) { Write-Warning "API 报告远端已有分支：$($branchNames -join ', ')。" }
+    Write-Host "    远端分支 API 原始返回：$rawBranches"
+    # 【v4】不再因为「API 说有分支」就提前 return。
+    # 理由：git push 默认拒绝非快进推送，本身就不会覆盖他人历史；提前停止反而在
+    # API 返回非分支对象（如空库 409 的响应体）时误判，把真正的推送挡在门外 ——
+    # v3 就是这样停在「远端已有分支: 。」（冒号后是空的）。
+    # 若远端确有初始化提交，push 会明确报 fetch first / non-fast-forward，
+    # 那时按报错做安全合并（fetch + merge --allow-unrelated-histories），绝不强推。
     $ErrorActionPreference = "Continue"
 
     # 三条认证路径依次尝试，任一成功即停。每条都打印 Git 的原始报错（已打码）。
@@ -246,7 +257,20 @@ try {
     }
     else {
         # 不中断：协作者与分支保护只依赖 REST API，推送失败也先把它们做完
-        Write-Warning "[3/5] 代码尚未推送（三条认证路径都没通）。上面已打印 Git 原始报错，请把它发给 E。"
+        $errText = ""
+        foreach ($v in @("rA", "rB", "rC")) {
+            $item = Get-Variable -Name $v -ErrorAction SilentlyContinue
+            if ($item -and $item.Value.Text) { $errText += $item.Value.Text + "`n" }
+        }
+        if ($errText -match "fetch first|non-fast-forward|rejected") {
+            Write-Warning "[3/5] 远端有本地没有的提交，被 Git 的非快进保护挡下（保护生效，不是认证失败）。"
+            Write-Warning "多半是建库时勾了 Add a README。请把窗口截图发 E，按安全合并处理："
+            Write-Warning "  git fetch origin main → git merge --allow-unrelated-histories -X ours FETCH_HEAD → 重跑本脚本"
+            Write-Warning "绝不强推，双方提交历史都会保留。"
+        }
+        else {
+            Write-Warning "[3/5] 代码尚未推送（三条认证路径都没通）。上面已打印 Git 原始报错，请把它发给 E。"
+        }
     }
 
     # API 段恢复 Stop，让 Invoke-Gh 的失败能被外层 catch 捕获

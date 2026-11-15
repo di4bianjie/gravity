@@ -20,7 +20,7 @@ if "%REPO%"=="" set "REPO=gravity"
 
 echo.
 echo  ============================================================
-echo   Gravity GitHub setup v3  (cert-chain fix / 2026-11-15)
+echo   Gravity GitHub setup v4  (no early-stop fix / 2026-11-15)
 echo   If you do NOT see this line, you are running an OLD copy.
 echo  ============================================================
 echo.

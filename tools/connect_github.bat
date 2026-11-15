@@ -58,6 +58,8 @@ exit /b 1
 
 :identity_fail
 echo [ERROR] Failed to set the identity. Nothing was pushed.
+echo Fallback: open Git Bash and run this, then start this .bat again:
+echo   bash tools/set_real_name.sh "YourName" you@example.com E
 pause
 exit /b 1
 

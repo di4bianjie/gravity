@@ -19,6 +19,11 @@ if "%OWNER%"=="" set "OWNER=zhiyuanqing"
 if "%REPO%"=="" set "REPO=gravity"
 
 echo.
+echo  ============================================================
+echo   Gravity GitHub setup v2  (Basic auth fix / 2026-11-15)
+echo   If you do NOT see this line, you are running an OLD copy.
+echo  ============================================================
+echo.
 echo Owner: %OWNER%   Repo: %REPO%
 echo.
 

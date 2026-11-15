@@ -27,6 +27,12 @@ if (-not (Test-Path (Join-Path $root ".git"))) {
     exit 1
 }
 Set-Location $root
+
+# 版本横幅：旧脚本没有这几行。跑起来先看到它，就不会误执行旧副本。
+Write-Host "============================================================" -ForegroundColor Cyan
+Write-Host " Gravity · GitHub 连接脚本 v2（Basic 认证修复 / 2026-11-15）" -ForegroundColor Cyan
+Write-Host " 脚本路径：$PSCommandPath" -ForegroundColor Cyan
+Write-Host "============================================================" -ForegroundColor Cyan
 Write-Host "仓库：$root`n"
 
 # 双保险：身份没改真名就不要推，否则历史里全是占位名，附件会退回来
@@ -63,9 +69,20 @@ function Invoke-Gh {
 }
 
 try {
-    # ---- 1. 验证 token ----
+    # ---- 1. 验证 token，并打印它到底有哪些权限 ----
     $me = Invoke-Gh Get "/user"
-    Write-Host "[1/5] 已登录为 $($me.login)" -ForegroundColor Green
+    $scope = ""
+    try {
+        $probe = Invoke-WebRequest -Uri "$api/user" -Headers $headers -UseBasicParsing
+        $scope = [string]$probe.Headers["X-OAuth-Scopes"]
+    }
+    catch { $scope = "" }
+    $shownScope = if ($scope) { $scope } else { "(响应头无 scopes，按普通 PAT 继续)" }
+    Write-Host "[1/5] 已登录为 $($me.login)；token 权限：$shownScope" -ForegroundColor Green
+    if ($scope -and $scope -notmatch "repo") {
+        Write-Error "这把 token 没有 repo 权限，推代码必然失败。请重新生成并勾选 repo 后重跑。"
+        exit 1
+    }
     if ($Owner -eq "zhiyuanqing" -and $me.login -ne "zhiyuanqing") {
         Write-Warning "token 属于 $($me.login)，但 Owner 写的是 $Owner。如不对请用 -Owner 指定。"
     }
@@ -154,9 +171,21 @@ try {
         return
     }
 
-    & git @gitAuth push -u origin main
-    if ($LASTEXITCODE -ne 0) { throw "推送 main 失败" }
-    & git @gitAuth push origin v0.1.0-scaffold
+    $pushAuth = $gitAuth
+    & git @pushAuth push -u origin main
+    if ($LASTEXITCODE -ne 0) {
+        # 双保险：若 Basic 这条路仍不通，退回 Windows 凭据管理器（浏览器已授权过）
+        Write-Warning "Basic 推送失败，改用凭据管理器重试一次（可能再弹浏览器，按提示登录）…"
+        $env:GIT_CONFIG_NOSYSTEM = $null
+        $env:GCM_INTERACTIVE = $null
+        $pushAuth = @()
+        & git push -u origin main
+        if ($LASTEXITCODE -ne 0) {
+            throw "推送 main 失败（Basic 与凭据管理器两条路都不通）"
+        }
+        Write-Host "[3/5] 已用凭据管理器推送成功" -ForegroundColor Green
+    }
+    & git @pushAuth push origin v0.1.0-scaffold
     if ($LASTEXITCODE -ne 0) { Write-Warning "标签推送失败（不影响代码）" }
     Write-Host "[3/5] 已推送 main 与标签 v0.1.0-scaffold" -ForegroundColor Green
 

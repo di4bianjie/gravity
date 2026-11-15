@@ -22,8 +22,10 @@ if "%PEOPLE%"=="" set "PEOPLE=zhumohan632-rgb,haoyuliu109,2641215315-hub,davidgg
 
 echo.
 echo  ============================================================
-echo   Gravity GitHub setup v5  (repo+workflow / 4 teammates preloaded)
+echo   Gravity GitHub setup v6  (403 plan-limit diagnosis)
 echo   If you do NOT see this line, you are running an OLD copy.
+echo   NOTE: branch protection is NOT available on Free + private repos;
+echo         this script now explains the 3 options instead of retrying.
 echo  ============================================================
 echo.
 echo Owner: %OWNER%   Repo: %REPO%

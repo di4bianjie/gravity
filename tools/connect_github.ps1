@@ -4,6 +4,8 @@
 # token 只在内存里，不写 .git/config、不写文件、不进日志。
 # 【v5】token 必须同时有 repo 和 workflow 两个 scope：仓库含 .github/workflows/software-lab.yml，
 #       只勾 repo 会被服务端拒绝推送（2026-11-15 实测）。网址见 .bat 打印的链接。
+# 【v6】[5/5] 的 403 是套餐限制（GitHub Free + 私有库不提供分支保护/规则集），
+#       不是 token 权限、不是空库、不是脚本写错，重跑不会生效。改为打印准确诊断与三条可行路径。
 #
 # 用法（直接双击桌面 Gravity_一键推送.bat 或 tools\connect_github.bat 即可）：
 #   .\tools\connect_github.ps1 -Owner zhiyuanqing -Repo gravity
@@ -41,7 +43,7 @@ Set-Location $root
 
 # 版本横幅：旧脚本没有这几行。跑起来先看到它，就不会误执行旧副本。
 Write-Host "============================================================" -ForegroundColor Cyan
-Write-Host " Gravity · GitHub 连接脚本 v5（repo+workflow 权限 / 默认带 4 位队员 / 2026-11-15）" -ForegroundColor Cyan
+Write-Host " Gravity · GitHub 连接脚本 v6（403 套餐限制准确诊断 / 2026-11-15）" -ForegroundColor Cyan
 Write-Host " 脚本路径：$PSCommandPath" -ForegroundColor Cyan
 Write-Host "============================================================" -ForegroundColor Cyan
 Write-Host "仓库：$root`n"
@@ -367,9 +369,30 @@ try {
         Write-Host "[5/5] main 已保护：必须 PR + 1 人复核，禁止强推" -ForegroundColor Green
     }
     catch {
-        Write-Warning "自动设保护失败（免费私有库常见 403；若 main 还没推上去，空库本来就没有这个分支）：$($_.Exception.Message)"
-        Write-Warning "代码推送成功后重跑一次本脚本即可补设；或手动：Settings → Branches → Add rule → 勾 Require a pull request + 1 approval"
-        Write-Warning "若账号不支持保护，由 E 按 docs/05 的清单人工审核并记在 docs/项目记录.md。"
+        $protMsg = $_.Exception.Message
+        Write-Warning "[5/5] main 保护未设置成功：$protMsg"
+
+        # 顺便读回仓库可见性，用来区分「套餐限制」和「空库还没有 main 分支」
+        $vis = "未知"
+        try {
+            $repoInfo = Invoke-Gh Get "/repos/$Owner/$Repo"
+            $vis = if ($repoInfo.private) { "私有 (private)" } else { "公开 (public)" }
+        } catch { }
+        Write-Host "    仓库可见性：$vis" -ForegroundColor Yellow
+
+        if ($protMsg -match "Upgrade to GitHub Pro|make this repository public|403|Forbidden") {
+            Write-Warning "    这是【套餐限制】，不是 token 权限不够、不是脚本写错、也不是空库。"
+            Write-Warning "    GitHub Free + 私有库不提供 Branch Protection / Rulesets，重跑本脚本多少次都不会生效。"
+            Write-Warning "    个人账号的私有库协作者也只能被授予 Write，网页里没有 Read 选项，降权这条路同样不通。"
+            Write-Host "    可选的三条路（详见 docs/14_仓库权限与PR强制方案.md）：" -ForegroundColor Cyan
+            Write-Host "      A 学生免费拿 GitHub Pro：https://education.github.com/pack 用学校邮箱认证，生效后重跑本脚本" -ForegroundColor Cyan
+            Write-Host "      B 改成 Public：Settings → General → Danger Zone → Change visibility，再重跑本脚本" -ForegroundColor Cyan
+            Write-Host "      C 保持私有免费：人工 PR 复核约定，E 每次合并记进 docs/项目记录.md；不要向评委宣称已有技术保护" -ForegroundColor Cyan
+        }
+        else {
+            Write-Warning "    多半是 main 还没推上去（空库没有这个分支）。先把代码推上去，再跑一次本脚本就能补设。"
+        }
+        Write-Warning "    手动设置入口：Settings → Branches → Add rule → 勾 Require a pull request before merging + Require approvals(1)"
     }
 
     # ---- 收尾 ----

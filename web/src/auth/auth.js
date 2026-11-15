@@ -17,18 +17,6 @@
  * 失败一律抛 AuthError，页面只负责把 message 显示出来。
  */
 
-import { ApiError } from '../api/errors.js';
-
-/** 后端接口地址：给接口后改这里，或设 VITE_API_BASE 指向网关 */
-export const AUTH_BASE = import.meta.env.VITE_AUTH_BASE || '';
-export const ENDPOINTS = {
-  login: '/api/v1/auth/login',
-  register: '/api/v1/auth/register',
-  logout: '/api/v1/auth/logout',
-  /** GET /api/v1/users/check?username=&email=&phone= → { username: true, email: true, phone: true } */
-  check: '/api/v1/users/check'
-};
-
 export class AuthError extends Error {
   constructor(message, field = '') {
     super(message);
@@ -48,6 +36,11 @@ export const USERNAME_RE = /^[\u4e00-\u9fa5A-Za-z0-9_-]{3,20}$/;
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 /** 中国大陆手机号；国际号码接后端后再放宽 */
 export const PHONE_RE = /^1[3-9]\d{9}$/;
+
+/** 后端约定：用户名不能长成手机号的样子，否则登录时无法判别走哪条路 */
+export function looksLikePhone(value = '') {
+  return /^1\d{10}$/.test(value);
+}
 
 export function normalizeUsername(value = '') {
   return value.trim();
@@ -86,6 +79,7 @@ export function validate({ mode, username, account, password, confirm, email, ph
     else if (name.length < 3) errors.username = '用户名至少 3 个字符';
     else if (name.length > 20) errors.username = '用户名最多 20 个字符';
     else if (!USERNAME_RE.test(name)) errors.username = '只能用中文、字母、数字、下划线或连字符';
+    else if (looksLikePhone(name)) errors.username = '用户名不能是 11 位纯数字（会和手机号登录混淆）';
   } else {
     const key = (account || '').trim();
     if (!key) errors.account = '请输入用户名、邮箱或手机号';
@@ -93,12 +87,12 @@ export function validate({ mode, username, account, password, confirm, email, ph
 
   if (!password) errors.password = '请输入密码';
   else if (password.length < 6) errors.password = '密码至少 6 位';
+  else if (password.length > 128) errors.password = '密码最多 128 位';
 
   if (mode === 'register') {
-    if (!mail) errors.email = '请输入邮箱';
-    else if (!EMAIL_RE.test(mail)) errors.email = '邮箱格式不正确';
-    if (!tel) errors.phone = '请输入手机号';
-    else if (!PHONE_RE.test(tel)) errors.phone = '请输入 11 位中国大陆手机号';
+    // 邮箱、手机号都是可选的：填了才校验格式，空着交给后端存 null
+    if (mail && !EMAIL_RE.test(mail)) errors.email = '邮箱格式不正确';
+    if (tel && !PHONE_RE.test(tel)) errors.phone = '请输入 11 位中国大陆手机号';
 
     if (!confirm) errors.confirm = '请再输入一次密码';
     else if (confirm !== password) errors.confirm = '两次输入的密码不一致';
@@ -245,52 +239,17 @@ export function listLocalUsers() {
 }
 
 /* ------------------------------------------------------------------ *
- * live：给接口后把 createLiveAuth() 传进 App 即可（默认仍走 mock）
+ * 模式选择
+ *
+ * live 认证不在这里实现 —— 走 src/api/backend.js（后端 B 组的 v0.3.0 客户端）。
+ * 保留这个函数只为 mock 演示与「未配置后端时不误连」的显式失败。
  * ------------------------------------------------------------------ */
 
-async function post(path, body) {
-  let response;
-  try {
-    response = await fetch(AUTH_BASE + path, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-      credentials: 'include'
-    });
-  } catch {
-    throw new AuthError('连不上服务器，请稍后重试');
-  }
-
-  if (!response.ok) {
-    // 后端若返回 { message, field }，直接把文字透给用户；否则按状态码兜底
-    let detail = null;
-    try {
-      detail = await response.json();
-    } catch {
-      /* 非 JSON 响应，用状态码兜底 */
-    }
-    const message =
-      detail?.message ||
-      (response.status === 409 ? '这个用户名已被占用' : '账号或密码不正确');
-    throw new AuthError(message, detail?.field || '');
-  }
-
-  const data = await response.json();
-  return data?.data !== undefined ? data.data : data;
-}
-
-export function createLiveAuth() {
-  return {
-    mode: 'live',
-    login: (body) => post(ENDPOINTS.login, body),
-    register: (body) => post(ENDPOINTS.register, body),
-    logout: () => post(ENDPOINTS.logout, {}).catch(() => {}),
-    check: (body) => post(ENDPOINTS.check, body).catch(() => null)
-  };
-}
-
 export function createAuth(mode = 'mock') {
-  return mode === 'live' ? createLiveAuth() : createMockAuth();
+  if (mode === 'live') {
+    throw new Error('live 模式请使用 createBackend()，本地 mock 认证不处理令牌与过期。');
+  }
+  return createMockAuth();
 }
 
 /* ------------------------------------------------------------------ *

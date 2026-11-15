@@ -1,0 +1,191 @@
+/**
+ * 正式后端适配层（Gravity v0.3.0）
+ *
+ * 页面只认这里的形状，不直接碰 authApi：
+ *   login({account,password})            → { token, user }
+ *   register({username,email,phone,password}) → { user }
+ *   check({username,email,phone})        → { [字段]: true=可用 }
+ *   restore()                            → { token, user } | null
+ *   logout()
+ *   me()
+ *   saveTags(labels) / savePublic(bool) / saveDiscover(bool) / saveNickname(name)
+ *   radar(signal)                        → { nodes, demo, demoNotice, ttl }
+ *
+ * 与 mockApi 的区别：这里所有写操作都会真的落库，失败必须往上抛，
+ * 页面据此回滚开关与标签，不能「本地成功、后端失败」地假装保存了。
+ */
+
+import { createAuthClient, AuthError, radarPollDelay } from './authApi.js';
+
+/** 后端地址：只填 origin，不带 /api/v1。构建时用 VITE_API_BASE 注入 */
+export const API_BASE = (import.meta.env.VITE_API_BASE || '').trim();
+
+/**
+ * 开发期允许留空：留空就走同源 /api/v1，由 vite.config.js 的代理转发到后端，
+ * 这样本机调试不用纠结 CORS。打包产物没有代理，必须显式给出后端地址。
+ */
+const ALLOW_SAME_ORIGIN = Boolean(import.meta.env.DEV);
+
+/** 后端资料 → 页面用户。昵称缺失时退回用户名，页面不显示空白 */
+export function toUser(me) {
+  if (!me || typeof me !== 'object') return null;
+  const username = me.username || me.login || '';
+  return {
+    id: me.id ?? me.uid ?? username,
+    username,
+    nickname: me.nickname || username,
+    email: me.email || '',
+    phone: me.phone || '',
+    tags: Array.isArray(me.tags) ? me.tags : [],
+    public: me.public !== false,
+    discover: me.discover !== false,
+    createdAt: me.created_at || null
+  };
+}
+
+export function createBackend({ baseUrl = API_BASE, onExpired = () => {} } = {}) {
+  const base = String(baseUrl || '').trim();
+  if (!base && !ALLOW_SAME_ORIGIN) {
+    throw new Error(
+      '缺少 VITE_API_BASE：live 模式必须给出后端地址，如 http://192.168.1.10:8000（只填 origin）'
+    );
+  }
+  const client = createAuthClient({ baseUrl: base });
+
+  /** 401 统一出口：通知 App 回登录页，同时把错误继续抛给调用方 */
+  function guard(error) {
+    if (error instanceof AuthError && error.status === 401) onExpired(error);
+    throw error;
+  }
+
+  async function me() {
+    try {
+      return toUser(await client.me());
+    } catch (error) {
+      return guard(error);
+    }
+  }
+
+  return {
+    mode: 'live',
+    baseUrl: client.baseUrl,
+    pollDelay: radarPollDelay,
+
+    async register({ username, email, phone, password }) {
+      try {
+        // 后端把空白可选字段当 null，别发空字符串过去
+        const body = {
+          username,
+          password,
+          ...(email ? { email } : {}),
+          ...(phone ? { phone } : {})
+        };
+        const created = await client.register(body);
+        return { user: toUser(created) };
+      } catch (error) {
+        return guard(error);
+      }
+    },
+
+    async login({ account, password }) {
+      try {
+        await client.login(account, password);
+      } catch (error) {
+        return guard(error);
+      }
+      // 登录只回令牌，资料要再取一次；取不到也不影响「已登录」，用账号名兜底
+      let user = null;
+      try {
+        user = toUser(await client.me());
+      } catch {
+        user = toUser({ username: account });
+      }
+      return { token: client.token(), user };
+    },
+
+    async check({ username, email, phone } = {}) {
+      const fields = {};
+      if (username) fields.username = username;
+      if (email) fields.email = email;
+      if (phone) fields.phone = phone;
+      if (!Object.keys(fields).length) return {};
+      return client.checkAvailability(fields);
+    },
+
+    async restore() {
+      if (!client.token()) return null;
+      try {
+        const user = toUser(await client.me());
+        return user ? { token: client.token(), user } : null;
+      } catch (error) {
+        if (error instanceof AuthError && error.status === 401) {
+          client.clear();
+          return null;
+        }
+        throw error;
+      }
+    },
+
+    async logout() {
+      // 客户端已经把 401 当成功处理；网络失败会抛出来 —— 此时不能清本地凭证，
+      // 否则「后端没收到，网页却显示已退出」，再进来会以为自己是匿名状态。
+      await client.logout();
+      client.clear();
+    },
+
+    me,
+
+    async saveTags(labels) {
+      // 后端按词表归一；这里只传归一后的中文标准词，最多 8 类
+      try {
+        await client.updateProfile({ tags: labels.slice(0, 8) });
+      } catch (error) {
+        return guard(error);
+      }
+      return me();
+    },
+
+    async savePublic(value) {
+      try {
+        await client.updateProfile({ public: Boolean(value) });
+      } catch (error) {
+        return guard(error);
+      }
+      return me();
+    },
+
+    async saveDiscover(value) {
+      try {
+        await client.consent(Boolean(value));
+      } catch (error) {
+        return guard(error);
+      }
+      return me();
+    },
+
+    async saveNickname(nickname) {
+      try {
+        await client.updateProfile({ nickname });
+      } catch (error) {
+        return guard(error);
+      }
+      return me();
+    },
+
+    /** 雷达：把后端的 demo / demo_notice / ttl 一并带出来，页面要如实标注 */
+    async radar(signal) {
+      try {
+        const result = await client.radar(signal);
+        return {
+          nodes: result.nodes,
+          demo: Boolean(result.demo),
+          demoNotice: result.demo_notice || '',
+          ttl: result.ttl_seconds
+        };
+      } catch (error) {
+        if (error instanceof AuthError) return guard(error);
+        throw error;
+      }
+    }
+  };
+}

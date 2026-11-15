@@ -1,0 +1,281 @@
+/**
+ * 后端 v0.3.0 浏览器客户端（来自后端 B 组的 frontend/auth-api.js）
+ *
+ * 原样保留后端的会话与契约逻辑，只加了三处本项目需要的能力，均以
+ * 「本地改动」标注，方便下次换新版本时逐条对回来：
+ *   1. request 接受外部 AbortSignal —— 雷达轮询卸载时要能真取消
+ *   2. token() / expire() —— 页面层需要知道「当前是否已登录」与主动清场
+ *   3. saveTags 等业务封装放在 backend.js，本文件只管 HTTP 与契约
+ *
+ * 约定：baseUrl 是后端 origin，不带 /api/v1；令牌存 sessionStorage，1 小时有效。
+ */
+
+export class AuthError extends Error {
+  constructor(message, code, status = 0) {
+    super(message);
+    this.name = 'AuthError';
+    this.code = code;
+    this.status = status;
+  }
+}
+
+/** 把后端原始节点转成页面用的形状：user_id 转字符串、last_seen 转毫秒 */
+export function adaptRadar(result) {
+  const invalid = () => {
+    throw new AuthError('雷达响应不符合接口约定。', 'CONTRACT_ERROR');
+  };
+  if (
+    !result ||
+    !Array.isArray(result.nodes) ||
+    !Number.isInteger(result.ttl_seconds) ||
+    result.ttl_seconds < 0 ||
+    result.ttl_seconds > 60 ||
+    (result.demo !== undefined && typeof result.demo !== 'boolean') ||
+    (result.demo_notice !== undefined && typeof result.demo_notice !== 'string')
+  ) {
+    invalid();
+  }
+  const ids = new Set();
+  const nodes = result.nodes.map((node) => {
+    if (
+      !node ||
+      !Number.isSafeInteger(node.user_id) ||
+      ids.has(node.user_id) ||
+      typeof node.nickname !== 'string' ||
+      !node.nickname.trim() ||
+      !Number.isFinite(node.score) ||
+      node.score < 0 ||
+      node.score > 1 ||
+      typeof node.reason !== 'string' ||
+      typeof node.method !== 'string' ||
+      !node.method ||
+      !Number.isSafeInteger(node.last_seen) ||
+      node.last_seen < 0 ||
+      !Number.isSafeInteger(node.last_seen * 1000) ||
+      node.signal !== 'observed' ||
+      !Number.isInteger(node.rssi) ||
+      node.rssi < -127 ||
+      node.rssi > 0 ||
+      (node.demo !== undefined && typeof node.demo !== 'boolean')
+    ) {
+      invalid();
+    }
+    ids.add(node.user_id);
+    return {
+      ...node,
+      user_id: String(node.user_id),
+      last_seen: node.last_seen * 1000,
+      demo: node.demo ?? false
+    };
+  });
+  return { ...result, demo: result.demo ?? false, nodes };
+}
+
+/** 空结果 5 秒一轮，有节点 2 秒一轮 */
+export function radarPollDelay(result) {
+  return result.ttl_seconds === 0 ? 5000 : 2000;
+}
+
+export function createAuthClient({
+  baseUrl = '',
+  storage = globalThis.sessionStorage,
+  fetchImpl = globalThis.fetch,
+  now = () => Date.now(),
+  timeoutMs = 10000
+} = {}) {
+  const base = baseUrl.trim().replace(/\/+$/, '');
+  if (base) {
+    const url = new URL(base);
+    if (
+      !['http:', 'https:'].includes(url.protocol) ||
+      url.pathname !== '/' ||
+      url.search ||
+      url.hash ||
+      url.username ||
+      url.password
+    ) {
+      throw new Error('API_BASE_URL 应为服务器地址，如 http://192.168.1.10:8000，不含 /api/v1。');
+    }
+  }
+  const key = `gravity.account.v1:${base || 'same-origin'}`;
+
+  function clearSession() {
+    storage.removeItem(key);
+  }
+
+  function readSession() {
+    const raw = storage.getItem(key);
+    if (!raw) return null;
+    try {
+      const value = JSON.parse(raw);
+      if (
+        typeof value.access_token === 'string' &&
+        value.access_token &&
+        Number.isFinite(value.expires_at)
+      ) {
+        return value;
+      }
+    } catch {
+      /* 本地状态坏了就当没有 */
+    }
+    clearSession();
+    return null;
+  }
+
+  async function request(path, { method = 'GET', body, authenticated = false, signal } = {}) {
+    const headers = {};
+    let usedToken = null;
+    if (body !== undefined) headers['Content-Type'] = 'application/json';
+    if (authenticated) {
+      const saved = readSession();
+      if (!saved || saved.expires_at <= now()) {
+        clearSession();
+        throw new AuthError('登录已过期，请重新登录。', 'USER_UNAUTHORIZED', 401);
+      }
+      headers.Authorization = `Bearer ${saved.access_token}`;
+      usedToken = saved.access_token;
+    }
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    // 本地改动 1：把调用方的取消信号并进来，离开页面时不再等 10 秒
+    const relay = () => controller.abort();
+    if (signal) {
+      if (signal.aborted) controller.abort();
+      else signal.addEventListener('abort', relay, { once: true });
+    }
+
+    try {
+      const response = await fetchImpl(`${base}/api/v1${path}`, {
+        method,
+        headers,
+        body: body === undefined ? undefined : JSON.stringify(body),
+        signal: controller.signal,
+        credentials: 'omit',
+        cache: 'no-store'
+      });
+      if (response.status === 401 && authenticated && readSession()?.access_token === usedToken) {
+        clearSession();
+      }
+      let data;
+      // 本地改动 3：204 无正文也要当成功。退出接口在部分实现里回 204，
+      // 原逻辑会把它读成「服务器没有返回有效 JSON」，从而误报退出失败。
+      if (response.status === 204) {
+        data = {};
+      } else {
+        try {
+          data = await response.json();
+        } catch {
+          throw new AuthError(
+            '服务器没有返回有效 JSON，请检查后端地址。',
+            'INVALID_RESPONSE',
+            response.status
+          );
+        }
+      }
+      if (!response.ok) {
+        throw new AuthError(
+          data.error?.message || '请求失败，请稍后重试。',
+          data.error?.code || 'HTTP_ERROR',
+          response.status
+        );
+      }
+      return data;
+    } catch (error) {
+      if (signal?.aborted) throw new DOMException('Cancelled', 'AbortError');
+      if (error instanceof AuthError) throw error;
+      throw new AuthError(
+        controller.signal.aborted
+          ? '请求超时，请检查网络后重试。'
+          : '无法连接服务器，请检查网络、后端地址及跨域配置。',
+        'NETWORK_ERROR'
+      );
+    } finally {
+      clearTimeout(timer);
+      signal?.removeEventListener('abort', relay);
+    }
+  }
+
+  return {
+    baseUrl: base,
+
+    async register(identifier, password) {
+      const body =
+        typeof identifier === 'object' && identifier !== null
+          ? identifier
+          : { login: identifier, password };
+      return request('/auth/register', { method: 'POST', body });
+    },
+
+    async checkAvailability(fields) {
+      const query = new URLSearchParams(
+        Object.entries(fields).filter(([, value]) => value !== null && value !== undefined)
+      );
+      return request(`/users/check?${query}`);
+    },
+
+    async login(account, password, { legacy = false } = {}) {
+      const body = legacy ? { login: account, password } : { account, password };
+      const result = await request('/auth/login', { method: 'POST', body });
+      if (
+        typeof result.access_token !== 'string' ||
+        !result.access_token ||
+        result.token_type !== 'bearer' ||
+        !Number.isFinite(result.expires_in) ||
+        result.expires_in <= 0
+      ) {
+        throw new AuthError('登录响应格式不正确。', 'INVALID_RESPONSE');
+      }
+      storage.setItem(
+        key,
+        JSON.stringify({
+          access_token: result.access_token,
+          expires_at: now() + result.expires_in * 1000
+        })
+      );
+      return result;
+    },
+
+    me(signal) {
+      return request('/me', { authenticated: true, signal });
+    },
+
+    updateProfile(profile) {
+      return request('/me', { method: 'PUT', body: profile, authenticated: true });
+    },
+
+    consent(enabled) {
+      return request('/consent', { method: 'PUT', body: { enabled }, authenticated: true });
+    },
+
+    async radar(signal) {
+      return adaptRadar(await request('/radar', { authenticated: true, signal }));
+    },
+
+    async restore() {
+      return readSession() ? request('/me', { authenticated: true }) : null;
+    },
+
+    async logout() {
+      const token = readSession()?.access_token;
+      try {
+        await request('/auth/logout', { method: 'POST', authenticated: true });
+      } catch (error) {
+        if (error.status !== 401) throw error;
+      }
+      if (readSession()?.access_token === token) clearSession();
+    },
+
+    /** 本地改动 2：页面层判断登录态，不再自己读存储 */
+    token() {
+      const saved = readSession();
+      return saved && saved.expires_at > now() ? saved.access_token : '';
+    },
+    expireAt() {
+      return readSession()?.expires_at || 0;
+    },
+    clear() {
+      clearSession();
+    }
+  };
+}

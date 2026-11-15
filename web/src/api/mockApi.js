@@ -22,6 +22,7 @@ const BASE_NODES = [
     signal: 'BLE',
     rssi: -52,
     tags: ['触觉反馈', '具身交互', '力觉渲染'],
+    offers: ['触觉反馈', '力觉渲染', 'Unity'],
     bearing: 42,
     distance: 0.32
   },
@@ -36,6 +37,7 @@ const BASE_NODES = [
     signal: 'BLE',
     rssi: -61,
     tags: ['检索增强', '知识图谱', '评测集'],
+    offers: ['RAG 评测集', 'Python 数据分析', '检索增强'],
     bearing: 128,
     distance: 0.58
   },
@@ -50,6 +52,7 @@ const BASE_NODES = [
     signal: 'BLE',
     rssi: -68,
     tags: ['空间叙事', '参数化设计', '三维重建'],
+    offers: ['参数化设计', 'Three.js', '装置搭建'],
     bearing: 205,
     distance: 0.44
   },
@@ -64,6 +67,7 @@ const BASE_NODES = [
     signal: 'BLE',
     rssi: -74,
     tags: ['脑机接口', '信号处理', 'ESP32'],
+    offers: ['ESP32', '嵌入式', '信号处理'],
     bearing: 300,
     distance: 0.71
   },
@@ -78,8 +82,39 @@ const BASE_NODES = [
     signal: 'BLE',
     rssi: -83,
     tags: ['拓扑数据分析', '图论'],
+    offers: ['图论', '拓扑数据分析'],
     bearing: 340,
     distance: 0.86
+  },
+  {
+    user_id: 'u_6d12ab',
+    nickname: '陆行',
+    department: '机械工程学院 · 硕士一年级',
+    score: 0.6894,
+    reason:
+      '你们在同一个创客空间：他做过三轮结构迭代，正缺一个把装置接进网页的人。',
+    method: 'tag-cosine + project-board',
+    signal: 'BLE',
+    rssi: -69,
+    tags: ['工业设计', '增材制造'],
+    offers: ['结构设计', '3D 打印', '产品原型'],
+    bearing: 76,
+    distance: 0.51
+  },
+  {
+    user_id: 'u_8f03c7',
+    nickname: '沈知微',
+    department: '公共卫生学院 · 博士三年级',
+    score: 0.7135,
+    reason:
+      '她长期做实验设计与统计把关，你们楼里另一个组刚请她看过同样的样本量问题。',
+    method: 'tag-cosine + method-match',
+    signal: 'BLE',
+    rssi: -77,
+    tags: ['概率统计', '实验设计'],
+    offers: ['统计方法', '论文写作', '实验设计'],
+    bearing: 262,
+    distance: 0.63
   }
 ];
 

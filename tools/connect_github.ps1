@@ -30,7 +30,7 @@ Set-Location $root
 
 # 版本横幅：旧脚本没有这几行。跑起来先看到它，就不会误执行旧副本。
 Write-Host "============================================================" -ForegroundColor Cyan
-Write-Host " Gravity · GitHub 连接脚本 v2（Basic 认证修复 / 2026-11-15）" -ForegroundColor Cyan
+Write-Host " Gravity · GitHub 连接脚本 v3（修证书链 / 2026-11-15）" -ForegroundColor Cyan
 Write-Host " 脚本路径：$PSCommandPath" -ForegroundColor Cyan
 Write-Host "============================================================" -ForegroundColor Cyan
 Write-Host "仓库：$root`n"
@@ -127,9 +127,19 @@ try {
     }
 
     # ---- 3. 设置 remote 并推送 ----
-    # git push / ls-remote 会把进度写到 stderr；PS 5.1 的 Stop 模式会把 native stderr
+    # git push 会把进度写到 stderr；PS 5.1 的 Stop 模式会把 native stderr
     # 误判成致命错误，因此这一段切到 Continue，靠 $LASTEXITCODE 判断成败。
+    #
+    # 【2026-11-15 实测教训】曾用 GIT_CONFIG_NOSYSTEM=1 绕开系统级
+    # credential.helper=manager，结果连系统级 http.sslbackend=schannel 一起丢掉，
+    # 报 schannel: CRYPT_E_NO_REVOCATION_CHECK，连公开仓库都读不到。
+    # 实测：默认配置 ls-remote 公开仓库 ExitCode=0；设了 NOSYSTEM 则 128。
+    # 结论：绝不能忽略系统配置；只用 GCM_INTERACTIVE=Never 防弹窗挂死即可，
+    # 系统级 manager 只在服务端返回 401 后才会被调用，token 有效时不会触发。
     $ErrorActionPreference = "Continue"
+    $env:GIT_CONFIG_NOSYSTEM = $null
+    $env:GCM_INTERACTIVE = "Never"
+    $env:GIT_TERMINAL_PROMPT = "0"
     $url = "https://github.com/$Owner/$Repo.git"
     # 不用 `git remote get-url`：还没设 origin 时会往 stderr 写 "No such remote"
     $current = (& git config --get remote.origin.url 2>$null | Out-String).Trim()
@@ -143,70 +153,128 @@ try {
     Write-Host "[3/5] remote = $url（地址里不含 token）"
 
     # git 的 smart HTTP 只认 Basic（用户名任意 + token 当密码）；Bearer 只对 REST API 有效。
-    # 同时显式禁用 credential.helper：Windows 的 Git Credential Manager 会另塞一份凭据，
-    # 与 extraheader 里的 Authorization 冲突，GitHub 会回 "remote: invalid credentials"。
-    # 本机 PortableGit 的 system 级 gitconfig 写死了 credential.helper=manager，
-    # 用 -c 追加空值未必压得住，故让本次进程直接忽略 system 配置；
-    # GCM_INTERACTIVE=Never 保证万一残留也不会弹浏览器把窗口挂死。
-    $env:GIT_CONFIG_NOSYSTEM = "1"
-    $env:GCM_INTERACTIVE = "Never"
     $basic = [Convert]::ToBase64String(
         [Text.Encoding]::ASCII.GetBytes("x-access-token:$token"))
     $gitAuth = @(
         "-c", "credential.helper=",
         "-c", "http.extraheader=AUTHORIZATION: basic $basic"
     )
-    $helpers = (& git config --get-all credential.helper 2>$null | Out-String).Trim()
-    if ($helpers) { Write-Warning "仍有凭据管理器：$helpers（可能干扰推送）" }
 
-    # 先探远端：必须看退出码。认证失败时输出同样是空的，不能误判成「空库」继续推。
-    $refs = (& git @gitAuth ls-remote origin 2>$null | Out-String).Trim()
-    if ($LASTEXITCODE -ne 0) {
-        throw "读取远端失败（认证或网络）。token 需勾 repo 权限且未过期；若仍失败请检查网络/代理。"
+    # 统一执行 git：捕获 stdout+stderr 拿到真实报错，输出前把 token / base64 打码。
+    # 之前用 2>$null 把错误全吞了，只剩一句「认证或网络」，无法定位；
+    # 打码是为了用户截图时不会把明文 token 发出来。
+    function Invoke-Git([string[]]$Argv) {
+        # native stderr 在 PS 5.1 里会变成 ErrorRecord，直接 Out-String 会带上
+        # 「所在位置 行:xxx / CategoryInfo」一堆包装；先转成纯文本再拼接。
+        $lines = & git @Argv 2>&1 | ForEach-Object {
+            if ($_ -is [System.Management.Automation.ErrorRecord]) { $_.ToString() }
+            else { [string]$_ }
+        }
+        $code = $LASTEXITCODE
+        $raw = ($lines -join "`n")
+        $safe = $raw.Replace($token, "***TOKEN***").Replace($basic, "***BASIC***")
+        return @{ Code = $code; Text = $safe }
     }
-    if (-not [string]::IsNullOrWhiteSpace($refs)) {
-        Write-Warning "远端不是空库，已有提交。为避免覆盖他人历史，脚本停止推送。"
+
+    # 用已经验证能通的 REST API 判断远端是否为空库，替代 git ls-remote。
+    # git 探测一旦因证书/网络失败，输出同样是空的，容易被误判成「空库」继续推。
+    $ErrorActionPreference = "Stop"
+    $remoteBranches = @()
+    try { $remoteBranches = @(Invoke-Gh Get "/repos/$Owner/$Repo/branches?per_page=100") }
+    catch { Write-Warning "读取远端分支列表失败（空库常返回 409，按空库继续）：$($_.Exception.Message)" }
+    if ($remoteBranches.Count -gt 0) {
+        Write-Warning "远端已有分支：$($remoteBranches.name -join ', ')。为避免覆盖他人历史，停止推送。"
         Write-Warning "请先人工审阅：git fetch origin → git log origin/main，再决定 merge 或 rebase。"
-        Write-Host "`n远端内容：`n$refs"
         return
     }
+    Write-Host "    远端为空库（API 确认无分支），可以安全推送"
+    $ErrorActionPreference = "Continue"
 
-    $pushAuth = $gitAuth
-    & git @pushAuth push -u origin main
-    if ($LASTEXITCODE -ne 0) {
-        # 双保险：若 Basic 这条路仍不通，退回 Windows 凭据管理器（浏览器已授权过）
-        Write-Warning "Basic 推送失败，改用凭据管理器重试一次（可能再弹浏览器，按提示登录）…"
-        $env:GIT_CONFIG_NOSYSTEM = $null
-        $env:GCM_INTERACTIVE = $null
-        $pushAuth = @()
-        & git push -u origin main
-        if ($LASTEXITCODE -ne 0) {
-            throw "推送 main 失败（Basic 与凭据管理器两条路都不通）"
+    # 三条认证路径依次尝试，任一成功即停。每条都打印 Git 的原始报错（已打码）。
+    $pushOk = $false
+    $used = ""
+    $authUrl = "https://x-access-token:$token@github.com/$Owner/$Repo.git"
+
+    # A：Basic extraheader，remote 保持干净，push -u 可自然建立 upstream 跟踪
+    $rA = Invoke-Git (@($gitAuth) + @("push", "-u", "origin", "main"))
+    if ($rA.Code -eq 0) { $pushOk = $true; $used = "A/Basic" }
+    else {
+        Write-Warning "路线 A（Basic extraheader）失败，Git 原始输出：`n$($rA.Text)"
+        # B：把 token 放进 URL。git 会直接采用 URL 里的凭据，不再询问用户名，
+        #    也彻底绕开 credential.helper。该 URL 只在内存与本次命令行里，
+        #    不写入 .git/config；且 git 自己会在输出中隐藏 URL 的用户信息。
+        $rB = Invoke-Git @("-c", "credential.helper=", "push", $authUrl, "main:main")
+        if ($rB.Code -eq 0) {
+            $pushOk = $true; $used = "B/URL"
+            # 建立本地远端跟踪引用（不含任何凭据），让 git branch -vv 能看到 [origin/main]
+            & git update-ref refs/remotes/origin/main HEAD 2>$null
+            & git branch --set-upstream-to=origin/main main 2>$null | Out-Null
         }
-        Write-Host "[3/5] 已用凭据管理器推送成功" -ForegroundColor Green
+        else {
+            Write-Warning "路线 B（URL 内嵌凭据）失败，Git 原始输出：`n$($rB.Text)"
+            # C：交回 Windows 凭据管理器 / 浏览器授权
+            Write-Warning "最后改用凭据管理器重试（可能弹浏览器，按提示登录）…"
+            $env:GCM_INTERACTIVE = $null
+            $rC = Invoke-Git @("push", "-u", "origin", "main")
+            if ($rC.Code -eq 0) { $pushOk = $true; $used = "C/GCM" }
+            else { Write-Warning "路线 C 失败，Git 原始输出：`n$($rC.Text)" }
+        }
     }
-    & git @pushAuth push origin v0.1.0-scaffold
-    if ($LASTEXITCODE -ne 0) { Write-Warning "标签推送失败（不影响代码）" }
-    Write-Host "[3/5] 已推送 main 与标签 v0.1.0-scaffold" -ForegroundColor Green
+
+    if ($pushOk) {
+        Write-Host "    推送方式：$used"
+        $tagArgs = if ($used -eq "B/URL") {
+            @("-c", "credential.helper=", "push", $authUrl, "v0.1.0-scaffold")
+        }
+        elseif ($used -eq "C/GCM") { @("push", "origin", "v0.1.0-scaffold") }
+        else { @($gitAuth) + @("push", "origin", "v0.1.0-scaffold") }
+        $rT = Invoke-Git $tagArgs
+        if ($rT.Code -ne 0) { Write-Warning "标签推送失败（不影响代码）：`n$($rT.Text)" }
+
+        # API 复核：远端 main 的 sha 必须等于本地 HEAD，这是推送成功最硬的证据
+        $ErrorActionPreference = "Stop"
+        $localSha = (& git rev-parse HEAD 2>$null | Out-String).Trim()
+        $remoteSha = ""
+        try { $remoteSha = [string](Invoke-Gh Get "/repos/$Owner/$Repo/commits/main").sha }
+        catch { }
+        if ($remoteSha -and $remoteSha -eq $localSha) {
+            Write-Host "[3/5] 已推送 main 与标签；远端 main = $($localSha.Substring(0,7))，与本地一致 ✓" -ForegroundColor Green
+        }
+        else {
+            Write-Warning "[3/5] 代码已推送，但 API 复核未对上（本地 $($localSha.Substring(0,7)) / 远端 $remoteSha）。请到 GitHub 网页确认。"
+        }
+    }
+    else {
+        # 不中断：协作者与分支保护只依赖 REST API，推送失败也先把它们做完
+        Write-Warning "[3/5] 代码尚未推送（三条认证路径都没通）。上面已打印 Git 原始报错，请把它发给 E。"
+    }
 
     # API 段恢复 Stop，让 Invoke-Gh 的失败能被外层 catch 捕获
     $ErrorActionPreference = "Stop"
 
-    # ---- 4. 核对已有协作者，补请剩下的 ----
+    # ---- 4. 核对已有协作者 + 待接受邀请，补请剩下的 ----
+    # GitHub 的 collaborators 接口只返回「已接受」的人；待接受的在 invitations 接口。
+    # 少算 invitations 会把「已邀请 3 人」误判成「只有 1 人、还差 3 人」，重复发邀请。
     $existing = @(Invoke-Gh Get "/repos/$Owner/$Repo/collaborators?per_page=100")
     $names = @($existing | ForEach-Object { $_.login })
-    Write-Host "    已有协作者 $($names.Count) 人：$($names -join ', ')"
+    $pending = @()
+    try { $pending = @(Invoke-Gh Get "/repos/$Owner/$Repo/invitations?per_page=100") }
+    catch { Write-Warning "读取待接受邀请失败（不影响推送）：$($_.Exception.Message)" }
+    $pendNames = @($pending | ForEach-Object { $_.invitee.login })
+    $allInvited = @($names + $pendNames | Where-Object { $_ } | Select-Object -Unique)
+    Write-Host "    已接受 $($names.Count) 人：$($names -join ', ')"
+    Write-Host "    待接受 $($pendNames.Count) 人：$($pendNames -join ', ')（需本人去邮箱点 Accept）"
     $teamSize = 4    # A/B/C/D 四位同学；E 本人是仓库主，不用邀请自己
-    $left = $teamSize - $names.Count
+    $left = $teamSize - $allInvited.Count
     if ($left -gt 0) {
         Write-Host "    按五人团队还差 $left 人（把用户名用 -Collaborators 传进来会自动邀请）"
     }
     else {
-        Write-Host "    四位同学都齐了"
+        Write-Host "    四位同学的邀请都已发出 ✓"
     }
 
     $people = @($Collaborators.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne "" })
-    $todo = @($people | Where-Object { $names -notcontains $_ })
+    $todo = @($people | Where-Object { $allInvited -notcontains $_ })
     if ($todo.Count -eq 0) {
         Write-Host "[4/5] 没有需要新邀请的人" -ForegroundColor Green
     }
@@ -241,13 +309,18 @@ try {
         Write-Host "[5/5] main 已保护：必须 PR + 1 人复核，禁止强推" -ForegroundColor Green
     }
     catch {
-        Write-Warning "自动设保护失败（免费私有库常见 403）：$($_.Exception.Message)"
-        Write-Warning "手动做：Settings → Branches → Add rule → 勾 Require a pull request + 1 approval"
+        Write-Warning "自动设保护失败（免费私有库常见 403；若 main 还没推上去，空库本来就没有这个分支）：$($_.Exception.Message)"
+        Write-Warning "代码推送成功后重跑一次本脚本即可补设；或手动：Settings → Branches → Add rule → 勾 Require a pull request + 1 approval"
         Write-Warning "若账号不支持保护，由 E 按 docs/05 的清单人工审核并记在 docs/项目记录.md。"
     }
 
     # ---- 收尾 ----
-    Write-Host "`n完成。当前状态：" -ForegroundColor Cyan
+    if ($pushOk) {
+        Write-Host "`n完成。当前状态：" -ForegroundColor Cyan
+    }
+    else {
+        Write-Host "`n部分完成（代码未推送）。当前状态：" -ForegroundColor Yellow
+    }
     & git remote -v
     & git log --oneline --decorate -1
     Write-Host "`n下一步：让每人在自己电脑上 clone，并设自己的 git config user.name / user.email。"
@@ -258,10 +331,11 @@ try {
     else {
         Write-Warning "本地身份仍是占位的 Gravity E。请执行：git config user.name `"你的真名`""
     }
+    Write-Host "`n用完请回 GitHub 把这把 token Delete（Revoke）。"
 }
 catch {
     Write-Error "出错了：$($_.Exception.Message)"
-    Write-Host "排查顺序：① token 是否勾了 repo 且未过期 ② 网络/代理是否正常 ③ 远端已有他人提交时脚本会主动停下（不是失败）"
+    Write-Host "请把本窗口从上到下的内容截图发给 E（token 已被打码，不会泄露）。"
     exit 1
 }
 finally {

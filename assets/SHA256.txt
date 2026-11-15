@@ -1,0 +1,12 @@
+# Gravity · assets 哈希清单（D-1 / D-2）
+# 版本：v0.1.0 ｜ 生成：2026-11-15 ｜ 工具：sha256sum（coreutils）
+#
+# 核对命令（仓库根目录）：
+#   sha256sum -c assets/SHA256.txt
+#
+# D-2 要核对的就是「发布件在 assets/ 里和前端里是不是同一份」：
+#   下面第 1 行与第 3 行必须完全相同。
+#   如果 C 换了模型而这里还没更新，两行就会不一样 —— 那就是「新名字配旧几何」。
+
+b0fce572092c25d3941f39e126e1076f711b238c03baad110cf6d887cb4cf7d1 *assets/gravity_lab_v0.1.0.glb
+b0fce572092c25d3941f39e126e1076f711b238c03baad110cf6d887cb4cf7d1 *web/public/models/lab/00_scene.glb

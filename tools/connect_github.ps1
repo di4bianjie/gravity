@@ -6,6 +6,9 @@
 #       只勾 repo 会被服务端拒绝推送（2026-11-15 实测）。网址见 .bat 打印的链接。
 # 【v6】[5/5] 的 403 是套餐限制（GitHub Free + 私有库不提供分支保护/规则集），
 #       不是 token 权限、不是空库、不是脚本写错，重跑不会生效。改为打印准确诊断与三条可行路径。
+# 【v7】18:40 学生包（学校邮箱 / Education 认证）确认走不通，不再推荐它。
+#       403 诊断改为指向 docs/17 的新三条路：免费组织 + Read + Fork PR（首选）/ 买 Pro / 人工兜底。
+#       另修正非 403 分支里「重跑就能补设」的残留误导（Free 私有库仍会 403）。
 #
 # 用法（直接双击桌面 Gravity_一键推送.bat 或 tools\connect_github.bat 即可）：
 #   .\tools\connect_github.ps1 -Owner zhiyuanqing -Repo gravity
@@ -43,7 +46,7 @@ Set-Location $root
 
 # 版本横幅：旧脚本没有这几行。跑起来先看到它，就不会误执行旧副本。
 Write-Host "============================================================" -ForegroundColor Cyan
-Write-Host " Gravity · GitHub 连接脚本 v6（403 套餐限制准确诊断 / 2026-11-15）" -ForegroundColor Cyan
+Write-Host " Gravity · GitHub 连接脚本 v7（学生包不可用 → docs/17 新三条路 / 2026-11-15）" -ForegroundColor Cyan
 Write-Host " 脚本路径：$PSCommandPath" -ForegroundColor Cyan
 Write-Host "============================================================" -ForegroundColor Cyan
 Write-Host "仓库：$root`n"
@@ -384,13 +387,14 @@ try {
             Write-Warning "    这是【套餐限制】，不是 token 权限不够、不是脚本写错、也不是空库。"
             Write-Warning "    GitHub Free + 私有库不提供 Branch Protection / Rulesets，重跑本脚本多少次都不会生效。"
             Write-Warning "    个人账号的私有库协作者也只能被授予 Write，网页里没有 Read 选项，降权这条路同样不通。"
-            Write-Host "    可选的三条路（详见 docs/14_仓库权限与PR强制方案.md）：" -ForegroundColor Cyan
-            Write-Host "      A 学生免费拿 GitHub Pro：https://education.github.com/pack 用学校邮箱认证，生效后重跑本脚本" -ForegroundColor Cyan
-            Write-Host "      B 改成 Public：Settings → General → Danger Zone → Change visibility，再重跑本脚本" -ForegroundColor Cyan
-            Write-Host "      C 保持私有免费：人工 PR 复核约定，E 每次合并记进 docs/项目记录.md；不要向评委宣称已有技术保护" -ForegroundColor Cyan
+            Write-Host "    学生包（学校邮箱 / Education 认证）已确认走不通，不要再试。当前三条路详见 docs/17_学生包不可用时的替代方案.md：" -ForegroundColor Cyan
+            Write-Host "      A' 免费组织 + Read 角色 + Fork 发 PR：零成本、仍私有、服务端强制『队员不能 WRITE』（首选）" -ForegroundColor Cyan
+            Write-Host "      C  直接买 GitHub Pro（约 4 USD/月）：地址不变、全队无感，生效后重跑本脚本即可设保护" -ForegroundColor Cyan
+            Write-Host "      B  保持私有免费：人工 PR 复核 + 自动告警，E 每次合并记进 docs/项目记录.md（兜底，非系统强制）" -ForegroundColor Cyan
+            Write-Host "      改 Public 不推荐：会公开教材 PDF、真名邮箱台账与提交历史" -ForegroundColor Cyan
         }
         else {
-            Write-Warning "    多半是 main 还没推上去（空库没有这个分支）。先把代码推上去，再跑一次本脚本就能补设。"
+            Write-Warning "    多半是 main 还没推上去（空库没有这个分支）。先把代码推上去；但 Free 私有库仍会 403，替代方案见 docs/17。"
         }
         Write-Warning "    手动设置入口：Settings → Branches → Add rule → 勾 Require a pull request before merging + Require approvals(1)"
     }

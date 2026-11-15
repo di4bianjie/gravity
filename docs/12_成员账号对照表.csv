@@ -1,8 +1,6 @@
 岗位,真实姓名,GitHub用户名,注册邮箱,邀请状态,身份已设,首次提交日期,备注
-A,朱墨涵,zhumohan632-rgb,待本人确认,已接受(主账号),否,待填,firmware/；2026-11-15 16:22 [4/5] 确认已接受
-A,朱墨涵,Vertin,待本人确认,旧号(待移除),否,待填,2026-11-15 16:26 本人确认也是朱墨涵；到 settings/access 核对是否仍在；建议移除
-B,刘昊昱,haoyuliu109,待本人确认,待接受(主账号),否,待填,backend/；需本人点 Accept；只接受这一封邀请
-B,刘昊昱,LiuHaoyu_LITTLEFOX,待本人确认,旧号(待撤销邀请),否,待填,2026-11-15 16:26 本人确认也是刘昊昱；建议撤销此 Pending 邀请
-C,练晓莹,2641215315-hub,待本人确认,已接受,否,待填,web/；2026-11-15 16:22 [4/5] 确认已接受；请确认是 GitHub @用户名
-D,官文婧,davidggg314,待本人确认,待接受(Pending Invite),否,待填,assets/；需本人点 Accept；邀请已发出；不要重复邀请
-E,刘慧,zhiyuanqing,3089104645@qq.com,组织Owner-无需邀请,是,2026-11-15,docs/ integration/ evidence/；历史提交已改真名；代码已推送；19:20 起组织 di4bianjie Owner；主库 di4bianjie/gravity
+A,朱墨涵,zhumohan632-rgb,待本人确认,已接受(Read),否,待填,firmware/；20:26 v8 已接受并降为 Read；权限页显示名 Vertin 就是本账号，不是旧号，勿删
+B,刘昊昱,haoyuliu109,待本人确认,待接受(邀请已设 Read),否,待填,backend/；唯一待办：本人去 invitations 点 Accept；权限页显示名 LiuHaoyu_LITTLEFOX 就是本账号的邀请，别当成旧号撤销
+C,练晓莹,2641215315-hub,待本人确认,已接受(Read),否,待填,web/；20:26 v8 已接受并降为 Read
+D,官文婧,davidggg314,待本人确认,已接受(Read),否,待填,assets/；20:30 用户确认 + 权限页双重核实已接受、Role=read
+E,刘慧,zhiyuanqing,3089104645@qq.com,组织Owner-无需邀请,是,2026-11-15,docs/ integration/ evidence/；历史提交已改真名；代码已推送；组织 di4bianjie Owner；主库 di4bianjie/gravity；权限页 Mixed roles 属正常，勿动

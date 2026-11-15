@@ -1,8 +1,13 @@
-﻿# Gravity · 成员邀请接受情况【只读查询】v1
+﻿# Gravity · 成员邀请接受情况【只读查询】v3
 # 只发 GET 请求：不改任何设置、不邀请、不撤销、不推送、不合并。
 # token 只在内存里，不写文件、不写日志、不打印。
 # 用法：双击 tools\check_members.bat 或桌面 Gravity_查看成员接受情况.bat
 #   也可手动： .\tools\check_members.ps1 -Owner di4bianjie -Repo gravity
+#
+# 【v3 / 2026-11-15 20:35】重要更正：权限页显示的是账号【显示名 name】，不是登录名 login。
+#   匿名 API 核实：zhumohan632-rgb 的 name=Vertin；haoyuliu109 的 name=LiuHaoyu__LITTLEFOX。
+#   所以页面上 "Vertin" / "LiuHaoyu_LITTLEFOX" 就是 A、B 本人，不是「旧号」，更不是多余账号；
+#   移除会把本人踢出仓库。名单只保留 5 位真人各一行，E 本人也计入 known，不再误报名单外。
 
 param(
     [string]$Owner = "di4bianjie",
@@ -22,21 +27,20 @@ if (-not (Test-Path (Join-Path $root ".git"))) {
 Set-Location $root
 
 Write-Host "============================================================" -ForegroundColor Cyan
-Write-Host " Gravity · 成员接受情况 只读查询 v2（不会改动仓库 / 组织 di4bianjie）" -ForegroundColor Cyan
+Write-Host " Gravity · 成员接受情况 只读查询 v3（不会改动仓库 / 组织 di4bianjie）" -ForegroundColor Cyan
 Write-Host " 脚本路径：$PSCommandPath" -ForegroundColor Cyan
 Write-Host "============================================================" -ForegroundColor Cyan
 Write-Host "仓库：$Owner/$Repo`n"
 
-# ---- 名单（一人一主账号；旧号只做核对，不自动删）----
+# ---- 名单（一人一行，共 5 位）----
+# 权限页的 Vertin / LiuHaoyu_LITTLEFOX 是显示名，不是账号，不再单列、不再提示移除。
 $mainUsers = @("zhumohan632-rgb", "haoyuliu109", "2641215315-hub", "davidggg314")
 $roster = @(
-    @{ Role = "A"; Name = "朱墨涵"; User = "zhumohan632-rgb";     Kind = "主账号" },
-    @{ Role = "A"; Name = "朱墨涵"; User = "Vertin";               Kind = "旧号-建议移除" },
-    @{ Role = "B"; Name = "刘昊昱"; User = "haoyuliu109";          Kind = "主账号" },
-    @{ Role = "B"; Name = "刘昊昱"; User = "LiuHaoyu_LITTLEFOX";   Kind = "旧号-建议撤销邀请" },
-    @{ Role = "C"; Name = "练晓莹"; User = "2641215315-hub";       Kind = "主账号" },
-    @{ Role = "D"; Name = "官文婧"; User = "davidggg314";          Kind = "主账号" },
-    @{ Role = "E"; Name = "刘慧";   User = "zhiyuanqing";          Kind = "仓库主-无需邀请" }
+    @{ Role = "A"; Name = "朱墨涵"; User = "zhumohan632-rgb";   Kind = "主账号(显示名 Vertin)" },
+    @{ Role = "B"; Name = "刘昊昱"; User = "haoyuliu109";        Kind = "主账号(显示名 LiuHaoyu_LITTLEFOX)" },
+    @{ Role = "C"; Name = "练晓莹"; User = "2641215315-hub";     Kind = "主账号" },
+    @{ Role = "D"; Name = "官文婧"; User = "davidggg314";        Kind = "主账号" },
+    @{ Role = "E"; Name = "刘慧";   User = "zhiyuanqing";        Kind = "仓库主-无需邀请" }
 )
 
 # ---- 读 token（不回显、不落盘）----
@@ -164,13 +168,17 @@ foreach ($r in $roster) {
     Emit ("     $($r.Role)  $($r.Name)  $u  [$($r.Kind)]  ->  $state") $col
 }
 
-# 名单外账号（含名字可能是旧号以外的误邀请）
+# 名单外账号核对：E 本人已计入 $known（组织 Owner 必然出现在协作者列表里）。
 $known = @($roster | ForEach-Object { $_.User })
 $outside = @(($accNames + $penNames) | Where-Object { $_ -and ($known -notcontains $_) } | Sort-Object -Unique)
 if ($outside.Count -gt 0) {
     Emit "" "Gray"
     Emit ("     名单外但已在协作者/邀请里：" + ($outside -join ", ")) "Yellow"
-    Emit "     请到 https://github.com/$Owner/$Repo/settings/access 人工核对，脚本不会自动删人。" "Yellow"
+    Emit "     请到 https://github.com/$Owner/$Repo/settings/access 人工核对；脚本不会自动删人。" "Yellow"
+}
+else {
+    Emit "" "Gray"
+    Emit "     名单外账号：无（页面上的 Vertin / LiuHaoyu_LITTLEFOX 是 A、B 的显示名，不是多余账号，勿删）" "Green"
 }
 
 Emit "" "Gray"
@@ -179,7 +187,7 @@ if ($missing.Count -eq 0) {
 }
 else {
     Emit ("结论：还有 " + $missing.Count + " 位主账号未接受 → " + ($missing -join "；")) "Yellow"
-    Emit "     催本人点 Accept invitation；旧号只核对，不要重复发邀请。" "Yellow"
+    Emit "     催本人点 Accept invitation；不要重复发邀请，也不要撤销那封 Pending 邀请。" "Yellow"
 }
 Emit "" "Gray"
 Emit "网页复核（不用 token）：https://github.com/$Owner/$Repo/settings/access" "Cyan"

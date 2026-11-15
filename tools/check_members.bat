@@ -18,8 +18,9 @@ if "%REPO%"=="" set "REPO=gravity"
 
 echo.
 echo  ============================================================
-echo   Gravity member status check v2  (READ ONLY / org di4bianjie)
-echo   If you do NOT see "v2" below, you are running an OLD copy.
+echo   Gravity member status check v3  (READ ONLY / org di4bianjie)
+echo   If you do NOT see "v3" below, you are running an OLD copy.
+echo   Vertin / LiuHaoyu_LITTLEFOX are DISPLAY NAMES, not old accounts.
 echo   Repo: %OWNER%/%REPO%
 echo   Look at each person's ROLE: it must be "read" in Fork mode.
 echo  ============================================================

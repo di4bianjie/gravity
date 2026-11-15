@@ -1,0 +1,66 @@
+【Gravity 仓库最新状态 · 请照做（11/15 晚）】
+
+主仓库地址（只认这一个，私有库，搜索框搜不到）：
+https://github.com/di4bianjie/gravity
+
+一、E 这边已经做完的事
+1. 仓库已从个人账号转到团队组织 di4bianjie，代码和全部提交记录都在
+2. 四位同学的权限已全部改成「只读 Read」——谁都不能直接 push 主仓库，
+   改动一律走「自己的 Fork + Pull Request」，这是 GitHub 服务端强制的，不是口头约定
+3. 主仓库代码已推送，仓库级 Fork 开关已开
+4. 还差 E 本人勾最后一个组织层开关（勾完大家才看得到 Fork 按钮）
+
+二、五个人当前状态（20:30 在 settings/access 逐条核对过）
+A 朱墨涵 zhumohan632-rgb：已接受，Read ✓
+B 刘昊昱 haoyuliu109：邀请已发、权限已是 Read，还差本人点 Accept ← 唯一待办
+C 练晓莹 2641215315-hub：已接受，Read ✓
+D 官文婧 davidggg314：已接受，Read ✓（已确认，不用再催她）
+E 刘慧 zhiyuanqing：组织 Owner，负责复核与合并
+
+⚠️ 重要澄清，谁都别删账号：
+权限页上看到的 Vertin 和 LiuHaoyu_LITTLEFOX，
+是 A、B 两个账号的「显示名」，不是另外注册的旧号，也不是多余账号。
+- Vertin 这一行的小字写着 zhumohan632-rgb，就是 A 朱墨涵本人
+- LiuHaoyu_LITTLEFOX 那封待接受邀请，就是发给 B 刘昊昱 haoyuliu109 的
+删掉任何一条 = 把 A 或 B 踢出仓库。名单里一共 5 条，正好 5 个人，没有多余账号。
+E 自己那行显示 Mixed roles / write 属于组织 Owner 的正常显示，也不用动。
+
+三、B 刘昊昱请做这一件事（1 分钟）
+登录 haoyuliu109 → 打开 https://github.com/invitations
+→ 找到 di4bianjie/gravity → 点 Accept invitation
+（邮箱里也有一封，7 天有效，没收到看垃圾箱）
+点完群里回一句「已接受」。其他四位直接从第四步开始。
+
+四、全员接下来的固定流程（附件里的 Git 记录就来自这里）
+1) 用【自己的账号】打开主仓库 → 右上角 Fork → Owner 选自己的个人账号（不要选组织）
+   E 是仓库主，不会 Fork，只负责合并。
+   如果暂时看不到 Fork 按钮，先群里说一声，是 E 那边组织层开关还没勾完，别自己折腾。
+2) 本地换成自己 Fork 的地址：
+   git clone https://github.com/<你的账号>/gravity.git
+   cd gravity
+3) 第一件事设真名（不设＝导出的 Git 记录是空的，附件直接退回）：
+   git config user.name "你的真名"
+   git config user.email "你的邮箱"
+   git config --local --get user.name    ← 打印出来核对
+4) 切自己的分支，只改自己的目录，至少 3 次提交，一件事一次提交：
+   git switch -c feat/<岗位小写>-<做的事>
+   git add .
+   git commit -m "feat(web): 说明改了什么"
+   git push -u origin feat/<岗位小写>-<做的事>
+   目录归属：A firmware/ · B backend/ · C web/ · D assets/ · E docs/
+5) 交改动：在自己 Fork 页面点 Contribute → Open pull request
+   base 选 di4bianjie/gravity 的 main，head 选自己刚推的分支
+   → 找一位【不是自己】的同学在 PR 里复核 → @ E 合并
+   E 用 Create a merge commit 合并，你们的原始提交和真名会完整进主库历史。
+
+注意：直接 push 主仓库会报 Permission denied，这是正常的，说明只读权限生效了，
+推到自己 Fork 才对。
+
+五、附件要求不变
+命名 Gravity_<岗位码>_<真名>_<YYYYMMDD>_v<版本>.zip
+五人都要：Git记录.txt、Git记录_团队图.txt、PR清单.csv、README_岗位说明.md、未执行清单.md
+生成命令：tools\export_git_record.bat "你的真名" 岗位码（双击 .bat，别双击 .ps1）
+中期检查前 3 天 23:59 交给 E；缺 Git 记录的退回，不代补。
+具体材料见 docs/02_附件整合清单.md。
+
+卡住了群里发「卡在第几步 + 报错原文 + 用的哪个账号」，别自己猜。

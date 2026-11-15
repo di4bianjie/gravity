@@ -1,9 +1,13 @@
 ﻿# Gravity · 一键连接 GitHub
 #
-# 【v8 / 组织 Fork 模式】仓库归组织 di4bianjie 所有，四位队员只有 Read 角色：
+# 【v8r2 / 组织 Fork 模式】仓库归组织 di4bianjie 所有，四位队员只有 Read 角色：
 #   做五件事：验证 token → 确认仓库归属 → 推送 main 与标签 → 把 A/B/C/D 设为 Read → 开 Fork 开关
 #   token 只在内存里，不写 .git/config、不写文件、不进日志。
 #   绝不在组织里自动新建空库：转移没做完就安全地停下并打印网页步骤。
+#   v8r2（20:35）：修正「名单外 = zhiyuanqing」误报。E 本人是组织 Owner，必然出现在
+#   协作者列表，之前提示「确认是旧号再移除」会诱导把仓库主自己踢掉；现在自动排除。
+#   另注：权限页显示的 Vertin / LiuHaoyu_LITTLEFOX 是 A、B 账号的【显示名】，
+#   不是旧号、不是多余账号，5 条记录正好 5 个人，谁都不要移除。
 # 【v5】token 必须同时有 repo 和 workflow 两个 scope（仓库含 .github/workflows/software-lab.yml）。
 # 【v6/v7】分支保护/规则集在 Free 私有库必然 403；学生包认证走不通，已放弃。
 #   v8 不再尝试分支保护 —— 队员连 push 权限都没有，比保护 main 更彻底。见 docs/17。
@@ -44,7 +48,7 @@ Set-Location $root
 
 # 版本横幅：旧脚本没有这几行。跑起来先看到它，就不会误执行旧副本。
 Write-Host "============================================================" -ForegroundColor Cyan
-Write-Host " Gravity · GitHub 连接脚本 v8（组织 Fork 模式 / di4bianjie / 2026-11-15）" -ForegroundColor Cyan
+Write-Host " Gravity · GitHub 连接脚本 v8r2（组织 Fork 模式 / di4bianjie / 2026-11-15 20:35）" -ForegroundColor Cyan
 Write-Host " 脚本路径：$PSCommandPath" -ForegroundColor Cyan
 Write-Host "============================================================" -ForegroundColor Cyan
 Write-Host "仓库：$root"
@@ -348,9 +352,18 @@ try {
     else {
         Write-Host "    四位同学的邀请都已发出 ✓"
     }
-    $extra = @($allInvited | Where-Object { $expected -notcontains $_ })
+    # v8r2（2026-11-15 20:30）修正误报：组织仓库的协作者列表里必然包含
+    # E 本人 zhiyuanqing（组织 Owner，role_name=admin）。之前把它算成「名单外/旧号」
+    # 并提示「确认是旧号再移除」，若照做会把仓库主自己踢掉，属于危险误导。
+    # 现在把自己永久排除，且警告里明确「绝不要移除 E 本人」。
+    $self = @($me.login, "zhiyuanqing") | Select-Object -Unique
+    $extra = @($allInvited | Where-Object { $expected -notcontains $_ -and $self -notcontains $_ })
     if ($extra.Count -gt 0) {
-        Write-Warning "    名单外但已邀请/已接受：$($extra -join ', ')。请到 https://github.com/$Owner/$Repo/settings/access 人工核对，确认是旧号再移除；脚本不会自动删人。"
+        Write-Warning "    名单外但已邀请/已接受：$($extra -join ', ')。请到 https://github.com/$Owner/$Repo/settings/access 人工核对；脚本不会自动删人。"
+        Write-Warning "    注意：E 本人 zhiyuanqing 是组织 Owner，属正常条目，绝不要移除。"
+    }
+    else {
+        Write-Host "    名单外账号：无（E 本人 zhiyuanqing 已排除，不是旧号）" -ForegroundColor Green
     }
 
     $todo = $missing

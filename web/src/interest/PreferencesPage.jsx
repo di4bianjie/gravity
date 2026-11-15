@@ -16,11 +16,14 @@ export default function PreferencesPage({
   onToast,
   onGotoRadar,
   onGotoTags,
-  onGotoFriends
+  onGotoFriends,
+  api = null,
+  mode = 'mock'
 }) {
+  const isLive = mode === 'live' && Boolean(api);
   return (
     <div className="page prefspage">
-      <PageHead crumb={['实验室', '偏好设置']} onBack={onBack} aside={<ModeChip mode="mock" />} />
+      <PageHead crumb={['实验室', '偏好设置']} onBack={onBack} aside={<ModeChip mode={mode} />} />
 
       <main className="page__body prefspage__body">
         <div className="tagpage__top prefspage__top">
@@ -30,8 +33,9 @@ export default function PreferencesPage({
               偏好<span>设置</span>
             </h1>
             <p className="tagpage__desc">
-              蓝牙靠近匹配、公开兴趣资料、匹配阈值三个开关都在这里。
-              改动立刻生效、立刻写进本机，不需要点保存。
+              {isLive
+                ? '两个开关对应后端的 discover 与 public 字段，改一次发一次请求，没有保存按钮。'
+                : '靠近匹配、公开兴趣资料、列表筛选阈值都在这里。两个开关改动立刻生效；阈值只影响本机列表显示。'}
             </p>
           </div>
           <div className="prefspage__acts">
@@ -51,11 +55,13 @@ export default function PreferencesPage({
         </div>
 
         <section className="tcard prefspage__card" aria-label="偏好开关">
-          <Preferences onToast={onToast} />
+          <Preferences onToast={onToast} api={api} mode={mode} />
         </section>
 
         <p className="tagflash tagflash--quiet" role="note">
-          这些设置只存这台电脑的浏览器（localStorage）。换设备或清站点数据会回到默认值。
+          {isLive
+            ? '两个开关保存到后端账号；关掉「靠近匹配」后本人雷达会为空，重新打开后硬件需要重新申请会话。'
+            : '这些设置只存这台电脑的浏览器（localStorage）。换设备或清站点数据会回到默认值。'}
         </p>
       </main>
     </div>

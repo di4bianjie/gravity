@@ -1889,3 +1889,255 @@
     padding: 18px 16px;
   }
 }
+
+/* ================================================================== *
+ * 匹配类型：筛选条 / 列表徽标 / 详情说明 / 「我在找·我能帮」
+ * ================================================================== */
+
+.mfilter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 6px;
+}
+
+.mfilter__btn {
+  padding: 4px 9px;
+  font: inherit;
+  font-size: 11.5px;
+  color: var(--muted-2);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.mfilter__btn b {
+  font-weight: 500;
+  opacity: 0.65;
+  margin-left: 2px;
+}
+
+.mfilter__btn:hover {
+  color: var(--amber-hi);
+  border-color: rgba(224, 160, 84, 0.35);
+}
+
+.mfilter__btn.is-on {
+  color: var(--amber-hi);
+  border-color: rgba(224, 160, 84, 0.55);
+  background: rgba(224, 160, 84, 0.08);
+}
+
+.mtype {
+  font-style: normal;
+  font-size: 10.5px;
+  line-height: 1;
+  padding: 3px 6px;
+  margin-left: 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted-2);
+  vertical-align: 1px;
+}
+
+.mtype--complement {
+  color: #8fd0b4;
+  border-color: rgba(143, 208, 180, 0.35);
+}
+
+.mtype--question {
+  color: #9db8dd;
+  border-color: rgba(157, 184, 221, 0.35);
+}
+
+.mtype--team {
+  color: var(--amber-hi);
+  border-color: rgba(224, 160, 84, 0.45);
+}
+
+.matchbox {
+  margin: 12px 0 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(242, 234, 217, 0.03);
+}
+
+.matchbox__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.matchbox__badge {
+  font-size: 10.5px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted-2);
+  font-weight: 400;
+}
+
+.matchbox__why,
+.matchbox__need,
+.matchbox__action {
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted-2);
+}
+
+.matchbox__need b {
+  color: var(--amber-hi);
+  font-weight: 500;
+}
+
+.matchbox--complement {
+  border-color: rgba(143, 208, 180, 0.28);
+}
+
+.matchbox--question {
+  border-color: rgba(157, 184, 221, 0.28);
+}
+
+.matchbox--team {
+  border-color: rgba(224, 160, 84, 0.32);
+}
+
+.needcard {
+  margin-top: 18px;
+}
+
+.needcard__lead {
+  margin: 0 0 14px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--muted-2);
+}
+
+.needcard__live {
+  color: var(--amber-hi);
+}
+
+.needcard__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.needcard__col h3 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.needcard__col h3 b {
+  font-weight: 400;
+  color: var(--muted-2);
+  margin-left: 4px;
+}
+
+.needcard__hint {
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  color: var(--muted-2);
+}
+
+.needcard__kinds {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.needcard__kind {
+  padding: 3px 8px;
+  font: inherit;
+  font-size: 11.5px;
+  color: var(--muted-2);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.needcard__kind.is-on {
+  color: var(--amber-hi);
+  border-color: rgba(224, 160, 84, 0.5);
+  background: rgba(224, 160, 84, 0.08);
+}
+
+.needcard__list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.needcard__list li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.needcard__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  font-size: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink, #f2ead9);
+}
+
+.needcard__tag i {
+  font-style: normal;
+  font-size: 10px;
+  color: var(--muted-2);
+  padding-left: 5px;
+  border-left: 1px solid var(--line);
+}
+
+.needcard__tag--question {
+  border-color: rgba(157, 184, 221, 0.3);
+}
+
+.needcard__tag--team {
+  border-color: rgba(224, 160, 84, 0.35);
+}
+
+.needcard__tag--offer {
+  border-color: rgba(143, 208, 180, 0.3);
+}
+
+.needcard__x {
+  border: 0;
+  background: transparent;
+  color: var(--muted-2);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.needcard__x:hover {
+  color: var(--amber-hi);
+}
+
+.needcard__empty {
+  font-size: 11.5px;
+  color: var(--muted-2);
+}
+
+@media (max-width: 900px) {
+  .needcard__grid {
+    grid-template-columns: 1fr;
+  }
+}

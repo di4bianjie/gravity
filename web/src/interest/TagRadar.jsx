@@ -39,7 +39,14 @@ export default function TagRadar({ dims = [], compare = null, height = 320 }) {
 
   return (
     <div className="tagradar" style={{ height }}>
-      <svg viewBox={`0 0 ${SIZE} ${SIZE}`} role="img" aria-label="标准化标签分布">
+      {/* 高度必须写成像素：父级是 grid + center，百分比高度在这里解析不出确定值，
+          SVG 就会按宽度撑成正方形，一路压到下面的文字上。 */}
+      <svg
+        viewBox={`0 0 ${SIZE} ${SIZE}`}
+        role="img"
+        aria-label="标准化标签分布"
+        style={{ height, width: 'auto', maxWidth: '100%' }}
+      >
         {/* 网格：四层同心多边形 */}
         {RINGS.map((ring) => (
           <polygon

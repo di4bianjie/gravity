@@ -20,6 +20,12 @@ param(
     [string]$GitName = ""
 )
 
+# 兼容旧入口：老版 .bat 会显式传 -Collaborators ""，把默认名单覆盖成空，
+# 结果「名单外」把全队都算进去，又误报「四位都已发出」。空值一律回落到默认名单。
+if ([string]::IsNullOrWhiteSpace($Collaborators)) {
+    $Collaborators = "zhumohan632-rgb,haoyuliu109,2641215315-hub,davidggg314"
+}
+
 $ErrorActionPreference = "Stop"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 [Console]::OutputEncoding = [Text.Encoding]::UTF8

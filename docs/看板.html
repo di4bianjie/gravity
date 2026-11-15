@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravity 中期检查看板 · 2026-11-15</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --ink:#1a1d21; --muted:#6b7280; --line:#e5e7eb;
+    --ok:#0f766e; --okbg:#e6f4f1; --doing:#a16207; --doingbg:#fdf6e3;
+    --todo:#6b7280; --todobg:#f3f4f6; --accent:#1d4ed8; --warn:#b91c1c; --warnbg:#fdecec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",system-ui,sans-serif;}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 22px 56px}
+  header{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;
+    border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:8px}
+  h1{font-size:22px;margin:0;letter-spacing:.5px}
+  .sub{color:var(--muted);font-size:13px}
+  .badge{margin-left:auto;font-size:12px;border:1px solid var(--line);background:var(--card);
+    padding:4px 10px;border-radius:999px;color:var(--muted)}
+  h2{font-size:15px;margin:30px 0 10px;letter-spacing:.3px;
+    display:flex;align-items:center;gap:8px}
+  h2::before{content:"";width:3px;height:14px;background:var(--accent);border-radius:2px}
+  .grid{display:grid;gap:12px}
+  .g5{grid-template-columns:repeat(auto-fit,minmax(196px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 15px}
+  .card h3{margin:0 0 8px;font-size:14px;display:flex;align-items:center;gap:7px}
+  .role{display:inline-flex;width:22px;height:22px;align-items:center;justify-content:center;
+    border-radius:6px;background:#eef2ff;color:var(--accent);font-weight:700;font-size:12px}
+  .tag{font-size:11px;padding:2px 7px;border-radius:999px;white-space:nowrap}
+  .t-ok{background:var(--okbg);color:var(--ok)}
+  .t-doing{background:var(--doingbg);color:var(--doing)}
+  .t-todo{background:var(--todobg);color:var(--todo)}
+  .t-warn{background:var(--warnbg);color:var(--warn)}
+  .kv{font-size:12.5px;color:var(--muted);margin:3px 0}
+  .kv b{color:var(--ink);font-weight:600}
+  ul.clean{margin:6px 0 0;padding-left:16px;font-size:12.5px;color:var(--muted)}
+  ul.clean li{margin:2px 0}
+  table{width:100%;border-collapse:collapse;background:var(--card);
+    border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13px}
+  th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#fafbfc;font-weight:600;font-size:12px;color:var(--muted);letter-spacing:.3px}
+  tr:last-child td{border-bottom:none}
+  .bar{height:6px;background:var(--todobg);border-radius:99px;overflow:hidden;margin-top:6px}
+  .bar i{display:block;height:100%;background:var(--ok);border-radius:99px}
+  .step{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;padding:7px 0;
+    border-bottom:1px dashed var(--line)}
+  .step:last-child{border-bottom:none}
+  .step .d{flex:0 0 72px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .note{margin-top:10px;font-size:12px;color:var(--muted);background:var(--card);
+    border-left:3px solid var(--accent);padding:10px 12px;border-radius:0 8px 8px 0}
+  .warnbox{border-left-color:var(--warn)}
+  code{background:#f1f3f5;padding:1px 5px;border-radius:4px;font-size:12px}
+  footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);
+    font-size:11.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:14px}
+  @media print{body{background:#fff}.wrap{max-width:none;padding:0} .card,table{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>GRAVITY · 中期检查看板</h1>
+    <span class="sub">AI 创客大赛 ｜ 教材 V2.0.0 / 接口基线 1.0</span>
+    <span class="badge">更新 2026-11-15 ｜ 维护：E</span>
+  </header>
+  <p class="kv" style="margin-top:12px">
+    中期检查日 <b>T_M 待学院通知</b> ｜ 各岗交件硬截止 <b>T_M − 3 天 23:59</b> ｜ E 提交整合材料 <b>T_M − 1 天 12:00</b>
+  </p>
+
+  <h2>五岗状态</h2>
+  <div class="grid g5">
+    <div class="card">
+      <h3><span class="role">A</span>硬件 <span class="tag t-todo">未并入</span></h3>
+      <p class="kv"><b>现状</b>　集成包未收到，仓库内只有并入口径说明</p>
+      <p class="kv"><b>阻塞</b>　固件包 + 上板条件</p>
+      <p class="kv"><b>下一步</b>　并入 → 改端口 8000 → 交合法/拒绝样例</p>
+    </div>
+    <div class="card">
+      <h3><span class="role">B</span>后端 <span class="tag t-todo">未并入</span></h3>
+      <p class="kv"><b>现状</b>　端口已定 8000，接口 9 项待答复</p>
+      <p class="kv"><b>阻塞</b>　<code>/radar</code> 与 <code>/radar/nodes</code> 二义</p>
+      <p class="kv"><b>下一步</b>　并入 → 起服务 → 冻结契约 → 交用例</p>
+    </div>
+    <div class="card">
+      <h3><span class="role">C</span>前端 <span class="tag t-ok">已并入</span></h3>
+      <p class="kv"><b>现状</b>　<code>npm run build</code> 通过，4.1 MB，7 个深链接</p>
+      <p class="kv"><b>阻塞</b>　无（mock 可独立演示）</p>
+      <p class="kv"><b>下一步</b>　九步截图 + 三态区分 + live 适配器收口</p>
+    </div>
+    <div class="card">
+      <h3><span class="role">D</span>建模 <span class="tag t-doing">部分</span></h3>
+      <p class="kv"><b>现状</b>　发布 GLB（2.98 MB）已在前端内</p>
+      <p class="kv"><b>阻塞</b>　缺 <code>.blend</code> 源与 SHA256 清单</p>
+      <p class="kv"><b>下一步</b>　交源文件 + 命名表 + 体积实测</p>
+    </div>
+    <div class="card">
+      <h3><span class="role">E</span>集成 <span class="tag t-ok">就绪</span></h3>
+      <p class="kv"><b>现状</b>　仓库、契约、体检、演练、导出脚本可用</p>
+      <p class="kv"><b>阻塞</b>　等 A/B/D 的包</p>
+      <p class="kv"><b>下一步</b>　收包 → 核 Git 记录 → 附件总目录 → 封版</p>
+    </div>
+  </div>
+
+  <h2>九个工程关口</h2>
+  <table>
+    <thead>
+      <tr><th style="width:46px">关口</th><th>名称</th><th style="width:88px">状态</th><th>出口判据</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>0</td><td>架构边界 / 主仓库 / 职责</td><td><span class="tag t-doing">待签收</span></td><td>同伴能按一条观察说明职责与依赖</td></tr>
+      <tr><td>1</td><td>分支 / 评审 / 冲突 / 合并</td><td><span class="tag t-todo">未执行</span></td><td>每人有提交与复核，main 记录清楚（演练脚本已通过）</td></tr>
+      <tr><td>2</td><td>目录 / 锁文件 / 环境</td><td><span class="tag t-doing">进行中</span></td><td>另一台电脑重装并启动</td></tr>
+      <tr><td>3</td><td>接口登记与变更</td><td><span class="tag t-doing">进行中</span></td><td>9 项待确认全部答复，不留空</td></tr>
+      <tr><td>4</td><td>软件模拟闭环</td><td><span class="tag t-todo">未执行</span></td><td>真实 HTTP 处理软件观察并贯通网页与书架</td></tr>
+      <tr><td>5</td><td>真实联调</td><td><span class="tag t-todo">未执行</span></td><td>单信标到双信标，覆盖撤回/断网/拒绝/恢复</td></tr>
+      <tr><td>6</td><td>自动回归与证据</td><td><span class="tag t-todo">未执行</span></td><td>分层跑完，模拟与实物分别标明范围</td></tr>
+      <tr><td>7</td><td>冻结发布</td><td><span class="tag t-todo">未执行</span></td><td>他人从同一提交复建</td></tr>
+      <tr><td>8</td><td>最终演示与验收</td><td><span class="tag t-todo">未执行</span></td><td>说明证据层级，演示可复查</td></tr>
+    </tbody>
+  </table>
+
+  <h2>关键路径（按 T_M 倒数）</h2>
+  <div class="grid g3">
+    <div class="card">
+      <h3>第一段 · 收包</h3>
+      <div class="step"><span class="d">T_M−10</span><span>五人 clone 仓库，各提一次；五个 PR 合并（含一次真实冲突）</span></div>
+      <div class="step"><span class="d">T_M−7</span><span>A/B/D 的包并入主仓库，<code>doctor</code> 的 WARN 减少</span></div>
+      <div class="step"><span class="d">T_M−6</span><span><b>接口冻结</b>：9 项待确认全部有答复；端口 8000 三处生效</span></div>
+    </div>
+    <div class="card">
+      <h3>第二段 · 跑通</h3>
+      <div class="step"><span class="d">T_M−5</span><span>B 起服务，<code>curl /api/v1/health</code> 200；C 交九步截图</span></div>
+      <div class="step"><span class="d">T_M−4</span><span>软件闭环：事件入库、雷达出节点、书架进问答</span></div>
+      <div class="step"><span class="d">T_M−3</span><span><b>附件封版</b>：清单 100% 打勾，Git 记录齐全</span></div>
+    </div>
+    <div class="card">
+      <h3>第三段 · 交材料</h3>
+      <div class="step"><span class="d">T_M−2</span><span>附件总目录 + 证据索引；缺件补齐</span></div>
+      <div class="step"><span class="d">T_M−1</span><span>进度文档、情况申报、4 分钟演示排练</span></div>
+      <div class="step"><span class="d">T_M</span><span>中期检查：只讲已做的，未做的明确说「未执行」</span></div>
+    </div>
+  </div>
+
+  <h2>附件提交（硬性）</h2>
+  <div class="grid g3">
+    <div class="card">
+      <h3>命名</h3>
+      <p class="kv"><code>Gravity_&lt;岗位码&gt;_&lt;中文名&gt;_&lt;YYYYMMDD&gt;_v&lt;X.Y&gt;.zip</code></p>
+      <p class="kv">不要 <code>(1)</code>、<code>新建文件夹</code>、<code>副本</code>；包内结构与仓库一致</p>
+    </div>
+    <div class="card">
+      <h3>必含</h3>
+      <ul class="clean">
+        <li>个人 <code>Git记录.txt</code>（脚本一键导出）</li>
+        <li>团队提交图、PR 清单</li>
+        <li><code>README_岗位说明.md</code></li>
+        <li><code>未执行清单.md</code></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>退回规则</h3>
+      <ul class="clean">
+        <li>记录里提交在主仓库查不到 → 退回，不代补</li>
+        <li>带 <code>.env</code> / 口令 / 数据库 → 退回 + 轮换</li>
+        <li>只有最终文件、无中间提交 → 退回补历史</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>风险</h2>
+  <table>
+    <thead><tr><th style="width:38px">#</th><th>风险</th><th style="width:60px">概率</th><th>缓解</th></tr></thead>
+    <tbody>
+      <tr><td>R1</td><td>附件缺 Git 记录被退回</td><td>高</td><td>脚本已下发，E 逐条 <code>git show</code> 核验</td></tr>
+      <tr><td>R2</td><td>端口 / 路径不一致导致联调失败</td><td>高</td><td>T_M−6 冻结契约 3.1 / 3.2</td></tr>
+      <tr><td>R3</td><td>无实物却宣称实测</td><td>中</td><td>证据四级分层，未执行清单，演示标注「软件模拟」</td></tr>
+      <tr><td>R4</td><td>mock 被误读为真实联调</td><td>中</td><td>界面三态可见（模拟 / 空 / 取不到）</td></tr>
+      <tr><td>R5</td><td>提交格式不一，整合返工</td><td>高</td><td>命名与结构规则先行下发（已发）</td></tr>
+      <tr><td>R6</td><td>Python 3.13 与基线混用</td><td>中</td><td>固定 3.12 venv，<code>doctor</code> 每次体检</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <b>演示路径（当前）</b>：<code>cd web &amp;&amp; npm run build</code> → <code>python tools/serve_web.py</code> → <code>http://127.0.0.1:5199</code>。
+    数据来自浏览器（mock），界面标注「模拟数据」，不发任何请求。接后端后排期见 <code>docs/07</code>，端口 8000。
+  </div>
+  <div class="note warnbox">
+    <b>四条不许越界</b>：① 不把「上传被接受」说成「一定有人匹配」 ② 不用 RSSI 提供距离或方向
+    ③ 不承诺绝对匿名 ④ 不引用任何未经测量的性能数字。评审最容易扣分的是把模拟结果写成实测。
+  </div>
+
+  <footer>
+    <span>数据来源：<code>docs/任务看板.csv</code>、<code>docs/阶段验收.csv</code>、<code>docs/附件总目录.csv</code></span>
+    <span>仓库标签：<code>v0.1.0-scaffold</code></span>
+    <span>本页状态与 CSV 一致，不美化</span>
+  </footer>
+
+</div>
+</body>
+</html>

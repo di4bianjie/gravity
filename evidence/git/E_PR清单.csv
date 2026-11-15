@@ -1,3 +1,4 @@
 ﻿PR编号,标题,角色,发起人,合并时间,复核人,CI结果,链接
-#1,Feat/c web radar live,C,练晓莹(2641215315-hub),未合并-11-15截图仍Open,待非作者复核,待填,https://github.com/di4bianjie/gravity/pull/1
+#1,Feat/c web radar live,C,练晓莹(2641215315-hub),未合并-11-15截图仍Open,待非作者复核,0个check run,https://github.com/di4bianjie/gravity/pull/1
+#2,feat/assets-gravity-lab-pack,D,官文婧(davidggg314),未合并-23:22,待复核(只读无法指派Reviewer,靠评论@C或A),0个check run,https://github.com/di4bianjie/gravity/pull/2
 #011,示例：feat(E.ToLower())-端口改为8000,E,刘慧,2026-11-18,待填,待填,https://...

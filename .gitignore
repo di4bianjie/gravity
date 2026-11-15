@@ -1,0 +1,51 @@
+# ---- 依赖与虚拟环境 ----
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# ---- 构建产物（由各岗自行构建，不入库）----
+web/dist/
+web/dist-lab/
+release-output/
+*.tsbuildinfo
+
+# ---- 本地数据库与运行时数据 ----
+*.sqlite
+*.sqlite3
+*.db
+GRAVITY_LAB_DB*
+
+# ---- 环境变量与凭据（硬性禁止入库）----
+.env
+.env.local
+.env.*.local
+secrets/
+*.pem
+*.key
+*.p12
+
+# ---- 大体积证据：录屏与原始视频不入库，只提交结论与脱敏截图 ----
+*.mp4
+*.mov
+*.mkv
+
+# ---- Blender 备份文件 ----
+*.blend1
+*.blend2
+
+# ---- 编辑器与系统 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- 例外：保留目录结构与说明 ----
+!evidence/README.md
+!assets/README.md
+!firmware/README.md
+!backend/README.md

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-lab/
+.DS_Store
+*.local
+.vite/
+docs/*.png
+shots/

@@ -1,0 +1,87 @@
+name: Gravity classroom integration
+
+# 设计原则：缺件不让流水线变红。
+# 后端/固件未并入时，相关步骤自动跳过并在日志里写「资产未就绪」，
+# 这样「红灯」只表示真的出错，而不是「还没做完」。
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  software-lab:
+    name: gravity-software-lab
+    runs-on: windows-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      # ---------- 环境体检：永远跑，输出进 artifact ----------
+      - name: 环境体检
+        run: python integration/doctor.py
+        continue-on-error: true
+
+      # ---------- 后端：有锁文件才装依赖 ----------
+      - name: 安装后端依赖
+        if: hashFiles('backend/requirements-lock.txt') != ''
+        run: python -m pip install -r backend/requirements-lock.txt
+
+      - name: 后端用例
+        if: hashFiles('backend/test_service.py') != ''
+        working-directory: backend
+        run: python test_service.py
+
+      - name: 后端资产未就绪（跳过说明）
+        if: hashFiles('backend/test_service.py') == ''
+        run: Write-Host "backend/ 尚未并入，跳过后端用例。见 docs/01 的 B-1。"
+        shell: pwsh
+
+      # ---------- 前端：构建必须通过 ----------
+      - name: 前端依赖
+        working-directory: web
+        run: npm ci
+
+      - name: 前端用例（有则跑）
+        working-directory: web
+        run: npm test --if-present
+
+      - name: 前端构建
+        working-directory: web
+        run: npm run build
+
+      - name: 确认构建产物与 MIME 关键文件
+        shell: pwsh
+        run: |
+          if (-not (Test-Path web/dist/index.html)) { throw "缺少 web/dist/index.html" }
+          $glb = Get-ChildItem -Path web/public/models -Recurse -Filter *.glb -ErrorAction SilentlyContinue
+          if ($glb) { Write-Host "模型文件：$($glb.Count) 个，最大 $([math]::Round(($glb | Measure-Object Length -Maximum).Maximum/1MB,2)) MB" }
+          else { Write-Warning "public/models 下无 GLB，3D 场景将不可用" }
+
+      # ---------- 五分支演练：阶段 1 的机器可读证据 ----------
+      - name: 五分支冲突演练
+        run: python integration/git_drill.py
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gravity-software-evidence
+          path: |
+            evidence/
+          if-no-files-found: ignore
+          retention-days: 14

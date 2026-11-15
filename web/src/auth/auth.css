@@ -1,0 +1,287 @@
+/* =========================================================
+   登录 / 注册
+   与全站同一套变量（深墨底、纸白字、琥珀强调），不引入新颜色。
+   刻意不做多余动效：只保留输入聚焦描边与按钮 hover。
+   ========================================================= */
+
+.auth {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: clamp(20px, 4vw, 56px) 20px;
+  background: var(--bg);
+  /* 与实验室同一束光，但压到很淡，不抢表单 */
+  background-image: radial-gradient(
+    68% 52% at 50% 34%,
+    rgba(224, 160, 84, 0.09),
+    rgba(0, 0, 0, 0) 74%
+  );
+}
+
+.auth__card {
+  width: 100%;
+  max-width: 412px;
+  padding: clamp(22px, 3vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.auth__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 18px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.auth__back:hover {
+  color: var(--ink-2);
+}
+
+.auth__head {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 20px;
+}
+
+.auth__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 14px;
+  color: var(--muted-2);
+  font-size: 11px;
+  /* 字距只给拉丁字母撑开；中文夹在里面时 0.1em 会把「学术引力」拆散 */
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.auth__eyebrow .brand__mark {
+  width: 16px;
+  height: 16px;
+  border-width: 1.2px;
+}
+
+.auth__eyebrow .brand__mark::before {
+  inset: 3px;
+}
+
+.auth__eyebrow .brand__mark::after {
+  inset: 6px;
+}
+
+.auth__title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.auth__desc {
+  margin: 9px 0 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.auth__notice {
+  margin: 0 0 18px;
+  padding: 10px 13px;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.auth__notice.is-good {
+  border-color: rgba(143, 166, 118, 0.4);
+  background: rgba(143, 166, 118, 0.12);
+}
+
+.auth__form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.auth__field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.auth__label {
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.auth__input {
+  height: 44px;
+  padding: 0 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  transition: border-color 0.16s var(--ease), background 0.16s var(--ease);
+}
+
+.auth__input:hover {
+  border-color: rgba(242, 234, 217, 0.28);
+}
+
+.auth__input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--surface-3);
+}
+
+.auth__input.is-bad {
+  border-color: var(--danger);
+}
+
+.auth__input.is-bad:focus {
+  border-color: var(--danger);
+}
+
+/* 浏览器自动填充会刷成白底黑字，压回深色 */
+.auth__input:-webkit-autofill,
+.auth__input:-webkit-autofill:hover,
+.auth__input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--ink);
+  -webkit-box-shadow: 0 0 0 60px var(--surface-2) inset;
+  caret-color: var(--ink);
+}
+
+.auth__error {
+  color: var(--danger);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.auth__hint {
+  color: var(--muted-2);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+/* 失焦查重时的「核对中…」：跟在标签后面，不占一行 */
+.auth__check {
+  margin-left: 8px;
+  color: var(--accent);
+  font-size: 11.5px;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.auth__label {
+  display: flex;
+  align-items: baseline;
+  min-height: 18px;
+}
+
+/* 注册有五个字段，卡片在低矮屏幕上要能滚动，不能被裁掉 */
+@media (max-height: 780px) {
+  .auth {
+    align-items: start;
+  }
+}
+
+.auth__input::placeholder {
+  color: var(--muted-2);
+  opacity: 0.7;
+}
+
+.auth__mock code {
+  color: var(--ink-2);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 11.5px;
+}
+
+.auth__submit {
+  height: 46px;
+  margin-top: 4px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: #22160a;
+  font: inherit;
+  font-size: 15.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.18s var(--ease), border-color 0.18s var(--ease);
+}
+
+.auth__submit:hover:not(:disabled) {
+  background: var(--amber-hi);
+  border-color: var(--amber-hi);
+}
+
+.auth__submit:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.auth__submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.auth__switch {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  text-align: center;
+}
+
+.auth__switch button {
+  margin-left: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.auth__switch button:hover {
+  color: var(--amber-hi);
+}
+
+.auth__mock {
+  margin: 20px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted-2);
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+@media (max-width: 460px) {
+  .auth {
+    align-items: start;
+    padding: 18px 14px 32px;
+  }
+
+  .auth__card {
+    max-width: none;
+    padding: 22px 18px;
+    border-radius: var(--radius);
+  }
+}

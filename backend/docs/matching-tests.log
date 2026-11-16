@@ -1,0 +1,43 @@
+test_all_channels_merge_single_node_and_notification (test_matching_http.MatchingHTTPTests.test_all_channels_merge_single_node_and_notification) ... ok
+test_all_three_entrypoints_same_and_get_readonly (test_matching_http.MatchingHTTPTests.test_all_three_entrypoints_same_and_get_readonly) ... ok
+test_ble_roundtrip_and_duplicate (test_matching_http.MatchingHTTPTests.test_ble_roundtrip_and_duplicate) ... ok
+test_expiry_and_old_event_no_refresh (test_matching_http.MatchingHTTPTests.test_expiry_and_old_event_no_refresh) ... ok
+test_feedback_is_minimal_and_target_checked (test_matching_http.MatchingHTTPTests.test_feedback_is_minimal_and_target_checked) ... ok
+test_invalid_profile_atomic (test_matching_http.MatchingHTTPTests.test_invalid_profile_atomic) ... ok
+test_legacy_switch_all_three_paths (test_matching_http.MatchingHTTPTests.test_legacy_switch_all_three_paths) ... ok
+test_migration_idempotent_and_foreign_keys (test_matching_http.MatchingHTTPTests.test_migration_idempotent_and_foreign_keys) ... ok
+test_no_observation_no_result_and_no_reverse_fabrication (test_matching_http.MatchingHTTPTests.test_no_observation_no_result_and_no_reverse_fabrication) ... ok
+test_notification_retry_ack_cooldown (test_matching_http.MatchingHTTPTests.test_notification_retry_ack_cooldown) ... ok
+test_pending_conflict_rolls_back_notifications (test_matching_http.MatchingHTTPTests.test_pending_conflict_rolls_back_notifications) ... ok
+test_project_only_and_close_and_ownership (test_matching_http.MatchingHTTPTests.test_project_only_and_close_and_ownership) ... ok
+test_public_off_prevents_pair_information (test_matching_http.MatchingHTTPTests.test_public_off_prevents_pair_information) ... ok
+test_question_only_and_resolve (test_matching_http.MatchingHTTPTests.test_question_only_and_resolve) ... ok
+test_question_publish_not_automatic_optin (test_matching_http.MatchingHTTPTests.test_question_publish_not_automatic_optin) ... ok
+test_revision_conflict_no_partial_save (test_matching_http.MatchingHTTPTests.test_revision_conflict_no_partial_save) ... ok
+test_revoke_blocks_nodes_and_ack (test_matching_http.MatchingHTTPTests.test_revoke_blocks_nodes_and_ack) ... ok
+test_rotated_session_cannot_ack_old_target_handle (test_matching_http.MatchingHTTPTests.test_rotated_session_cannot_ack_old_target_handle) ... ok
+test_short_content_ttl (test_matching_http.MatchingHTTPTests.test_short_content_ttl) ... ok
+test_skill_only_triggers_notification (test_matching_http.MatchingHTTPTests.test_skill_only_triggers_notification) ... ok
+test_upgrade_v6_preserves_data_and_failed_v7_rolls_back (test_matching_http.MatchingHTTPTests.test_upgrade_v6_preserves_data_and_failed_v7_rolls_back) ... ok
+test_wrong_device_cannot_ack (test_matching_http.MatchingHTTPTests.test_wrong_device_cannot_ack) ... ok
+test_aliases_duplicates_and_unknown_rejected (test_matching_rules.RuleTests.test_aliases_duplicates_and_unknown_rejected) ... ok
+test_empty_is_zero (test_matching_rules.RuleTests.test_empty_is_zero) ... ok
+test_full_closed_and_optout_project (test_matching_rules.RuleTests.test_full_closed_and_optout_project) ... ok
+test_help_optout_and_expired_need (test_matching_rules.RuleTests.test_help_optout_and_expired_need) ... ok
+test_jaccard_and_exact_boundary (test_matching_rules.RuleTests.test_jaccard_and_exact_boundary) ... ok
+test_matching_optout_preserves_only_interest (test_matching_rules.RuleTests.test_matching_optout_preserves_only_interest) ... ok
+test_maximum_not_average_and_primary_reason (test_matching_rules.RuleTests.test_maximum_not_average_and_primary_reason) ... ok
+test_missing_mandatory_does_not_inflate_interest (test_matching_rules.RuleTests.test_missing_mandatory_does_not_inflate_interest) ... ok
+test_mutual_help_label (test_matching_rules.RuleTests.test_mutual_help_label) ... ok
+test_project_only_and_mandatory (test_matching_rules.RuleTests.test_project_only_and_mandatory) ... ok
+test_question_only (test_matching_rules.RuleTests.test_question_only) ... ok
+test_skill_only_matches_and_is_symmetric (test_matching_rules.RuleTests.test_skill_only_matches_and_is_symmetric) ... ok
+test_strict_types_and_bounds (test_matching_rules.RuleTests.test_strict_types_and_bounds) ... ok
+test_symmetry_on_varied_inputs (test_matching_rules.RuleTests.test_symmetry_on_varied_inputs) ... ok
+test_unwilling_insufficient_and_parent_tag (test_matching_rules.RuleTests.test_unwilling_insufficient_and_parent_tag) ... ok
+test_weighted_coverage (test_matching_rules.RuleTests.test_weighted_coverage) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 40.631s
+
+OK

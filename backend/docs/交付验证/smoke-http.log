@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "transport": "TCP HTTP, Uvicorn",
+  "checks": [
+    "health",
+    "demo HTML",
+    "demo JS",
+    "CORS preflight",
+    "register",
+    "duplicate username",
+    "wrong password",
+    "login",
+    "current user",
+    "unauthorized",
+    "logout",
+    "old token rejected",
+    "account survives server restart"
+  ],
+  "temporary_database_removed": true,
+  "servers_stopped": true
+}

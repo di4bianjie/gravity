@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "transport": "real TCP HTTP / Uvicorn",
+  "checks": [
+    "health v0.5.0",
+    "all 95 business HTTP operations documented",
+    "protected operations declare correct credential purpose",
+    "register",
+    "CORS upload preflight",
+    "concurrent edit has one winner and four revision conflicts",
+    "multipart upload",
+    "create note with file",
+    "authenticated download",
+    "unauthenticated download rejected",
+    "group delete",
+    "group deletion hides file",
+    "group restore",
+    "old account demo and JS remain served",
+    "bounded benchmark completed with isolated counts",
+    "data and file survive HTTP service restart"
+  ],
+  "http_operations": 95,
+  "benchmark": {
+    "synthetic_users": 30,
+    "records_per_user": 1000,
+    "total_study_records": 30000,
+    "concurrent_clients": 5,
+    "http_requests": 100,
+    "errors": 0,
+    "median_ms": 10.02,
+    "p95_ms": 22.09,
+    "elapsed_seconds": 0.224
+  },
+  "temporary_database_and_files_removed": true,
+  "servers_stopped": true
+}

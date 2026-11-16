@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravity 学术雷达联调</title>
+<style>
+body{font:16px/1.65 system-ui,sans-serif;background:#f4f6fb;color:#182238;margin:0}main{max-width:1080px;margin:auto;padding:24px}h1{margin-bottom:0}section{background:white;padding:22px;margin:18px 0;border-radius:16px;border:1px solid #e1e6ef}button,input,select,textarea{font:inherit;padding:7px;border:1px solid #b8c3d4;border-radius:7px;max-width:100%;box-sizing:border-box}button{cursor:pointer;background:#edf3ff;color:#183b7a}label{display:inline-block;margin:5px 12px 5px 0}textarea{display:block;width:100%}.rows>div{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.hint{color:#52637b;font-size:14px}#status{position:sticky;top:0;background:#182238;color:white;padding:12px;z-index:2;white-space:pre-wrap}svg{width:100%;max-width:450px;background:#f7faff;border-radius:50%}article{border-bottom:1px solid #dde5ef;padding:12px 0}@media(max-width:750px){.grid{grid-template-columns:1fr}}
+</style>
+<main><h1>Gravity · 学术雷达联调</h1><p class="hint">四类条件任一达标就推荐。越靠近中心，匹配程度越高；图上位置不代表真实距离和方向。本页是独立联调页面。</p>
+<div id="status" role="status">请注册或登录。匹配需要真实设备上报，页面不会制造附近用户。</div>
+<section><h2>账号与参与设置</h2>
+<label>用户名 <input id="account" autocomplete="username"></label><label>密码 <input id="password" type="password" autocomplete="current-password"></label>
+<button id="register">注册并登录</button> <button id="login">登录</button> <button id="logout">退出</button><br>
+<label><input id="public" type="checkbox">公开名片</label><label><input id="discover" type="checkbox">参与附近发现</label><button id="consent">保存公开与发现设置</button>
+</section>
+<section><h2>我的匹配资料</h2><p class="hint">开启后，所填兴趣、能力和需求用于参与者之间的匹配，并可能显示在推荐理由中；私人笔记和附件不会自动参与。</p>
+<label><input id="enabled" type="checkbox">启用新增匹配资料</label><label><input id="help" type="checkbox">愿意接收相关求助</label><label><input id="join" type="checkbox">愿意参加项目</label>
+<h3>兴趣（可多选）</h3><div id="interests"></div><h3>我会什么</h3><div id="skills" class="rows"></div><button id="add-skill">添加技能</button>
+<h3>我需要什么帮助</h3><div id="needs" class="rows"></div><button id="add-need">添加需求</button>
+<p><button id="save-profile">保存匹配资料</button> <button id="reload-profile">重新读取</button></p>
+</section>
+<div class="grid"><section><h2>学术问题求助</h2><label>已有问题编号 <input id="qid" type="number" min="1"></label><button id="load-question">读取配置</button>
+<label>新问题标题 <input id="qtitle" maxlength="200"></label><label>问题正文 <textarea id="qbody" maxlength="20000"></textarea></label><button id="new-question">发布新问题</button>
+<p class="hint">发布后还需单独保存求助配置。这里可编辑一项技能要求，多项要求可通过接口接入。</p>
+<label><input id="qenabled" type="checkbox">允许附近求助匹配</label><label>状态 <select id="qstatus"><option value="open">待解决</option><option value="resolved">已解决</option><option value="closed">关闭</option></select></label><div id="qrequirement"></div><button id="save-question">保存求助配置（7天有效）</button>
+</section><section><h2>项目招募</h2><label>我的项目 <select id="project-list"><option value="">新建项目</option></select></label><button id="refresh-projects">刷新列表</button>
+<label>项目名称 <input id="ptitle" maxlength="200"></label><label>公开简介 <textarea id="psummary" maxlength="1000"></textarea></label>
+<label>角色名称 <input id="role-name" value="开发队友" maxlength="120"></label><label>剩余名额 <input id="slots" type="number" min="0" max="100" value="1"></label>
+<label>状态 <select id="pstatus"><option value="open">招募中</option><option value="closed">已关闭</option></select></label><div id="prequirement"></div><p class="hint">此联调表单支持一个角色、一项必需技能；更多角色可通过接口接入。</p><button id="save-project">保存项目（7天有效）</button>
+</section></div>
+<section><h2>附近匹配</h2><button id="start-radar">开始刷新</button> <button id="stop-radar">停止并清空</button><p class="hint">得分 0～100，分数越高越靠近中心；技能等级为用户自报。无有效观测或没有达标对象时不显示节点。</p><div class="grid"><svg id="radar" viewBox="0 0 440 440" aria-label="匹配程度雷达"></svg><div id="matches"></div></div></section>
+</main><script type="module" src="./matching-demo.js"></script></html>

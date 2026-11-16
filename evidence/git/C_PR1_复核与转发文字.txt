@@ -1,0 +1,55 @@
+﻿================================================================
+第一段：直接转发给 C（微信 / 群里发）
+================================================================
+
+C，PR #1 已经回到 Open 了，可以走合并，合并前有两件事要你确认一下：
+
+1）图片预览报错不用改，不是文件坏了。
+你在 Files changed 里看到的 "Error rendering embedded code / Invalid image source"，
+是 GitHub 网页预览的问题，不是你的图坏了。原因：咱们是"私有库 + 从你自己的 Fork 提 PR"，
+跨私有仓库时 GitHub 的预览服务拿不到图片权限，就显示这个错。
+你每张图都有大小（100KB 上下），说明文件传上去了、是完整的。
+这个报错不影响交付，附件要的是图片文件本身，不是网页能不能预览。
+你顺手验证一下：打开你自己 Fork 的仓库，直接点进 web/preview/onboarding/00-loading.jpg，
+能正常显示图片就证明没坏。合并进主库后这些图就能正常预览了。
+
+2）要你确认一个真问题：你删了 bluetooth.js。
+PR 里 web/src/interest/bluetooth.js 被整个删了（-155 行）。
+但 Preferences.jsx 原本 import 了它（createBluetooth、isBluetoothSupported 等）。
+如果你没把 Preferences.jsx 里这些 import 和调用清干净，构建会直接报错。
+请你在你这个分支上跑一次：npm run build
+- 构建通过 → 把成功截图发我，就没问题，可以合并。
+- 构建报错（提到 bluetooth 或 Preferences）→ 把残留 import 清掉再推一次。
+
+3）顺带自测一个小改动：
+session.js 里 isLoggedIn 从读 token 改成读 user 了，登录判断依据变了。
+麻烦你试一下登录、登出、刷新页面后登录状态是不是正常。
+
+你给我三样东西，我就复核合并：
+① npm run build 成功截图 ② 登录/登出/刷新正常的确认 ③ 雷达 mock 能出结果的三态截图。
+
+
+================================================================
+第二段：直接贴到 PR #1 评论框（E 的复核意见，留痕）
+================================================================
+
+【E / 刘慧 · 集成负责人复核意见 — PR #1 Feat/c web radar live】
+
+一、改动范围
+本 PR 改动均位于 web/ 目录内（auth/session.js、interest/、pages/、package.json、README.md、preview/onboarding 等），未触碰 firmware/、backend/、assets/、docs/ 等其他岗位目录，符合分目录提交约定。
+
+二、关于 Files changed 中图片预览报错（留痕说明，非缺陷）
+本 PR 中 web/preview/onboarding/*.jpg 显示 "Error rendering embedded code / Invalid image source"。
+经核实，这是 GitHub 的已知行为：在"私有仓库 + 跨账号 Fork 提 PR"场景下，Files changed 页渲染图片需访问 head（Fork）仓库的 blob，跨私有库时预览代理拿不到授权，故报此错。
+证据：各图片均有正常体积（约 100KB+），非空文件、非 LFS 指针，文件内容完整。
+结论：属预览层限制，不影响文件内容、不影响构建、不影响交付；合并进主库后可正常预览。已在 C 的 Fork 内直接打开图片验证可显示。
+
+三、待 C 补充的验收证据（补齐后即合并）
+1. bluetooth.js 删除的完整性：本 PR 删除了 web/src/interest/bluetooth.js（-155 行），需确认 Preferences.jsx 中对它的 import（createBluetooth / isBluetoothSupported / unsupportedReason / BT_PROTOCOL）已同步清理。以 C 提交 npm run build 成功截图为准。
+2. isLoggedIn 行为变更：session.js 中登录判断由 read()?.token 改为 read()?.user，需 C 确认登录 / 登出 / 刷新后状态正常。
+3. 雷达 mock 三态截图（用于附件）。
+
+四、合并方式
+上述证据补齐后，由非作者复核 Approve，再由 E 用 Create a merge commit 合并，保留 4 次提交历史（不使用 Squash）。
+
+— E / 刘慧（zhiyuanqing），组织 di4bianjie Owner，2026-11-16

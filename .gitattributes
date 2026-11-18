@@ -1,0 +1,20 @@
+# 二进制文件：禁止任何换行转换 / 文本合并
+# 模型一旦被 CRLF 转换，字节变了、哈希就对不上，前端拿到的也是坏文件。
+*.glb binary
+*.gltf binary
+*.bin binary
+*.blend binary
+*.blend1 binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ktx2 binary
+*.hdr binary
+*.exr binary
+*.woff binary
+*.woff2 binary
+
+# 哈希清单按字节比对，本身要保持 LF
+assets/SHA256.txt text eol=lf
+*.sh text eol=lf

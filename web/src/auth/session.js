@@ -1,9 +1,12 @@
 /**
  * 登录态（session）
  *
- * 只做三件事：存令牌、读令牌、清令牌。判断「是否登录」一律走这里，
- * 页面不自己去读 localStorage。后端给了接口之后，这里换成 httpOnly Cookie
- * 或新的存储字段，只改这一个文件。
+ * 只做三件事：存用户、读用户、清用户。**令牌不在这里**——
+ * 正式后端（v0.3.0）的令牌由 authApi 自己存在 sessionStorage，
+ * 页面层拿不到也不需要拿；这里只缓存「当前是谁」给界面渲染。
+ *
+ * 所以 isLoggedIn 的判据是「有没有用户」而不是「有没有 token」：
+ * 令牌过期由后端 401 触发，App 收到后调 clearSession() 回登录页。
  */
 
 const KEY = 'gravity.auth.v1';
@@ -13,10 +16,10 @@ function read() {
     const raw = window.localStorage.getItem(KEY);
     if (!raw) return null;
     const data = JSON.parse(raw);
-    if (!data || typeof data.token !== 'string' || !data.token) return null;
+    if (!data || !data.user || !data.user.username) return null;
     return {
-      token: data.token,
-      user: data.user || { username: '' },
+      token: typeof data.token === 'string' ? data.token : '',
+      user: data.user,
       at: Number(data.at) || 0
     };
   } catch {
@@ -38,7 +41,11 @@ export function getSession() {
   return read();
 }
 
-export function setSession({ token, user }) {
+export function setSession({ token = '', user }) {
+  if (!user) {
+    clearSession();
+    return;
+  }
   write({ token, user, at: Date.now() });
 }
 
@@ -52,7 +59,7 @@ export function clearSession() {
 
 /** 给路由用：/login 与 /register 是公开页，其余都需要登录 */
 export function isLoggedIn() {
-  return Boolean(read()?.token);
+  return Boolean(read()?.user);
 }
 
 export function currentUser() {

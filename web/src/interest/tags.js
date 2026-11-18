@@ -12,6 +12,8 @@
  *   - 页面组件只调用这里导出的 API，不认识 mock 也不认识 fetch
  */
 
+import { offersHit } from './matchTypes.js';
+
 /* ================================================================== *
  * 一、接口地址（接后端时只改这一块）
  * ================================================================== */
@@ -121,7 +123,16 @@ const DEFAULT_STATE = {
   accepted: {},
   rejected: {},
   onboarded: false,
-  prefs: { bluetooth: false, publicProfile: false, threshold: 0.6 }
+  // 雷达的「我在找 / 我能帮」。和 raw 是两件事：
+  // raw 是「我是什么样的人」（参与标签归一与相似度），
+  // needs/offers 是「我要什么、能给什么」（参与类型判定，不进相似度）。
+  needs: [],
+  offers: [],
+  // needs: [{ id, text, kind }] kind = skill | question | team
+  // offers: [{ id, text }]
+  // bluetooth 这一项现在代表「靠近匹配」= 后端 discover，默认跟后端一致（开）；
+  // 关掉要显式操作，而且要同步到后端，否则下次登录又会被服务端状态改回来。
+  prefs: { bluetooth: true, publicProfile: false, threshold: 0.6 }
 };
 
 export function loadState() {
@@ -131,6 +142,8 @@ export function loadState() {
     ...DEFAULT_STATE,
     ...stored,
     raw: Array.isArray(stored.raw) ? stored.raw : [],
+    needs: Array.isArray(stored.needs) ? stored.needs : [],
+    offers: Array.isArray(stored.offers) ? stored.offers : [],
     prefs: { ...DEFAULT_STATE.prefs, ...(stored.prefs || {}) }
   };
 }
@@ -350,6 +363,7 @@ const MOCK_POOL = [
     department: '仪器科学与工程学院 · 博士二年级',
     bio: '做力觉渲染的延迟补偿，实验室在三楼西头。每周四下午在创新工坊。',
     dims: { deep_learning: 0.2, haptics: 0.95, hci: 0.7, embedded: 0.35, signal: 0.4, threejs: 0.3 },
+    offers: ['触觉反馈', '力觉渲染', 'Unity'],
     online: true
   },
   {
@@ -358,6 +372,7 @@ const MOCK_POOL = [
     department: '计算机科学与工程学院 · 硕士三年级',
     bio: '检索增强生成，正在给 RAG 攒中文评测集。缺人一起做标注规范。',
     dims: { rag: 0.92, nlp: 0.85, 'knowledge-graph': 0.55, deep_learning: 0.6, probability: 0.3 },
+    offers: ['RAG 评测集', 'Python 数据分析', '检索增强'],
     online: true
   },
   {
@@ -366,6 +381,7 @@ const MOCK_POOL = [
     department: '建筑学院 · 本科四年级',
     bio: '参数化装置与空间叙事，把网格换成真实材料。在做毕设展陈。',
     dims: { design: 0.9, threejs: 0.72, viz: 0.5, hci: 0.35 },
+    offers: ['参数化设计', 'Three.js', '装置搭建'],
     online: false
   },
   {
@@ -374,6 +390,7 @@ const MOCK_POOL = [
     department: '生物医学工程学院 · 博士一年级',
     bio: '用 ESP32 采心电，折腾低功耗与前端滤波。想找人一起做可穿戴原型。',
     dims: { embedded: 0.88, signal: 0.8, haptics: 0.2, 'deep-learning': 0.25, probability: 0.2 },
+    offers: ['ESP32', '嵌入式', '信号处理'],
     online: false
   },
   {
@@ -382,6 +399,7 @@ const MOCK_POOL = [
     department: '数学学院 · 硕士二年级',
     bio: '拓扑数据分析与图论。在自学矩阵补全，愿意给人讲清楚谱方法。',
     dims: { 'linear-algebra': 0.9, optimization: 0.6, probability: 0.45, 'knowledge-graph': 0.3 },
+    offers: ['图论', '拓扑数据分析'],
     online: true
   },
   {
@@ -390,6 +408,7 @@ const MOCK_POOL = [
     department: '自动化学院 · 本科三年级',
     bio: '在学视觉识别，顺带研究怎么把卷积讲给不做 CV 的人听。',
     dims: { 'computer-vision': 0.88, 'deep-learning': 0.82, calculus: 0.3, threejs: 0.2 },
+    offers: ['计算机视觉', '深度学习', '卷积网络'],
     online: false
   },
   {
@@ -398,6 +417,7 @@ const MOCK_POOL = [
     department: '物理学院 · 博士三年级',
     bio: '科学可视化，用 WebGL 画流体与场。最近在啃数值最优化。',
     dims: { viz: 0.86, threejs: 0.8, optimization: 0.55, calculus: 0.5 },
+    offers: ['科学可视化', 'WebGL', '数值最优化'],
     online: true
   }
 ];
@@ -433,6 +453,7 @@ export async function fetchMatches({ vector, threshold = 0.6, keyword = '' }) {
   const mine = { dims: vector.dims.map((d) => ({ id: d.id, label: d.label, value: d.value })) };
   const map = Object.fromEntries(mine.dims.map((d) => [d.id, d.value]));
 
+  const needs = loadState().needs || [];
   const users = MOCK_POOL.map((person) => {
     const theirs = { dims: expand(person.dims).dims };
     const score = cosine(mine, theirs);
@@ -445,11 +466,28 @@ export async function fetchMatches({ vector, threshold = 0.6, keyword = '' }) {
         .slice(0, 3)
         .map((id) => VOCAB.find((v) => v.id === id)?.label)
         .filter(Boolean),
-      score,
+      // mock 的向量没有严格归一，偶尔会算出 1.1x；这里夹住，别让页面出现 >1 的相似度
+      score: Math.min(0.995, score),
       reason: explain(mine, { ...theirs, map }),
       method: 'mock-cosine'
     };
   })
+    // 关键一步：只按标签相似度筛，会漏掉「标签完全不重叠但你正需要他」的人 ——
+    // 那恰恰是互补/答疑/组队存在的意义。所以需求命中的人单独放行，
+    // 给一个能进列表的分数，理由改成需求口径（live 下由后端算，不走这里）。
+    .map((u) => {
+      const need = needs.find((n) => offersHit(n.text, u).length);
+      if (!need) return u;
+      const matched = offersHit(need.text, u);
+      // 下限按类型错开一点：一屏全是 0.42 会显得像写死的
+      const floor = need.kind === 'team' ? 0.46 : need.kind === 'question' ? 0.44 : 0.42;
+      return {
+        ...u,
+        score: Math.max(u.score, floor),
+        needHit: need,
+        reason: `你在找「${need.text}」，他正好能对上「${matched[0]}」。`
+      };
+    })
     .filter((u) => u.score >= 0.15)
     .sort((a, b) => b.score - a.score);
 

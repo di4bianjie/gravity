@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PageHead, ModeChip } from '../Common.jsx';
 import {
   VOCAB,
@@ -24,11 +24,27 @@ import {
  * 状态全部落在 localStorage（loadState / saveState），
  * 归一与向量走 tags.js —— 那里才认识后端接口。
  */
-export default function TagSetting({ onBack, onToast, onOpenRadar, embedded = false }) {
+export default function TagSetting({
+  onBack,
+  onToast,
+  onOpenRadar,
+  embedded = false,
+  api = null,
+  mode = 'mock'
+}) {
+  const isLive = mode === 'live' && Boolean(api);
   const [state, setState] = useState(() => loadState());
   const [draft, setDraft] = useState('');
   const [keyword, setKeyword] = useState('');
   const [flash, setFlash] = useState('');
+  /** 与后端同步的状态：idle / saving / saved / error */
+  const [sync, setSync] = useState({ state: 'idle', message: '' });
+  /** 「我在找 / 我能帮」两个输入框；kind 决定这条需求算互补、答疑还是组队 */
+  const [needDraft, setNeedDraft] = useState('');
+  const [offerDraft, setOfferDraft] = useState('');
+  const [needKind, setNeedKind] = useState('skill');
+  const [syncTick, setSyncTick] = useState(0);
+  const hydratedRef = useRef(!isLive);
   const inputRef = useRef(null);
 
   const history = useMemo(() => loadSearchHistory(), []);
@@ -57,6 +73,77 @@ export default function TagSetting({ onBack, onToast, onOpenRadar, embedded = fa
     },
     [onToast]
   );
+
+  /** 参与匹配的标准标签：只算勾选启用的，最多 8 类 */
+  const syncLabels = useMemo(() => {
+    const enabled = state.raw.filter((t) => t.on !== false);
+    return normalizeTags({ rawTags: enabled, searchHistory: history })
+      .groups.map((g) => g.label)
+      .slice(0, 8);
+  }, [state.raw, history]);
+
+  // live：进来先读一次后端资料。本地为空而后端有标签时以服务端为准补回来，
+  // 否则换台电脑打开会看到「没设过标签」，可雷达那边其实是有数据的。
+  useEffect(() => {
+    if (!isLive) return undefined;
+    let alive = true;
+    api
+      .me()
+      .then((me) => {
+        if (!alive) return;
+        const serverTags = Array.isArray(me?.tags) ? me.tags : [];
+        const local = loadState();
+        if (!local.raw.length && serverTags.length) {
+          const next = {
+            ...local,
+            raw: serverTags.map((text) => ({
+              id: makeId(),
+              text,
+              on: true,
+              createdAt: Date.now()
+            })),
+            onboarded: true
+          };
+          setState(next);
+          saveState(next);
+        }
+        hydratedRef.current = true;
+        setSyncTick((n) => n + 1);
+      })
+      .catch(() => {
+        // 读不到就不回填，但别卡住上传：用户改动仍然要能保存
+        hydratedRef.current = true;
+        setSyncTick((n) => n + 1);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [api, isLive]);
+
+  // live：改动停下 800ms 后上传。清空也要传 —— tags: [] 是有效值，不能当没改
+  useEffect(() => {
+    if (!isLive || !hydratedRef.current) return undefined;
+    const timer = setTimeout(async () => {
+      setSync({ state: 'saving', message: '' });
+      try {
+        const me = await api.saveTags(syncLabels);
+        // 标签已经真的存到后端了，就不必再弹「首次设置标签」那张卡：
+        // 否则用户设完标签回到首页，还会被问一遍同样的问题。
+        if (syncLabels.length) {
+          const local = loadState();
+          if (!local.onboarded) saveState({ ...local, onboarded: true });
+        }
+        setSync({
+          state: 'saved',
+          message: `${(me?.tags || syncLabels).length} 个标准标签已保存到后端`
+        });
+      } catch (error) {
+        setSync({ state: 'error', message: error?.message || '保存到后端失败' });
+        onToast?.('标签保存到后端失败，本地仍保留。');
+      }
+    }, 800);
+    return () => clearTimeout(timer);
+  }, [api, isLive, syncLabels, syncTick, onToast]);
 
   const trimmed = draft.trim();
   const exists = state.raw.some((t) => t.text.toLowerCase() === trimmed.toLowerCase());
@@ -93,6 +180,61 @@ export default function TagSetting({ onBack, onToast, onOpenRadar, embedded = fa
     });
   }
 
+  /* ---------- 我在找 / 我能帮 ---------- */
+
+  const NEED_KINDS = [
+    { id: 'skill', label: '找技能', hint: '我想学的、想让人带的' },
+    { id: 'question', label: '问问题', hint: '卡住我的具体问题' },
+    { id: 'team', label: '找队友', hint: '项目里缺的那个角色' }
+  ];
+
+  const MAX_NEEDS = 6;
+
+  function addNeed() {
+    const text = needDraft.trim();
+    if (!text) return;
+    if (state.needs.length >= MAX_NEEDS) {
+      setFlash(`「我在找」最多 ${MAX_NEEDS} 条，删一条再加。`);
+      return;
+    }
+    if (state.needs.some((n) => n.text.toLowerCase() === text.toLowerCase() && n.kind === needKind)) {
+      setFlash('这一条已经在列表里了。');
+      setNeedDraft('');
+      return;
+    }
+    persist({
+      ...state,
+      needs: [...state.needs, { id: makeId('n'), text, kind: needKind }]
+    });
+    setNeedDraft('');
+    setFlash('');
+  }
+
+  function removeNeed(id) {
+    persist({ ...state, needs: state.needs.filter((n) => n.id !== id) });
+  }
+
+  function addOffer() {
+    const text = offerDraft.trim();
+    if (!text) return;
+    if (state.offers.length >= MAX_NEEDS) {
+      setFlash(`「我能帮」最多 ${MAX_NEEDS} 条。`);
+      return;
+    }
+    if (state.offers.some((o) => o.text.toLowerCase() === text.toLowerCase())) {
+      setFlash('这一条已经在列表里了。');
+      setOfferDraft('');
+      return;
+    }
+    persist({ ...state, offers: [...state.offers, { id: makeId('o'), text }] });
+    setOfferDraft('');
+    setFlash('');
+  }
+
+  function removeOffer(id) {
+    persist({ ...state, offers: state.offers.filter((o) => o.id !== id) });
+  }
+
   const filtered = useMemo(() => {
     const kw = keyword.trim().toLowerCase();
     if (!kw) return state.raw;
@@ -117,7 +259,31 @@ export default function TagSetting({ onBack, onToast, onOpenRadar, embedded = fa
         <PageHead
           crumb={['实验室', '兴趣标签']}
           onBack={onBack}
-          aside={<ModeChip mode="mock" />}
+          aside={
+            <>
+              {isLive ? (
+                <span
+                  className={`chip ${
+                    sync.state === 'error'
+                      ? 'chip--amber'
+                      : sync.state === 'saved'
+                        ? 'chip--moss'
+                        : 'chip--plain'
+                  }`}
+                  role="status"
+                >
+                  {sync.state === 'saving'
+                    ? '同步中…'
+                    : sync.state === 'saved'
+                      ? '已同步到后端'
+                      : sync.state === 'error'
+                        ? '未同步'
+                        : '待同步'}
+                </span>
+              ) : null}
+              <ModeChip mode={mode} />
+            </>
+          }
         />
       )}
 
@@ -132,6 +298,17 @@ export default function TagSetting({ onBack, onToast, onOpenRadar, embedded = fa
               你写的是原始词，雷达用的是归一后的标准标签。同名不同写法（「高数」与「微积分」）
               会在后台自动并到同一个维度，不需要你逐条确认。
             </p>
+            {isLive ? (
+              <p className={`tagpage__desc tagpage__sync is-${sync.state}`} role="status">
+                {sync.state === 'saving'
+                  ? '正在把标准标签同步到后端…'
+                  : sync.state === 'saved'
+                    ? sync.message
+                    : sync.state === 'error'
+                      ? `同步失败：${sync.message}`
+                      : `参与匹配的 ${syncLabels.length} 个标准标签会自动同步到后端，不需要点保存。`}
+              </p>
+            ) : null}
           </div>
           <div className="tagpage__kpis">
             <div>
@@ -317,6 +494,128 @@ export default function TagSetting({ onBack, onToast, onOpenRadar, embedded = fa
             </div>
           </section>
         </div>
+
+        {/* 匹配类型靠这一块：只填标签只能算「同好」，
+            写了「我在找」才知道你是不是需要互补、答疑或组队 */}
+        <section className="tcard needcard" aria-label="我在找与我能帮">
+          <header className="tcard__head">
+            <h2>雷达怎么帮我</h2>
+            <span className="tcard__hint">填了才会出现「互补 / 答疑 / 组队」</span>
+          </header>
+
+          <p className="needcard__lead">
+            上面的标签说明「你是什么样的人」，这里说明「你现在要什么、能给别人什么」。
+            雷达拿它和对方的标签、能力对照，才有机会把「你可能擦肩而过」的人推给你。
+            {isLive ? (
+              <span className="needcard__live">
+                　这一版后端还没有这两个字段，所以只在本机参与演示匹配，不会上传。
+              </span>
+            ) : null}
+          </p>
+
+          <div className="needcard__grid">
+            <div className="needcard__col">
+              <h3>
+                我在找 <b>{state.needs.length}</b>
+              </h3>
+              <div className="needcard__kinds" role="group" aria-label="这条需求属于哪一类">
+                {NEED_KINDS.map((k) => (
+                  <button
+                    key={k.id}
+                    type="button"
+                    className={`needcard__kind${needKind === k.id ? ' is-on' : ''}`}
+                    onClick={() => setNeedKind(k.id)}
+                    title={k.hint}
+                  >
+                    {k.label}
+                  </button>
+                ))}
+              </div>
+              <form
+                className="tagadd"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  addNeed();
+                }}
+              >
+                <input
+                  className="tagadd__input"
+                  value={needDraft}
+                  maxLength={40}
+                  placeholder={
+                    needKind === 'question'
+                      ? '例：BLE 广播包解析老是丢包'
+                      : needKind === 'team'
+                        ? '例：缺一个做前端可视化的人'
+                        : '例：想学计算机视觉'
+                  }
+                  aria-label="我在找什么"
+                  onChange={(e) => setNeedDraft(e.target.value)}
+                />
+                <button className="btn btn--primary btn--sm" type="submit" disabled={!needDraft.trim()}>
+                  加上
+                </button>
+              </form>
+              <ul className="needcard__list">
+                {state.needs.map((n) => (
+                  <li key={n.id}>
+                    <span className={`needcard__tag needcard__tag--${n.kind}`}>
+                      {n.text}
+                      <i>
+                        {n.kind === 'question' ? '问题' : n.kind === 'team' ? '队友' : '技能'}
+                      </i>
+                    </span>
+                    <button type="button" className="needcard__x" onClick={() => removeNeed(n.id)} aria-label={`删除 ${n.text}`}>
+                      ×
+                    </button>
+                  </li>
+                ))}
+                {!state.needs.length ? (
+                  <li className="needcard__empty">还没写。写一条，雷达才会去找能接上的人。</li>
+                ) : null}
+              </ul>
+            </div>
+
+            <div className="needcard__col">
+              <h3>
+                我能帮 <b>{state.offers.length}</b>
+              </h3>
+              <p className="needcard__hint">别人在找这些时，你会被推给他。写具体一点更有用。</p>
+              <form
+                className="tagadd"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  addOffer();
+                }}
+              >
+                <input
+                  className="tagadd__input"
+                  value={offerDraft}
+                  maxLength={40}
+                  placeholder="例：能带人做 RAG 评测集"
+                  aria-label="我能帮什么"
+                  onChange={(e) => setOfferDraft(e.target.value)}
+                />
+                <button className="btn btn--primary btn--sm" type="submit" disabled={!offerDraft.trim()}>
+                  加上
+                </button>
+              </form>
+              <ul className="needcard__list">
+                {state.offers.map((o) => (
+                  <li key={o.id}>
+                    <span className="needcard__tag needcard__tag--offer">{o.text}</span>
+                    <button type="button" className="needcard__x" onClick={() => removeOffer(o.id)} aria-label={`删除 ${o.text}`}>
+                      ×
+                    </button>
+                  </li>
+                ))}
+                {!state.offers.length ? (
+                  <li className="needcard__empty">还没写。你不写，别人就没法找到你。</li>
+                ) : null}
+              </ul>
+            </div>
+          </div>
+        </section>
 
         {flash ? (
           <p className="tagflash" role="status">

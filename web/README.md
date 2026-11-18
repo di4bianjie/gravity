@@ -9,9 +9,12 @@
         → 结果同时回到实体装置和网页中的三维雷达
 ```
 
-硬件协议与固件方案已冻结（BLE 行协议 v1，见 `output/` 的《硬件对接清单》），但样机尚未接入，
-匹配算法也仍是本地 mock，所以雷达的数据来自 **mock 适配器**，界面始终标注「模拟数据」，
-不会把模拟结果写成真实联调。
+硬件协议与固件方案已冻结（BLE 行协议 v1，见 `output/` 的《硬件对接清单》），样机尚未接入，
+所以雷达目前拿不到真实 beacon；账号、标签、开关与雷达这四条链路已经接上 B 组的 v0.3.0 后端。
+
+两种数据模式并存，界面上永远说得清楚：默认 `mock` 全部用浏览器内演示数据，
+角标写「模拟数据」；`live` 走正式 `/api/v1`，后端开演示节点时角标写「后端演示节点」，
+不会把任何模拟结果写成真实联调。
 
 ## 在线预览
 
@@ -25,23 +28,30 @@
 
 ```bash
 npm ci
-npm run dev      # http://127.0.0.1:5180
-npm run build    # dist/
+npm run dev       # mock 模式：http://127.0.0.1:5180，不需要后端
+npm run dev:live  # live 模式：同一地址，账号/标签/开关/雷达走 v0.3.0 后端
+npm run mock:api  # 另开一个终端：本地桩后端 127.0.0.1:8000（不用等 B 组）
+npm run device:sim -- --device <设备令牌> --beacon <广播令牌>   # 模拟 A 板往上报
+npm run check:api -- --base http://后端IP:8000   # 联调前体检：服务、版本、CORS、401 行为
+npm run build     # dist/
 ```
 
 需要 Node.js ≥ 22.12。React 18.3.1 / Vite 8.3.5 / Three.js 0.170.0 / GSAP 3.13（与基线一致）。
 
-数据模式由 `VITE_DATA_MODE` 决定：
+数据模式由 `VITE_DATA_MODE` 决定，后端地址由 `VITE_API_BASE` 决定（只填 origin，不带 `/api/v1`）：
 
-```bash
-# 默认 mock：浏览器内虚拟数据
-npm run dev
+| 命令 | VITE_DATA_MODE | 数据来源 |
+| --- | --- | --- |
+| `npm run dev` | mock | 浏览器内虚拟数据，账号也只在本机 |
+| `npm run dev:live` | live（由 `.env.live` 提供） | 正式 `/api/v1`；地址取 `.env.local` 的 `VITE_API_BASE` |
+| `npm run build:live` | live | 打包产物，`VITE_API_BASE` 必须显式写出 |
 
-# live：走 /api/v1（契约未冻结前不要用于验收）
-VITE_DATA_MODE=live npm run dev
-```
+`VITE_API_BASE` 留空时（仅开发模式），请求走同源 `/api/v1`，由 `vite.config.js` 的代理转到
+`GRAVITY_API_TARGET`（默认 `http://127.0.0.1:8000`），本机调试因此不涉及跨域。
+要与另一台电脑的后端联调，把 `.env.local` 写成 `VITE_API_BASE=http://后端IP:8000`，
+并让 B 组把前端 origin 加进 `GRAVITY_ALLOWED_ORIGINS`。
 
-`vite.config.js` 里的代理目标可用 `GRAVITY_API_TARGET` 覆盖，默认 `http://127.0.0.1:8766`。
+接线细节、字段映射与验收记录见 [docs/后端接入说明.md](docs/后端接入说明.md)。
 
 ## 界面
 
@@ -83,10 +93,17 @@ VITE_DATA_MODE=live npm run dev
 同一桌面位置运行时生成石墨圆盘底座 + 细铜杆 + 磨砂球罩，球罩本身就是发光体，
 开 / 关仍由 `lampControl` 统一淡入淡出，聚光从球心发出、灯口柔光落在球罩下沿。
 
-截图放在 [`preview/`](preview)：主页、悬停标签、雷达四种状态、书桌（09）、另外两页、
-场景道具（13 全屋明亮 / 14 吊牌翻面）、
-移动端四张（主页 / 雷达 / 书桌 / 小卡片 16）；
-[`preview/onboarding/`](preview/onboarding) 是载入、介绍六站、教程六步。
+截图都在 [`preview/`](preview)（16 张：主页、悬停标签、雷达四种状态、书桌、另外两页、
+场景道具、移动端四张）和 [`preview/onboarding/`](preview/onboarding)（15 张：载入、介绍六站、教程六步），
+文件名即顺序，直接用 GitHub 的图片浏览即可。
+
+| 实验室主页 `01-lab-home` | 悬停标签 `02-lab-hover-radar` | 雷达 · 有节点 `03-radar-idle` |
+| --- | --- | --- |
+| ![实验室主页](preview/01-lab-home.jpg) | ![悬停标签](preview/02-lab-hover-radar.jpg) | ![雷达有节点](preview/03-radar-idle.jpg) |
+
+| 雷达 · 空结果 `05-radar-empty` | 书桌 · 个人空间 `09-profile` | 载入 `onboarding/00-loading` |
+| --- | --- | --- |
+| ![空结果](preview/05-radar-empty.jpg) | ![书桌](preview/09-profile.jpg) | ![载入](preview/onboarding/00-loading.jpg) |
 
 演示用参数：`?intro=1` 强制看介绍，`?guide=1` 直接进新手教程。
 

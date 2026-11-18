@@ -1,37 +1,53 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { loadState, saveState } from '../interest/tags.js';
-import {
-  createBluetooth,
-  isBluetoothSupported,
-  unsupportedReason,
-  BT_PROTOCOL
-} from '../interest/bluetooth.js';
 
 /**
- * 偏好设置：蓝牙靠近匹配、公开兴趣资料
+ * 偏好设置：靠近匹配、公开兴趣资料、本机阈值
  *
- * 三个开关都要「立刻生效、立刻写盘」：
- *   - 蓝牙开关关掉 = 主动断开设备，不留后台连接
- *   - 公开资料关掉 = 雷达上只显示昵称，标签不对外
- *   - 阈值 = 多大的相似度才提醒
+ * 接后端（v0.3.0）之后，两个开关的含义是后端字段，不再是本机开关：
+ *   靠近匹配  → PUT /api/v1/consent {enabled}   对应 me.discover
+ *   公开资料  → PUT /api/v1/me {public}         对应 me.public
+ *
+ * 关掉 discover 会让本人的雷达直接为空（后端 visible() 的第一道门），
+ * 也会让本账号的 beacon 会话失效 —— 这一点必须写给人看，否则会被当成 bug。
+ *
+ * 阈值只是本机筛选：后端按 0.20 判可见，页面不再二次请求，滑杆只影响列表显示。
  */
-export default function Preferences({ onToast }) {
+export default function Preferences({ onToast, api = null, mode = 'mock' }) {
+  const isLive = mode === 'live' && Boolean(api);
   const [state, setState] = useState(() => loadState());
-  const [bt, setBt] = useState({ state: 'idle', device: '', detail: '' });
-  const [lastBeep, setLastBeep] = useState(null);
-  const btRef = useRef(null);
-  const supported = isBluetoothSupported();
+  const [busy, setBusy] = useState('');
+  const [loaded, setLoaded] = useState(!isLive);
 
-  // 蓝牙句柄只建一次，别在每次渲染里 new
+  // live：以服务端为准回填两个开关，避免「后端是关的、页面显示是开的」
   useEffect(() => {
-    btRef.current = createBluetooth({
-      onState: (next) => setBt(next),
-      onBeep: (info) => setLastBeep(info)
-    });
+    if (!isLive) return undefined;
+    let alive = true;
+    api
+      .me()
+      .then((me) => {
+        if (!alive || !me) return;
+        setState((prev) => {
+          const next = {
+            ...prev,
+            prefs: {
+              ...prev.prefs,
+              publicProfile: me.public !== false,
+              bluetooth: me.discover !== false
+            }
+          };
+          saveState(next);
+          return next;
+        });
+        setLoaded(true);
+      })
+      .catch(() => {
+        if (alive) setLoaded(true);
+      });
     return () => {
-      btRef.current?.disconnect();
+      alive = false;
     };
-  }, []);
+  }, [api, isLive]);
 
   function persist(patch) {
     const next = { ...state, prefs: { ...state.prefs, ...patch } };
@@ -39,102 +55,96 @@ export default function Preferences({ onToast }) {
     if (!saveState(next)) onToast?.('设置写不进去，可能是隐私模式。');
   }
 
-  async function toggleBluetooth(on) {
-    persist({ bluetooth: on });
-    if (on) {
-      const ok = await btRef.current?.connect();
-      if (!ok && btRef.current?.state === 'idle') {
-        // 用户取消了选择框，把开关拨回去，避免显示「已开但没连上」
-        persist({ bluetooth: false });
-      }
-    } else {
-      await btRef.current?.disconnect();
-      setLastBeep(null);
+  /** 两个开关的公共流程：先按用户点击改界面，失败再翻回去并说明原因 */
+  async function toggle(key, value) {
+    const previous = state.prefs[key];
+    persist({ [key]: value });
+
+    if (!isLive) return;
+    setBusy(key);
+    try {
+      if (key === 'publicProfile') await api.savePublic(value);
+      else await api.saveDiscover(value);
+    } catch (error) {
+      persist({ [key]: previous });
+      onToast?.(error?.message || '保存失败，开关已恢复原状。');
+    } finally {
+      setBusy('');
     }
   }
-
-  const connected = bt.state === 'connected';
 
   return (
     <div className="prefs">
       <div className="prefs__row">
         <div className="prefs__lead">
-          <h3>蓝牙靠近匹配</h3>
+          <h3>靠近匹配</h3>
           <p>
-            连上单片机后，当你和相似度超过阈值的人物理靠近，双方设备会蜂鸣。
-            网页同时弹窗提示，弹出的人可以直接看资料。
+            打开后，后端才允许把你放进别人的雷达，也才会让在场设备观察到你的广播。
+            关掉它，你的雷达会立刻变空，硬件那边的会话也会失效。
           </p>
         </div>
         <label className="switch">
           <input
             type="checkbox"
-            checked={state.prefs.bluetooth && connected}
-            onChange={(e) => toggleBluetooth(e.target.checked)}
-            disabled={!supported}
+            checked={state.prefs.bluetooth}
+            disabled={busy === 'bluetooth' || !loaded}
+            onChange={(e) => toggle('bluetooth', e.target.checked)}
           />
           <span className="switch__track" aria-hidden="true" />
           <span className="switch__text">
-            {!supported ? '不支持' : connected ? '已连接' : '关闭'}
+            {busy === 'bluetooth' ? '保存中…' : state.prefs.bluetooth ? '已开启' : '已关闭'}
           </span>
         </label>
       </div>
 
-      <div className="prefs__status" role="status">
-        {!supported ? (
-          <span className="prefs__warn">{unsupportedReason()}</span>
-        ) : connected ? (
-          <span className="prefs__ok">
-            已连接 {bt.device || '设备'} · {BT_PROTOCOL.service.slice(0, 8)}…
-          </span>
+      <p className="prefs__status">
+        {isLive ? (
+          state.prefs.bluetooth ? (
+            <span className="prefs__ok">后端 discover = true，雷达可以返回节点</span>
+          ) : (
+            <span className="prefs__warn">
+              后端 discover = false：本人雷达恒为空，这是后端的可见性规则，不是故障
+            </span>
+          )
         ) : (
-          <span className="prefs__idle">
-            {bt.state === 'connecting' ? '正在选择设备…' : bt.detail || '未连接设备'}
-          </span>
+          <span className="prefs__idle">模拟模式：开关只写本机，不影响任何后端状态</span>
         )}
-
-        <button
-          className="btn btn--quiet btn--sm"
-          type="button"
-          disabled={!connected}
-          onClick={() => btRef.current?.beep(180)}
-        >
-          测试蜂鸣
-        </button>
-      </div>
-
-      {lastBeep ? (
-        <p className="prefs__note">
-          {lastBeep.ok
-            ? `已下发 BEEP:${lastBeep.ms} ms · ${new Date(lastBeep.at).toLocaleTimeString('zh-CN')}`
-            : '下发失败，检查设备是否还连着。'}
-        </p>
-      ) : null}
+      </p>
 
       <div className="prefs__row">
         <div className="prefs__lead">
           <h3>公开兴趣资料</h3>
           <p>
-            打开后，雷达上的人能看到你的昵称、院系与归一后的标签。
-            关掉则只显示昵称，标签不对外。
+            打开后，雷达上的人能看到你的昵称与归一后的标签。关掉则只显示昵称，
+            标签不对外 —— 这一条由后端的 public 字段控制。
           </p>
         </div>
         <label className="switch">
           <input
             type="checkbox"
             checked={state.prefs.publicProfile}
-            onChange={(e) => persist({ publicProfile: e.target.checked })}
+            disabled={busy === 'publicProfile' || !loaded}
+            onChange={(e) => toggle('publicProfile', e.target.checked)}
           />
           <span className="switch__track" aria-hidden="true" />
           <span className="switch__text">
-            {state.prefs.publicProfile ? '公开' : '不公开'}
+            {busy === 'publicProfile'
+              ? '保存中…'
+              : state.prefs.publicProfile
+                ? '公开'
+                : '不公开'}
           </span>
         </label>
       </div>
 
       <div className="prefs__row prefs__row--slider">
         <div className="prefs__lead">
-          <h3>匹配阈值</h3>
-          <p>相似度低于这个值就不进列表。调高更精准，调低更容易遇到跨学科的人。</p>
+          <h3>列表筛选阈值</h3>
+          <p>
+            {isLive
+              ? '正式模式下是否可见由后端按 0.20 判定，本机滑杆不再二次过滤 —— 免得出现「后端说可见、页面却看不到」。'
+              : '模拟模式下的列表筛选：低于这个相似度的人不显示。接后端后由后端判定可见性。'}
+          </p>
         </div>
         <div className="prefs__slider">
           <input
@@ -144,17 +154,17 @@ export default function Preferences({ onToast }) {
             step="0.05"
             value={state.prefs.threshold}
             aria-label="相似度阈值"
+            disabled={isLive}
             onChange={(e) => persist({ threshold: Number(e.target.value) })}
           />
-          <b className="mono">{state.prefs.threshold.toFixed(2)}</b>
+          <b className="mono">{isLive ? '—' : state.prefs.threshold.toFixed(2)}</b>
         </div>
       </div>
 
       <p className="prefs__proto">
-        通信协议 v1：Service <code>{BT_PROTOCOL.service}</code>，
-        Characteristic <code>{BT_PROTOCOL.characteristic}</code>；
-        指令为一行 ASCII —— <code>BEEP</code> / <code>BEEP:600</code> / <code>PING</code> / <code>OFF</code>。
-        单片机固件按这张表实现即可，前端不再改。
+        {isLive
+          ? '两个开关改动即发请求，没有保存按钮；请求失败会自动翻回原状态并提示。'
+          : '模拟模式下这些设置只存本机浏览器；接后端后由 discover / public 两个字段接管。'}
       </p>
     </div>
   );

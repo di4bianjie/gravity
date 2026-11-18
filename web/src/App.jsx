@@ -5,7 +5,7 @@ import Community from './pages/Community.jsx';
 import Terminal from './pages/Terminal.jsx';
 import Profile from './pages/Profile.jsx';
 import { createMockApi } from './api/mockApi.js';
-import { createLiveApi } from './api/liveApi.js';
+import { createBackend } from './api/backend.js';
 import Loading from './onboarding/Loading.jsx';
 import Guide from './onboarding/Guide.jsx';
 import Offer from './onboarding/Offer.jsx';
@@ -20,9 +20,61 @@ import Friends from './interest/Friends.jsx';
 import Chat from './interest/Chat.jsx';
 import Onboard from './interest/Onboard.jsx';
 import NearAlert from './interest/NearAlert.jsx';
-import { loadState, saveState, buildVector, loadSearchHistory, fetchMatches } from './interest/tags.js';
+import { classifyLocally, typeOf } from './interest/matchTypes.js';
+import {
+  loadState,
+  saveState,
+  makeId,
+  buildVector,
+  loadSearchHistory
+} from './interest/tags.js';
 import './auth/auth.css';
 import './interest/interest.css';
+
+/**
+ * live 模式的标签以服务端为准。
+ *
+ * 换台电脑登录时本机 localStorage 是空的：左侧分布图会全 0，雷达页还会挂一句
+ * 「你还没有设置兴趣标签」，可后端明明有标签。所以拿到 me 之后，本机为空时
+ * 用服务端的标准标签回填一份，页面各处（分布图、提示语、向量）才对得上。
+ */
+function seedLocalTags(user) {
+  if (!user) return;
+  const local = loadState();
+  const patch = {};
+
+  if (!local.raw.length && Array.isArray(user.tags) && user.tags.length) {
+    patch.onboarded = true;
+    patch.raw = user.tags.map((text) => ({
+      id: makeId(),
+      text,
+      on: true,
+      createdAt: Date.now()
+    }));
+  }
+
+  // 「靠近匹配」的真值在后端 discover 上，本机只是缓存。登录时对齐一次，
+  // 否则换台电脑打开会显示「已开启」但实际 discover=false（或反过来）。
+  if (typeof user.discover === 'boolean' && local.prefs.bluetooth !== user.discover) {
+    patch.prefs = { ...local.prefs, bluetooth: user.discover };
+  }
+
+  if (Object.keys(patch).length) saveState({ ...local, ...patch });
+}
+
+/**
+ * 靠近提醒的三个数。放在这里而不是散在 effect 里，是因为它们是产品决定，
+ * 不是实现细节，改的时候应该一眼看得到。
+ *
+ *   ALERT_MIN_SCORE  低于这个相似度不打扰。后端可见门槛是 0.20，但弹窗会打断人，
+ *                    门槛要比「列表可见」高，否则会一直弹不相关的人。
+ *   ALERT_COOLDOWN   同一个人 10 分钟内只弹一次。他在附近坐着不动，
+ *                    不该每两秒提醒你一遍。
+ *   ALERT_GAP        两张卡之间至少隔 90 秒，避免关掉一张立刻又弹下一张。
+ */
+const ALERT_MIN_SCORE = 0.5;
+const ALERT_COOLDOWN = 10 * 60 * 1000;
+const ALERT_GAP = 90 * 1000;
 
 const KEY_INTRO = 'gravity.intro.v1';
 const KEY_GUIDE = 'gravity.guide.v1';
@@ -49,12 +101,26 @@ const FORCE_INTRO = params.get('intro') === '1';
 const FORCE_GUIDE = params.get('guide') === '1';
 
 export default function App({ mode }) {
-  const api = useMemo(
-    () => (mode === 'live' ? createLiveApi() : createMockApi()),
-    [mode]
-  );
-  // 账号目前只有 mock 实现；接后端时把 mode 改 live 即可，页面不动
-  const auth = useMemo(() => createAuth('mock'), []);
+  // 会话过期 / 令牌失效的统一出口。goAuth 定义在下面，先用 ref 占位，
+  // 避免 createBackend 闭包拿到未初始化的回调。
+  const expiredRef = useRef(() => {});
+
+  const api = useMemo(() => {
+    if (mode !== 'live') return createMockApi();
+    try {
+      return createBackend({ onExpired: () => expiredRef.current() });
+    } catch (error) {
+      // 没配 VITE_API_BASE 时不静默退回 mock —— 那会让人以为已经接上了
+      console.error('[gravity] 后端初始化失败：', error);
+      return null;
+    }
+  }, [mode]);
+
+  // live 模式下同一份对象既是数据源也是认证入口（后端客户端两者都管）
+  const auth = useMemo(() => {
+    if (mode === 'live') return api;
+    return createAuth('mock');
+  }, [mode, api]);
 
   const [session, setSessionState] = useState(() => getSession());
   // 地址栏是 /login 或 /register 时才进账号页；否则看有没有登录态
@@ -79,6 +145,13 @@ export default function App({ mode }) {
   const [veil, setVeil] = useState(false);
   const [onboard, setOnboard] = useState(false);
   const [nearPeer, setNearPeer] = useState(null);
+  /** 手动点了「关闭靠近提醒」后置真，用来停掉轮询（持久值仍写在 prefs 里） */
+  const [alertOff, setAlertOff] = useState(false);
+  /** user_id → 上次弹卡时间；放 ref 是因为轮询闭包要读最新值，且不该触发重渲染 */
+  const alertedRef = useRef(new Map());
+  const lastPopRef = useRef(0);
+  const nearPeerRef = useRef(null);
+  nearPeerRef.current = nearPeer;
 
   const sceneRef = useRef(null);
   const askedRef = useRef(FORCE_GUIDE);
@@ -195,10 +268,58 @@ export default function App({ mode }) {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
+  // live：启动时拿令牌换一次资料。refresh 后还认得人，靠的就是这一步。
+  const [restoring, setRestoring] = useState(() => mode === 'live' && Boolean(api));
+
+  useEffect(() => {
+    if (mode !== 'live' || !api) {
+      setRestoring(false);
+      return undefined;
+    }
+    let alive = true;
+    api
+      .restore()
+      .then((result) => {
+        if (!alive) return;
+        if (result) {
+          setSession(result);
+          setSessionState(result);
+          seedLocalTags(result.user);
+        } else {
+          // 没有令牌或令牌已失效：清干净，回登录页由路由决定
+          clearSession();
+          setSessionState(null);
+        }
+      })
+      .catch((error) => {
+        if (!alive) return;
+        // 后端暂时不可达：不动本地会话，只提示，雷达会自己重试
+        showToast(error?.message || '后端暂时连不上，雷达可能为空。');
+      })
+      .finally(() => {
+        if (alive) setRestoring(false);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [mode, api, showToast]);
+
+  // 401 的统一出口：令牌过期或被撤销 → 清会话、回登录页
+  useEffect(() => {
+    expiredRef.current = () => {
+      clearSession();
+      setSessionState(null);
+      setRoute(null);
+      setOnboard(false);
+      goAuth('login', '登录已过期，请重新登录。');
+    };
+  }, [goAuth]);
+
   // 登录成功：写下会话，地址栏还原成 /，回到首页储物柜
   const handleAuthSuccess = useCallback((result) => {
     setSession(result);
     setSessionState(result);
+    seedLocalTags(result?.user);
     setAuthNotice('');
     leaveRoute();
     setView(null);
@@ -241,7 +362,13 @@ export default function App({ mode }) {
   );
 
   const logout = useCallback(async () => {
-    await auth.logout().catch(() => {});
+    try {
+      await auth.logout();
+    } catch (error) {
+      // 网络失败不假装退出成功：保留会话，让人重试
+      showToast(error?.message || '退出失败，检查网络后重试。');
+      return;
+    }
     clearSession();
     setSessionState(null);
     setPage('lab');
@@ -249,7 +376,7 @@ export default function App({ mode }) {
     setNearPeer(null);
     pendingRoute.current = null;
     goAuth('login', '已退出登录。');
-  }, [auth, goAuth]);
+  }, [auth, goAuth, showToast]);
 
   // 浏览器前进 / 后退：以地址栏为准重算，账号页与应用页分别处理
   useEffect(() => {
@@ -321,27 +448,94 @@ export default function App({ mode }) {
     [showToast]
   );
 
-  /* ---------------- 靠近提醒（mock 触发） ---------------- */
+  /* ---------------- 靠近提醒：由雷达数据驱动 ---------------- */
 
   /**
-   * 真实链路是后端判出「相似 + 靠近」后推给前端，这里由事件模拟同一个入口。
-   * 这样 UI 与联动逻辑现在就通，接后端时只需要改事件源。
+   * 这一版把「网页提醒」接成真的了：谁进雷达、什么时候弹，都看雷达返回什么。
+   *
+   * 规则（刻意写得保守，宁可少弹不要骚扰）：
+   *   · 分数 ≥ ALERT_MIN_SCORE 才弹；同一个人 ALERT_COOLDOWN 内只弹一次；
+   *   · 两张卡之间至少隔 ALERT_GAP，且已经有一张卡开着时不再弹第二张；
+   *   · 停在雷达页时不弹 —— 那一页本身就在列表里显示，再盖一张卡是重复打扰；
+   *   · 载入层、教程、引导、账号页都不弹，避免盖住人家正在做的事；
+   *   · 后台标签页不发请求，回到前台再说。
+   *
+   * mock 与 live 走同一个函数：mockApi.radar 回数组，后端回 {nodes,demo,ttl}，
+   * 这里归一成 nodes 就行。这样演示版也能看到这张卡，而不是只有接了后端才有。
    */
   useEffect(() => {
-    async function onNear() {
-      const state = loadState();
-      if (!state.prefs.bluetooth) {
-        showToast('靠近提醒已关闭。可在个人空间的名片里重新打开。');
+    if (!api || !session) return undefined;
+    if (showAuth || onboard || guideOn || introPlaying || alertOff) return undefined;
+    if (route?.name === 'radar') return undefined;
+    if (!loadState().prefs.bluetooth) return undefined;
+
+    let stopped = false;
+    let timer = 0;
+    let controller = null;
+
+    function maybeAlert(nodes, demo) {
+      const now = Date.now();
+      if (nearPeerRef.current) return;
+      if (now - lastPopRef.current < ALERT_GAP) return;
+      if (!loadState().prefs.bluetooth) return;
+
+      const pick = nodes
+        .filter((n) => Number(n.score) >= ALERT_MIN_SCORE)
+        .filter((n) => {
+          const seenAt = alertedRef.current.get(n.user_id);
+          return !seenAt || now - seenAt > ALERT_COOLDOWN;
+        })
+        .sort((a, b) => b.score - a.score)[0];
+      if (!pick) return;
+
+      alertedRef.current.set(pick.user_id, now);
+      lastPopRef.current = now;
+      // 类型：live 用后端字段，mock 用本机「我在找」现算（与雷达页同一套规则）
+      const local = mode === 'live' ? null : classifyLocally(loadState(), pick);
+      setNearPeer({
+        ...pick,
+        department: pick.department || '',
+        demo: Boolean(demo),
+        match_type: mode === 'live' ? typeOf(pick) : local?.type || typeOf(pick),
+        matched: local?.matched || [],
+        need: local?.need || ''
+      });
+    }
+
+    async function tick() {
+      if (stopped) return;
+      if (document.hidden) {
+        timer = window.setTimeout(tick, 4000);
         return;
       }
-      const vector = buildVector({ rawTags: state.raw, searchHistory: loadSearchHistory() });
-      const result = await fetchMatches({ vector });
-      const peer = result.users[0];
-      if (peer) setNearPeer(peer);
+      controller = new AbortController();
+      try {
+        const raw = await api.radar(controller.signal);
+        if (stopped) return;
+        const nodes = Array.isArray(raw) ? raw : raw?.nodes || [];
+        // mock 的节点一律算演示数据；live 则照抄后端标记，不替它下结论
+        const demo = mode !== 'live' ? true : Boolean(raw?.demo);
+        maybeAlert(nodes, demo);
+        const ttl = Array.isArray(raw) ? 0 : raw?.ttl ?? 0;
+        const delay =
+          typeof api.pollDelay === 'function' ? api.pollDelay({ ttl_seconds: ttl }) : 5000;
+        timer = window.setTimeout(tick, delay);
+      } catch (error) {
+        if (stopped || error?.name === 'AbortError') return;
+        // 401 由 onExpired 统一处理，这里停下，别和它抢着回登录页
+        if (error?.status === 401) return;
+        timer = window.setTimeout(tick, 8000);
+      }
     }
-    window.addEventListener('gravity:nearby', onNear);
-    return () => window.removeEventListener('gravity:nearby', onNear);
-  }, [showToast]);
+
+    // 进页面先等两秒：刚登录时载入层还在，这时候弹卡会盖在遮罩上
+    timer = window.setTimeout(tick, 2000);
+    return () => {
+      stopped = true;
+      window.clearTimeout(timer);
+      controller?.abort();
+    };
+  }, [api, session, route, showAuth, onboard, guideOn, introPlaying, alertOff]);
 
   // ?guide=1：载入层落幕后直接开教程
   useEffect(() => {
@@ -401,6 +595,24 @@ export default function App({ mode }) {
 
   const tutorialPage = guideOn ? page : null;
 
+  // live 却没配后端地址：不静默退回 mock，直接说清楚缺什么
+  if (mode === 'live' && !api) {
+    return (
+      <div className="page">
+        <main className="page__body">
+          <h1 className="tagpage__title">
+            没有配置后端<span>地址</span>
+          </h1>
+          <p className="tagpage__desc">
+            live 模式需要 <code>VITE_API_BASE</code>，只填后端 origin，例如{' '}
+            <code>http://192.168.1.10:8000</code>，不要带 <code>/api/v1</code>。
+            改完 <code>.env.local</code> 后重启 <code>npm run dev</code>。
+          </p>
+        </main>
+      </div>
+    );
+  }
+
   // 靠近提醒里那张小雷达：轴与雷达页一致（取权重最高的 6 维）
   const nearDims = useMemo(() => {
     const state = loadState();
@@ -436,7 +648,7 @@ export default function App({ mode }) {
   //
   // 没登录却直接访问（比如把 /radar 发给别人）：地址记下去向，改推登录页。
   // 这一步必须挡在渲染之前 —— 否则 route 已经存在，页面会先渲染一帧再被弹走。
-  if (route && !session) {
+  if (route && !session && !restoring) {
     pendingRoute.current = { name: route.name, params: route.params };
     // 渲染期不能直接 setState，微任务里做
     queueMicrotask(() => {
@@ -469,6 +681,9 @@ export default function App({ mode }) {
             onGotoPrefs={toPrefs}
             onGotoChat={toChat}
             onGotoFriends={toFriends}
+            api={api}
+            mode={mode}
+            me={session?.user?.username || ''}
           />
         ) : null}
 
@@ -477,6 +692,8 @@ export default function App({ mode }) {
             onBack={goHome}
             onToast={showToast}
             onOpenRadar={toRadar}
+            api={api}
+            mode={mode}
           />
         ) : null}
 
@@ -487,6 +704,8 @@ export default function App({ mode }) {
             onGotoRadar={toRadar}
             onGotoTags={toTags}
             onGotoFriends={toFriends}
+            api={api}
+            mode={mode}
           />
         ) : null}
 
@@ -510,7 +729,9 @@ export default function App({ mode }) {
           />
         ) : null}
 
-        {booting ? (
+        {/* 深链接页不挂三维场景，也就没有「场景就绪」可等：不要用载入层挡住页面，
+            否则直接打开 /radar 会先看八秒的载入动画。 */}
+        {booting && !route ? (
           <Loading
             ready={sceneReady}
             failed={sceneFailed}
@@ -617,9 +838,16 @@ export default function App({ mode }) {
           }}
           onMute={() => {
             setNearPeer(null);
+            setAlertOff(true);
             const state = loadState();
             saveState({ ...state, prefs: { ...state.prefs, bluetooth: false } });
-            showToast('已关闭靠近提醒。可在个人空间的名片里重新打开。');
+            // 只改本机不够：discover 在后端，不同步的话下次登录会被服务端改回开启
+            if (mode === 'live' && typeof api?.saveDiscover === 'function') {
+              api.saveDiscover(false).catch((error) => {
+                showToast(error?.message || '没能同步到后端，下次登录可能又开了。');
+              });
+            }
+            showToast('已关闭靠近提醒。可在偏好设置里重新打开。');
           }}
         />
       ) : null}

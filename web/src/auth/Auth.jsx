@@ -1,13 +1,57 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   validate,
-  AuthError,
   maskEmail,
   maskPhone,
   normalizeEmail,
   normalizePhone,
   normalizeUsername
 } from '../auth/auth.js';
+
+/**
+ * 后端错误码 → 表单字段。后端只保证 code 稳定，中文文案由前端写，
+ * 这样改文案不用发后端。
+ */
+const CODE_FIELD = {
+  LOGIN_UNAVAILABLE: 'username',
+  EMAIL_UNAVAILABLE: 'email',
+  PHONE_UNAVAILABLE: 'phone',
+  USER_UNAUTHORIZED: 'password'
+};
+
+function fieldForError(error) {
+  if (!error) return '';
+  if (error.field) return error.field;
+  if (CODE_FIELD[error.code]) return CODE_FIELD[error.code];
+  if (error.code === 'USER_INVALID_FIELD') {
+    const text = String(error.message || '');
+    if (text.includes('邮箱')) return 'email';
+    if (text.includes('手机')) return 'phone';
+    if (text.includes('用户名')) return 'username';
+    if (text.includes('密码')) return 'password';
+  }
+  return '';
+}
+
+/** 后端 409 的中文提示，避免把英文 code 直接摊给用户 */
+function messageForError(error) {
+  switch (error?.code) {
+    case 'LOGIN_UNAVAILABLE':
+      return '这个用户名已被占用，换一个';
+    case 'EMAIL_UNAVAILABLE':
+      return '这个邮箱已经注册过';
+    case 'PHONE_UNAVAILABLE':
+      return '这个手机号已经注册过';
+    case 'USER_UNAUTHORIZED':
+      return '账号或密码不正确';
+    case 'RATE_LIMITED':
+      return '尝试太频繁，请一分钟后再试';
+    case 'NETWORK_ERROR':
+      return '连不上后端。检查地址、端口与跨域白名单后重试。';
+    default:
+      return error?.message || '操作失败，请稍后重试';
+  }
+}
 
 const FIELDS = {
   login: [
@@ -27,22 +71,23 @@ const FIELDS = {
       type: 'text',
       autoComplete: 'username',
       placeholder: '3–20 位，中文 / 字母 / 数字 / _ -',
-      hint: '唯一。好友搜索时输入它就能找到你。'
+      hint: '必填且唯一，登录与好友搜索都用它。不能是 11 位纯数字。'
     },
     {
       key: 'email',
-      label: '邮箱',
+      label: '邮箱（可选）',
       type: 'email',
       autoComplete: 'email',
-      placeholder: 'name@example.com'
+      placeholder: 'name@example.com',
+      hint: '填了就能用邮箱登录。'
     },
     {
       key: 'phone',
-      label: '手机号',
+      label: '手机号（可选）',
       type: 'tel',
       autoComplete: 'tel',
       placeholder: '11 位手机号',
-      hint: '用于登录与好友查找，只在你的账号里保存。'
+      hint: '填了就能用手机号登录。'
     },
     { key: 'password', label: '密码', type: 'password', autoComplete: 'new-password' },
     { key: 'confirm', label: '确认密码', type: 'password', autoComplete: 'new-password' }
@@ -75,6 +120,10 @@ export default function Auth({ view = 'login', auth, onSwitch, onSuccess, onBack
   const [busy, setBusy] = useState(false);
   const [checking, setChecking] = useState('');
   const firstRef = useRef(null);
+  /** 查重是异步的：用序号 + 当前输入值双重判断，迟到的结果不许盖掉新输入 */
+  const checkSeq = useRef(0);
+  const formRef = useRef(form);
+  formRef.current = form;
 
   // 换页时清掉上一步的错误，并聚焦第一个输入框。
   // 提示文字由上层带过来（注册成功的「请登录」跨页保留），所以不在这里清。
@@ -121,6 +170,7 @@ export default function Auth({ view = 'login', auth, onSwitch, onSuccess, onBack
       // 格式都不对就先不查重，红字已经足够说明问题
       if (basic[key]) return;
 
+      const seq = ++checkSeq.current;
       setChecking(key);
       try {
         const result = await auth.check({
@@ -128,6 +178,9 @@ export default function Auth({ view = 'login', auth, onSwitch, onSuccess, onBack
           email: key === 'email' ? value : undefined,
           phone: key === 'phone' ? value : undefined
         });
+        // 期间又发起了新的查重，或用户已经把这一项改掉了：这次结果作废
+        if (seq !== checkSeq.current) return;
+        if ((formRef.current[key] || '').trim() !== value) return;
         if (result && result[key] === false) {
           const label = key === 'username' ? '用户名' : key === 'email' ? '邮箱' : '手机号';
           const shown =
@@ -137,7 +190,7 @@ export default function Auth({ view = 'login', auth, onSwitch, onSuccess, onBack
       } catch {
         /* 查重失败不挡提交，后端仍会兜底校验 */
       } finally {
-        setChecking('');
+        if (seq === checkSeq.current) setChecking('');
       }
     },
     [auth, form, isRegister]
@@ -192,11 +245,14 @@ export default function Auth({ view = 'login', auth, onSwitch, onSuccess, onBack
         });
         onSuccess(session);
       } catch (error) {
-        if (error instanceof AuthError && error.field) {
-          setErrors({ [error.field]: error.message });
-          document.getElementById(`auth-${error.field}`)?.focus();
+        // 后端只给 code，字段定位与中文文案都在本文件里完成
+        const field = fieldForError(error);
+        const message = messageForError(error);
+        if (field && fields.some((f) => f.key === field)) {
+          setErrors({ [field]: message });
+          document.getElementById(`auth-${field}`)?.focus();
         } else {
-          setNotice(error?.message || '操作失败，请稍后重试');
+          setNotice(message);
         }
       } finally {
         setBusy(false);
@@ -282,7 +338,11 @@ export default function Auth({ view = 'login', auth, onSwitch, onSuccess, onBack
             演示账号 <code>demo</code> / <code>gravity</code>，也可用 <code>demo@gravity.edu</code>{' '}
             或 <code>13800000000</code> 登录。账号只存在本机浏览器，未接入后端。
           </p>
-        ) : null}
+        ) : (
+          <p className="auth__mock">
+            已接入后端 <code>{auth?.baseUrl || '同源'}</code>。登录态保存在本标签页，1 小时后需重新登录。
+          </p>
+        )}
       </div>
     </main>
   );

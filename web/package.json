@@ -6,7 +6,12 @@
   "description": "Gravity 校园学术交流平台 · 前端（岗位 03）",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5180 --strictPort",
+    "dev:live": "vite --host 127.0.0.1 --port 5180 --strictPort --mode live",
+    "mock:api": "node tools/mock-backend.mjs --demo",
+    "device:sim": "node tools/device-sim.mjs",
+    "check:api": "node tools/check-api.mjs",
     "build": "vite build",
+    "build:live": "vite build --mode live",
     "preview": "vite preview --port 5280 --strictPort"
   },
   "dependencies": {

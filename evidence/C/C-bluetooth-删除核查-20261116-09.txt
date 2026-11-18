@@ -1,0 +1,24 @@
+=== 1) bluetooth.js 何时被删 ===
+6f9c098 feat(web): 雷达四种匹配类型、需求卡与靠近提醒
+
+=== 2) 删除的提交统计（只删这一个文件） ===
+6f9c098 feat(web): 雷达四种匹配类型、需求卡与靠近提醒
+ web/src/interest/bluetooth.js | 155 ------------------------------------------
+ 1 file changed, 155 deletions(-)
+
+=== 3) 全仓是否还有 import（应为空） ===
+（无任何引用）
+
+=== 4) Preferences.jsx 里剩下的 bluetooth 是什么 ===
+36:              bluetooth: me.discover !== false
+89:            checked={state.prefs.bluetooth}
+90:            disabled={busy === 'bluetooth' || !loaded}
+91:            onChange={(e) => toggle('bluetooth', e.target.checked)}
+95:            {busy === 'bluetooth' ? '保存中…' : state.prefs.bluetooth ? '已开启' : '已关闭'}
+102:          state.prefs.bluetooth ? (
+
+=== 5) 构建结果 ===
+dist/assets/index-CjTW5Nzi.css    101.60 kB │ gzip:  18.47 kB
+dist/assets/index-COvNTYIY.js   1,044.64 kB │ gzip: 300.58 kB
+
+✓ built in 583ms

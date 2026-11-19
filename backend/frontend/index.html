@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gravity · 账号与雷达联调</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #15120e; color: #f5ead6; }
+    * { box-sizing: border-box; } body { margin: 0; padding: 40px 18px; }
+    main { max-width: 560px; margin: auto; padding: 36px; border: 1px solid #3a3126; border-radius: 24px; background: #1d1812; }
+    .brand, .note { color: #b89a72; } h1 { font-size: 32px; margin: 22px 0 12px; } p { line-height: 1.7; }
+    label { display: block; margin-top: 24px; } input, button { width: 100%; font: inherit; padding: 14px 16px; border-radius: 12px; }
+    input { margin-top: 8px; border: 1px solid #5c4b35; background: #292218; color: inherit; }
+    input:focus { outline: 2px solid #e0a14e; outline-offset: 2px; }
+    button { margin-top: 26px; background: #e0a14e; color: #1b140c; border: none; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: wait; } .secondary { margin-top: 12px; background: none; color: #e0a14e; border: 1px solid #6a502f; }
+    #message { min-height: 28px; color: #f4c46f; overflow-wrap: anywhere; } .note { font-size: 14px; border-top: 1px solid #3a3126; padding-top: 18px; }
+    [hidden] { display: none !important; } @media (max-width: 420px) { main { padding: 24px; } }
+    select { width: 100%; margin-top: 8px; padding: 10px; background: #292218; color: inherit; border: 1px solid #5c4b35; border-radius: 12px; font: inherit; }
+    .toggle { display: flex; gap: 12px; align-items: center; } .toggle input { width: auto; margin: 0; }
+    #radar-nodes { padding-left: 22px; } #radar-nodes li { margin: 16px 0; line-height: 1.7; overflow-wrap: anywhere; }
+    #demo-badge { display: inline-block; color: #f4c46f; border: 1px solid #6a502f; padding: 4px 10px; border-radius: 8px; }
+    .hint { font-size: 14px; color: #b89a72; }
+  </style>
+</head>
+<body>
+<main>
+  <div class="brand">◎ GRAVITY · 学术引力</div>
+  <h1 id="title">登录</h1>
+  <p id="subtitle">连接真实后端的账号功能示例。</p>
+  <p id="message" role="status" aria-live="polite"></p>
+  <form id="account-form" hidden>
+    <label id="login-label" for="login">用户名、邮箱或手机号</label>
+    <input id="login" name="account" autocomplete="username" minlength="1" maxlength="254" required>
+    <div id="register-fields" hidden>
+      <p id="availability" class="hint" role="status"></p>
+      <label for="email">邮箱（可选）</label>
+      <input id="email" name="email" type="email" maxlength="254" autocomplete="email">
+      <label for="phone">手机号（可选）</label>
+      <input id="phone" name="phone" type="tel" maxlength="11" pattern="1[3-9][0-9]{9}" autocomplete="tel">
+    </div>
+    <label id="legacy-option" class="toggle"><input id="legacy-login" type="checkbox">兼容旧账号登录（原 login）</label>
+    <label id="password-label" for="password">密码</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+    <button id="submit" type="submit">登录</button>
+    <button id="switch-mode" class="secondary" type="button">没有账号？注册一个</button>
+  </form>
+  <section id="profile" hidden>
+    <p id="welcome"></p>
+    <p id="uid"></p>
+    <p id="identifiers" class="hint"></p>
+    <label for="tags">兴趣标签（最多 8 项，可按 Ctrl 或 Command 多选）</label>
+    <select id="tags" multiple size="8">
+      <option>微积分</option><option>线性代数</option><option>概率统计</option><option>最优化</option>
+      <option>深度学习</option><option>计算机视觉</option><option>自然语言处理</option><option>检索增强生成</option>
+      <option>知识图谱</option><option>人机交互</option><option>触觉反馈</option><option>嵌入式系统</option>
+      <option>信号处理</option><option>科学可视化</option><option>三维图形</option><option>设计研究</option>
+    </select>
+    <button id="save-tags" type="button">保存兴趣标签</button>
+    <label class="toggle"><input id="discover" type="checkbox">蓝牙靠近匹配</label>
+    <label class="toggle"><input id="public" type="checkbox">公开兴趣资料</label>
+    <p class="hint">开关变化后立即保存。公开资料决定别人能否看见你，靠近匹配决定是否参与发现。</p>
+    <h2>附近雷达</h2>
+    <span id="demo-badge" hidden>模拟数据</span>
+    <p id="radar-status" role="status"></p>
+    <ul id="radar-nodes"></ul>
+    <button id="refresh-radar" class="secondary" type="button">刷新雷达</button>
+    <p class="hint">真实节点来自设备观测；仅创建设备不会产生节点。本页演示账号与附近发现，个人学习空间请从产品页面进入。</p>
+    <button id="logout" type="button">退出登录</button>
+  </section>
+  <button id="retry" class="secondary" hidden>重新检查登录状态</button>
+  <p class="note">局域网演示版：账号保存在本项目数据库；登录凭证保存在当前标签页，关闭标签页后需重新登录。请使用测试密码。</p>
+</main>
+<script type="module" src="./demo.js"></script>
+</body>
+</html>

@@ -22,8 +22,8 @@ if "%PEOPLE%"=="" set "PEOPLE=zhumohan632-rgb,haoyuliu109,2641215315-hub,davidgg
 
 echo.
 echo  ============================================================
-echo   Gravity GitHub setup v8r2  (ORG MODE / di4bianjie / Fork PR)
-echo   If you do NOT see "v8r2" below, you are running an OLD copy.
+echo   Gravity GitHub setup v8r3  (ORG MODE / di4bianjie / Fork PR)
+echo   If you do NOT see "v8r3" below, you are running an OLD copy.
 echo   Vertin / LiuHaoyu_LITTLEFOX are DISPLAY NAMES, not stray accounts.
 echo   BEFORE: the repo must be TRANSFERRED to org di4bianjie.
 echo           If not, the script stops safely and creates NOTHING.

@@ -88,7 +88,7 @@ npm run build        # 产物 web/dist，纯静态，可直接托管
 | 顺序 | 双击 | 作用 |
 | --- | --- | --- |
 | 1 | `Gravity_我的组织_双击.url` | 打开组织 `di4bianjie` 首页；**第 0 步：在旧仓库 Settings → Danger Zone → Transfer 把仓库转过来**（网页操作） |
-| 2 | `Gravity_开Fork开关_双击.bat` | 一次打开组织层 + 仓库层两个 Fork 设置页；**组织层开关必须本人网页勾选** |
+| 2 | `Gravity_开Fork开关_双击.bat` | 一次打开组织层 + 仓库层两个 Fork 设置页**供目视核对**；两层开关均已开启（组织层由 `PATCH /orgs` API 设置并回读 `True`），**不需要再勾任何东西** |
 | 3 | `Gravity_一键推送.bat`（**v8**） | 粘 token 后自动：改 `origin` → 推送积压提交 → 四人降为 Read → 开仓库级 fork → 打印验证清单 |
 | 4 | `Gravity_查看成员接受情况.bat` / `Gravity_网页看成员状态_双击.url` | 查谁已接受、角色是否已是 read（前者只读、需 token；后者网页直接看） |
 

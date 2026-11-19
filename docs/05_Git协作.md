@@ -112,7 +112,7 @@ git push -u origin main
 > - 合并一律 **Create a merge commit**（不用 Squash / Rebase），保留队员原始提交与作者；
 > - 每次合并把 PR 编号 / 作者 / 复核人 / 时间 / 结论记进 `docs/项目记录.md`。
 >
-> 配置与验证见 `docs/17` 第 2.2b / 2.3 / 2.6 节：桌面 `Gravity_一键推送.bat`（**v8**）自动把 `origin` 改成组织地址、降权 Read、开仓库级 Fork；**组织层开关必须本人到网页勾一次**（无公开 API）。
+> 配置与验证见 `docs/17` 第 2.2 / 2.3 节：桌面 `Gravity_一键推送.bat`（**v8r3**）自动把 `origin` 改成组织地址、降权 Read、开仓库级 Fork，**并用 `PATCH /orgs/{org}` 设置组织层 `members_can_fork_private_repositories=true` 后回读确认**（官方有 API，旧版「只能网页勾」的说法已作废）。11-19 实测组织层与仓库层均为 `True`，已有 3 个私有 Fork。
 > **不要向评委宣称「系统已启用分支保护」**；对外口径见 `docs/17` 第 2.5 节与 `docs/10` 第六节。
 
 ## 8 五个人的最低门槛

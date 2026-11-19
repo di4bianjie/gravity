@@ -1,9 +1,12 @@
 ﻿# Gravity · 一键连接 GitHub
 #
-# 【v8r2 / 组织 Fork 模式】仓库归组织 di4bianjie 所有，四位队员只有 Read 角色：
+# 【v8r3 / 组织 Fork 模式】仓库归组织 di4bianjie 所有，四位队员只有 Read 角色：
 #   做五件事：验证 token → 确认仓库归属 → 推送 main 与标签 → 把 A/B/C/D 设为 Read → 开 Fork 开关
 #   token 只在内存里，不写 .git/config、不写文件、不进日志。
 #   绝不在组织里自动新建空库：转移没做完就安全地停下并打印网页步骤。
+#   v8r3（11-19）：纠正「组织层 Fork 开关无 API、必须网页勾」的错误口径。
+#   官方 PATCH /orgs/{org} 的 members_can_fork_private_repositories 可直接设置，
+#   GET /orgs/{org} 可回读；脚本现在自动写入并验证，网页入口仅作人工核对备选。
 #   v8r2（20:35）：修正「名单外 = zhiyuanqing」误报。E 本人是组织 Owner，必然出现在
 #   协作者列表，之前提示「确认是旧号再移除」会诱导把仓库主自己踢掉；现在自动排除。
 #   另注：权限页显示的 Vertin / LiuHaoyu_LITTLEFOX 是 A、B 账号的【显示名】，
@@ -48,7 +51,7 @@ Set-Location $root
 
 # 版本横幅：旧脚本没有这几行。跑起来先看到它，就不会误执行旧副本。
 Write-Host "============================================================" -ForegroundColor Cyan
-Write-Host " Gravity · GitHub 连接脚本 v8r2（组织 Fork 模式 / di4bianjie / 2026-11-15 20:35）" -ForegroundColor Cyan
+Write-Host " Gravity · GitHub 连接脚本 v8r3（组织 Fork 模式 / di4bianjie / 2026-11-19）" -ForegroundColor Cyan
 Write-Host " 脚本路径：$PSCommandPath" -ForegroundColor Cyan
 Write-Host "============================================================" -ForegroundColor Cyan
 Write-Host "仓库：$root"
@@ -424,7 +427,12 @@ try {
     $orgPrivUrl = "https://github.com/organizations/$Owner/settings/member_privileges"
     $repoSetUrl = "https://github.com/$Owner/$Repo/settings"
     if ($inOrg) {
-        # 仓库层开关可以用 API 开；组织层开关 GitHub 没有公开 API，必须本人到网页勾。
+        # 【v8r3 修正】组织层 Fork 开关其实有官方 API：
+        #   PATCH /orgs/{org}  body {"members_can_fork_private_repositories": true}
+        #   GET   /orgs/{org}  响应里同名布尔字段可读回
+        # 旧版误以为「无公开 API、必须本人网页勾」，让 E 白折腾了很久；
+        # 实测该组织从 2026-11-15 起就是 true，队员当天已成功 Fork。
+        # 现在脚本自动设置 + 回读确认，网页入口只作为人工核对备选。
         try {
             $null = Invoke-Gh Patch "/repos/$Owner/$Repo" @{ allow_forking = $true }
             Write-Host "[5/5] 仓库级 Allow forking 已开启 ✓" -ForegroundColor Green
@@ -433,12 +441,22 @@ try {
             Write-Warning "[5/5] 仓库级 Allow forking 自动设置失败：$($_.Exception.Message)"
             Write-Warning "     请到 $repoSetUrl → Features → 勾 Allow forking"
         }
-        Write-Host ""
-        Write-Host "    ⚠ 组织层开关【必须本人到网页勾一次，API 不提供】：" -ForegroundColor Yellow
-        Write-Host "      $orgPrivUrl" -ForegroundColor Cyan
-        Write-Host "      Settings → Access → Member privileges → Repository forking" -ForegroundColor Cyan
-        Write-Host "      ☑ Allow forking of private repositories → Save" -ForegroundColor Cyan
-        Write-Host "      新组织默认禁止；不勾队员就看不到 Fork 按钮。" -ForegroundColor Cyan
+        try {
+            $org = Invoke-Gh Patch "/orgs/$Owner" @{ members_can_fork_private_repositories = $true }
+            $orgAfter = Invoke-Gh Get "/orgs/$Owner"
+            if ($orgAfter.members_can_fork_private_repositories -eq $true) {
+                Write-Host "[5/5] 组织层 Allow forking of private repositories = True ✓（API 已写入并回读确认）" -ForegroundColor Green
+            }
+            else {
+                Write-Warning "[5/5] 组织层开关回读仍非 true，请到 $orgPrivUrl 人工确认"
+            }
+        }
+        catch {
+            Write-Warning "[5/5] 组织层开关自动设置失败：$($_.Exception.Message)"
+            Write-Warning "     多为 token 缺 admin:org 权限；可到 $orgPrivUrl 人工勾选："
+            Write-Warning "     Settings → Access → Member privileges → Repository forking"
+            Write-Warning "     ☑ Allow forking of private repositories → Save"
+        }
         Write-Host ""
         Write-Host "    验证清单（docs/17 第 2.6 节）：" -ForegroundColor Cyan
         Write-Host "      1) 换队员账号打开 https://github.com/$Owner/$Repo，应看到 Fork 按钮"

@@ -1,98 +1,97 @@
-﻿【Gravity 后续任务（11/19 晚 22:05 更新，请照做）】
+﻿【Gravity 复核情况与后续任务（11/19 22:50 更新，请照做）】
 
-主仓库（私有，只认这个完整链接，搜索框搜不到）：
+主仓库（私有，只认这个完整链接）：
 https://github.com/di4bianjie/gravity
 
-一、先说结果：四个岗位里三个已经进主库了
+一、先回答一个容易混的问题：代码通过了，附件包还要交吗？
 
-E 刚把 B 的 PR #3 合并完。现在状态：
-- C 练晓莹（web/）PR #1 已合并，保留 6 次提交
-- D 官文婧（assets/）PR #2 已合并，保留 4 次提交
-- B 刘昊昱（backend/）PR #3 已合并，保留 5 次提交
-三次都是 Create a merge commit，没有 Squash，各人的提交和真名都在主库历史里。
-主库 main = b349c0c1，合并触发的 CI（run #10）已跑绿。
-权限不变：A/B/C/D 只读 Read，E 是管理员，没有待接受的邀请，
-Fork 开关两层都开着。唯一还没动的是 A。
+要交，但不是重做。
+- 已经「交了并通过」的是代码 PR：C 的 #1、D 的 #2、B 的 #3 都已合并进主库，
+  各自的提交和真名都在 git log 里，这部分不用再动。
+- 还没交的是「附件包」：中期检查 / 情况申报要求每人单独交一个 zip，
+  依据是 docs/02 和岗位 06 手册阶段 1 的退出标准
+  「每人分支、提交和参与复核，main 记录清楚」。
+  E 的 docs/附件总目录.csv 里 A/B/C/D 四行目前都还是「正式附件包未收到」，
+  五样通用文件也全队都还没生成。
+- 但材料基本都在主库了，不用重做：
+  B 的 backend/ 96 个文件（源码、openapi、测试日志、接口答复、8000 健康检查）、
+  C 的 evidence/C 9 个证据 + web/package-lock.json、
+  D 的 assets/（.blend、GLB、SHA256、命名表、模型指标实测、低配兜底说明）全在。
+  所以只差「从库里带上 + 补 5 样通用文件 + 打成一个 zip」这一步。
 
-二、每个人接下来要做的
+二、复核情况（E 刚从 GitHub 逐条查的）
 
-【A 朱墨涵 firmware/ —— 唯一要从头走的】
-你还完全没进主库：没建 Fork、没提交、没 PR，firmware/ 还是占位 README。
-按这个顺序来：
-1) 用自己的账号打开主仓库 → 右上角 Fork → Owner 选自己的个人账号
-   （别选组织；E 是仓库主，不 Fork）
-2) 本地换成自己 Fork 的地址：
-   git clone https://github.com/<你的账号>/gravity.git
-   已有本地库就改：
+PR #1 C 练晓莹 → 已合并 a01c650
+  复核：D 官文婧 2 条 COMMENTED（核对命名表与前端回调一致性）+ E 刘慧 APPROVED
+PR #2 D 官文婧 → 已合并 b054139
+  复核：E 刘慧 APPROVED（无其他同学复核）
+PR #3 B 刘昊昱 → 已合并 b349c0c1
+  复核：E 刘慧 APPROVED + 留痕评论（无其他同学复核）
+
+三条 PR 都有非作者复核（E），所以「通过」没问题。
+但 docs/02 的 G-3 要求每个人的 PR清单.csv 里
+「至少 1 条本人发起 + 1 条本人复核」：
+  ✅ D 官文婧：已有（复核了 C 的 #1）
+  ❌ C 练晓莹、B 刘昊昱：只有自己发起的 PR，没有复核别人 → 各补 1 条
+  ❌ A 朱墨涵：发起和复核都没有
+补法：去任意一条不是自己的 PR 里留一条复核意见，把链接填进自己的 PR清单.csv。
+不用改代码、不用新开 PR、不用重新合并。
+
+三、每个人最后还剩什么
+
+【A 朱墨涵 firmware/ —— 唯一还没进主库的，从头走】
+1) 自己账号打开主仓库 → 右上角 Fork → Owner 选个人账号（别选组织）
+2) clone 自己的 Fork；已有本地库改 remote：
    git remote set-url origin https://github.com/<你的账号>/gravity.git
-3) 第一件事设真名，不设导出的 Git 记录是空的、附件直接退回：
-   git config user.name "你的真名"
-   git config user.email "你的邮箱"
-   git config --local --get user.name    ← 打印出来核对
+3) 先设真名（不设导出的 Git 记录是空的，附件直接退回）：
+   git config user.name "朱墨涵" / git config user.email "你的邮箱"
 4) 只改 firmware/，切分支，至少 3 次提交，一件事一次提交：
-   git switch -c feat/firmware-<做的事>
-   git add .
-   git commit -m "feat(firmware): 说明改了什么"
-   git push -u origin feat/firmware-<做的事>
-5) 自己 Fork 页面点 Contribute → Open pull request，
-   base 选 di4bianjie/gravity 的 main，head 选刚推的分支
-   → 找一位不是自己的同学复核 → @ E 合并
-注意：直接 push 主仓库报 Permission denied 是正常的，说明只读生效，
-推自己 Fork 才对。
+   git switch -c feat/firmware-<做的事> → git add . → git commit -m "feat(firmware): ..." → git push -u origin ...
+5) Fork 页面点 Contribute → Open pull request，base 选 di4bianjie/gravity 的 main，
+   找一位不是自己的同学复核 → @ E 合并
+A 专有：.ino 工程与库版本清单、串口日志（一次合法上报 + 三份拒绝响应）、
+引脚接线一页纸（标注「待实物验证」）、双信标 100 轮扫描表（没上板整表写「未执行」）。
+直接 push 主库报 Permission denied 是正常的，推自己 Fork 才对。
 
-A 要交的东西：
-- Arduino 工程目录、.ino、所用库版本清单、编译通过截图
-- 固件里 API 地址常量改成 8000 端口，说明改在哪一行
-- 串口日志：一次合法上报全过程 + 三份拒绝响应
-  （非法主机凭据 / 过期会话 / 撤回后旧标识）
-- 引脚接线一页纸（标注「待实物验证」）
-- 双信标 100 轮扫描表；没上板就整表写「未执行」，不要编数据
+【B 刘昊昱 backend/ —— 代码已通过，只差附件包】
+- 跑 tools\export_git_record.bat "刘昊昱" B 生成 3 个 Git 记录文件
+- 写 README_岗位说明.md、未执行清单.md
+- 补 1 条「本人复核他人 PR」记录（见第二节）
+- B 专有材料已在主库（requirements-lock、openapi.json、test_service.py 输出、
+  docs/04 书面答复、授权撤回日志、8000 健康检查），打包带上即可，不用重做
+- 本阶段仍不接后端、演示走前端 mock，不用自己起 8000 服务
 
-【B 刘昊昱 backend/ —— 代码已合并，只剩三件小事】
-- 补 docs/02 的 G-3：复核至少一条别人的 PR，把实际链接填进 PR 台账
-- docs/04 的接口差异（雷达路径 /api/v1/radar、last_seen 为 Unix 秒、
-  user_id 整数、设备头 X-Device-Token）等 A、C 一起签收，E 汇总进公共契约
-- 导出自己的附件包（格式见下面第三节）
-本阶段仍然不接后端、演示走前端 mock，联调等后面统一安排，
-不用自己起 8000 服务。
+【C 练晓莹 web/ —— 代码已通过，只差附件包】
+- 同样：导出 Git 记录、写 README_岗位说明.md、未执行清单.md
+- 补 1 条「本人复核他人 PR」记录（见第二节）
+- 已在主库可直接带上：evidence/C 9 个证据（build 成功、登录/刷新/退出、
+  雷达三态、预览总览、bluetooth 删除核查）、web/package-lock.json
+- 库里没找到的 3 项，补上或在「未执行清单.md」里写明原因：
+  npm ci && npm run build 的文本输出、mock 九步逐步观察、
+  dist 哈希或托管地址与首屏时间/帧率（没测就写「未执行」，不要编数据）
 
-【C 练晓莹 web/ —— 代码已合并，补附件】
-- npm ci && npm run build 输出
-- mock 链路九步截图（每步一句「观察到什么」）
-- 三态截图：模拟数据 / 空结果 / 取不到结果
-- dist 哈希或托管地址、手机与普通笔记本首屏时间和帧率（未测就标未执行）
+【D 官文婧 assets/ —— 最齐的一个】
+代码已通过，专有 5 项全在主库：.blend、GLB、SHA256.txt、物件命名表.csv、
+模型指标_实测.md、低配与兜底说明.md。
+低配兜底说明不用再补；面数 60,114（超「约 5 万」20.2%）E 已书面批准豁免，
+中期检查主动说明、不隐瞒即可，不用返工减面。
+- 只剩：导出 Git 记录、写 README_岗位说明.md、未执行清单.md，打成一个 zip。
+- D 已有复核记录（PR #1），不用补 G-3。
 
-【D 官文婧 assets/ —— 代码已合并，补附件】
-- .blend 源 + 发布 GLB + SHA256.txt + 物件命名表 + 面数实测（已交，打包带上）
-- 低配与加载失败兜底说明
-- 面数实测 60,114，超「约 5 万」20.2%，E 已书面批准豁免；
-  中期检查主动说明、不隐瞒即可，不用返工减面
+【E 刘慧】收齐 4 包 → 登记附件总目录.csv、算哈希 → 情况申报 → 进度文档 → 封版。
 
-【E 刘慧】收齐 4 包 → 统一命名 → 附件总目录 → 情况申报 → 进度文档 → 封版
+四、附件包（五人都要交，一个 zip）
 
-三、五个人都要交的附件包（一个 zip）
+命名：Gravity_<岗位码>_<真名>_<YYYYMMDD>_v<版本>.zip
+第三段必须是本人真名，和 git config user.name 一字不差；包内目录跟主库一致。
+必含 5 样，缺一退回：
+Git记录.txt、Git记录_团队图.txt、PR清单.csv、README_岗位说明.md、未执行清单.md
+前 3 样用 tools\export_git_record.bat "你的真名" 岗位码 一键生成（双击 .bat，别双击 .ps1）。
+硬截止：中期检查前 3 天 23:59，具体日期等学院通知，E 一收到就发群里。
+退回四种：① 没 Git 记录或提交在主库 git log 查不到 ② 带 .env/口令/完整 token/数据库
+③ 只有最终文件、没中间提交（至少 3 提交 + 1 PR）④ 目录结构不一致。
 
-命名固定：Gravity_<岗位码>_<真名>_<YYYYMMDD>_v<版本>.zip
-例：Gravity_B_刘昊昱_20261118_v1.2.zip
-第三段必须是本人真实姓名，和 git config user.name 一字不差，
-不要写岗位名、不要带 (1)、不要「新建文件夹」。
-包内目录结构跟主仓库一致（B 的包内是 backend/…）。
+五、一句话
 
-包内必含 5 样，缺一退回：
-Git记录.txt、Git记录_团队图.txt、PR清单.csv、
-README_岗位说明.md、未执行清单.md
-生成命令：tools\export_git_record.bat "你的真名" 岗位码
-（双击 .bat，别双击 .ps1）
-
-硬截止：中期检查前 3 天 23:59。具体日期等学院通知，
-E 一收到就发群里。留一天给缺件补齐，不要等检查当天补代码。
-
-会被退回的四种情况：
-1. 没有 Git 记录，或记录里的提交在主仓库 git log 查不到（不代补）
-2. 包里带 .env、口令、完整 token、数据库文件
-3. 只有最终文件、没有中间提交（至少 3 个可追溯提交 + 1 个 PR）
-4. 目录结构和仓库不一致
-
-四、两句提醒
-- 附件必须含 Git 记录，这是中期检查硬项；代码先推 Git 再打包。
-- 卡住了群里发「卡在第几步 + 报错原文 + 用的哪个账号」，别自己猜。
+A 要从头做；B/C/D 的代码都过了，只剩「打一个附件包 + 补复核记录 + 写两份说明」，
+已交的材料不用重做。卡住了群里发「卡在第几步 + 报错原文 + 用的哪个账号」。

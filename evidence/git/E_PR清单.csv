@@ -1,4 +1,4 @@
 ﻿PR编号,标题,角色,发起人,合并时间,复核人,CI结果,链接
-#1,Feat/c web radar live,C,练晓莹(2641215315-hub),2026-11-19 00:14已合并(a01c650),E刘慧(zhiyuanqing) APPROVED,主库CI:前端构建通过;五分支演练曾因cp1252中文输出红灯(已加UTF-8,待Actions复跑),https://github.com/di4bianjie/gravity/pull/1
-#2,feat/assets-gravity-lab-pack,D,官文婧(davidggg314),2026-11-19 00:15已合并(b054139),E刘慧(zhiyuanqing) APPROVED,主库CI:前端构建通过;五分支演练曾因cp1252中文输出红灯(已加UTF-8,待Actions复跑),https://github.com/di4bianjie/gravity/pull/2
+#1,Feat/c web radar live,C,练晓莹(2641215315-hub),2026-11-19 00:14已合并(a01c650),E刘慧(zhiyuanqing) APPROVED,主库CI:修复cp1252中文输出后 Actions run 44451931013 全绿(success),https://github.com/di4bianjie/gravity/pull/1
+#2,feat/assets-gravity-lab-pack,D,官文婧(davidggg314),2026-11-19 00:15已合并(b054139),E刘慧(zhiyuanqing) APPROVED,主库CI:修复cp1252中文输出后 Actions run 44451931013 全绿(success),https://github.com/di4bianjie/gravity/pull/2
 #011,示例：feat(E.ToLower())-端口改为8000,E,刘慧,2026-11-18,待填,待填,https://...

@@ -1,4 +1,11 @@
-【Gravity 仓库最新状态 · 请照做（11/15 晚）】
+【Gravity 仓库最新状态 · 11/19 最终复核】
+
+⚠️ 本文件正文保留的是 11/15 当时的操作通知，以下状态已过时，不要再照旧执行：
+- B 刘昊昱 haoyuliu109 已接受邀请，当前为 Read；现在没有待接受邀请
+- 组织层和仓库层 Fork 开关均已生效
+- PR #1（C/web）和 PR #2（D/assets）已于 11/19 用 Create a merge commit 合并
+- 五人权限最终为：A/B/C/D = Read，E zhiyuanqing = admin
+实时结果与完整检查结论以 docs/00_项目进度.md 的 11/19 最终状态为准。
 
 主仓库地址（只认这一个，私有库，搜索框搜不到）：
 https://github.com/di4bianjie/gravity

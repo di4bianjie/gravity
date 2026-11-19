@@ -13,6 +13,12 @@ on:
 permissions:
   contents: read
 
+# Windows runner 默认可能用 cp1252 输出中文；强制 Python 使用 UTF-8，
+# 避免 doctor.py / git_drill.py 打印中文时因 UnicodeEncodeError 让 CI 变红。
+env:
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: "utf-8"
+
 jobs:
   software-lab:
     name: gravity-software-lab

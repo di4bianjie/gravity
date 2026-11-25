@@ -2,3 +2,4 @@
 #1,Feat/c web radar live,C,练晓莹(2641215315-hub),2026-11-19 00:14已合并(a01c650),D官文婧(davidggg314) COMMENTED复核×2 + E刘慧(zhiyuanqing) APPROVED,主库CI:修复cp1252中文输出后 Actions run 44451931013 全绿(success),https://github.com/di4bianjie/gravity/pull/1
 #2,feat/assets-gravity-lab-pack,D,官文婧(davidggg314),2026-11-19 00:15已合并(b054139),E刘慧(zhiyuanqing) APPROVED,主库CI:修复cp1252中文输出后 Actions run 44451931013 全绿(success),https://github.com/di4bianjie/gravity/pull/2
 #3,feat(backend): 交付后端源码、接口答复与验收材料,B,刘昊昱(haoyuliu109),2026-11-19 22:03已合并(b349c0c),E刘慧(zhiyuanqing) APPROVED+复核评论,合并后主库CI: Actions run 10 success(docs push run 9 亦绿),https://github.com/di4bianjie/gravity/pull/3
+#4,Feat/a sprint 3 6 acceptance,A,朱墨涵(zhumohan632-rgb),2026-11-25 已合并(408a1f87),E刘慧(zhiyuanqing) APPROVED,合并后主库CI run 15(success,待确认),https://github.com/di4bianjie/gravity/pull/4

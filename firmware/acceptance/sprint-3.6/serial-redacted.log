@@ -1,0 +1,1264 @@
+0.063 Host TX STATUS
+0.063 Beacon TX STATUS
+0.078 Beacon BEACON_STATUS remaining_s=0 token_hidden
+1.453 Host BLE_ROUND unique=0 dropped=0
+1.453 Host HOST_STATUS wifi=on queued=0 halted=false mode=ble
+1.453 Host FEEDBACK confirmed=false match_count=0 led=off
+1.563 Host UPLOAD_OK accepted=0 match_count=0 ttl_seconds=0
+1.563 Host FEEDBACK confirmed=true match_count=0 led=off
+4.063 Beacon TX SET [hidden] 1600
+4.078 Beacon BEACON_SET remaining_s=1600 token_hidden
+5.578 Host BLE_ROUND unique=0 dropped=0
+5.578 Host BLE_ROUND unique=1 dropped=0
+5.578 Host FEEDBACK confirmed=false match_count=0 led=off
+5.828 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+5.828 Host FEEDBACK confirmed=true match_count=1 led=on
+6.063 Host TX SCAN
+7.828 Host BLE_ROUND unique=1 dropped=0
+7.828 Host MODE_BLE
+7.828 Host FEEDBACK confirmed=false match_count=0 led=off
+7.953 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+7.953 Host FEEDBACK confirmed=true match_count=1 led=on
+7.969 Host FEEDBACK confirmed=false match_count=0 led=off
+8.188 Host HEALTH http=200 healthy=true
+10.391 Host BLE_ROUND unique=1 dropped=0
+10.391 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+10.391 Host FEEDBACK confirmed=true match_count=1 led=on
+12.391 Host BLE_ROUND unique=1 dropped=0
+12.391 Host FEEDBACK confirmed=false match_count=0 led=off
+12.547 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+12.547 Host FEEDBACK confirmed=true match_count=1 led=on
+14.547 Host BLE_ROUND unique=1 dropped=0
+14.547 Host FEEDBACK confirmed=false match_count=0 led=off
+14.734 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+14.734 Host FEEDBACK confirmed=true match_count=1 led=on
+16.734 Host BLE_ROUND unique=1 dropped=0
+16.734 Host FEEDBACK confirmed=false match_count=0 led=off
+16.875 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+16.875 Host FEEDBACK confirmed=true match_count=1 led=on
+18.891 Host BLE_ROUND unique=1 dropped=0
+18.891 Host FEEDBACK confirmed=false match_count=0 led=off
+19.063 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+19.063 Host FEEDBACK confirmed=true match_count=1 led=on
+19.078 Host FEEDBACK confirmed=false match_count=0 led=off
+19.188 Host HEALTH http=200 healthy=true
+21.203 Host BLE_ROUND unique=1 dropped=0
+21.344 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+21.344 Host FEEDBACK confirmed=true match_count=1 led=on
+23.344 Host BLE_ROUND unique=1 dropped=0
+23.344 Host FEEDBACK confirmed=false match_count=0 led=off
+23.500 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+23.500 Host FEEDBACK confirmed=true match_count=1 led=on
+25.500 Host BLE_ROUND unique=1 dropped=0
+25.500 Host FEEDBACK confirmed=false match_count=0 led=off
+25.625 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+25.625 Host FEEDBACK confirmed=true match_count=1 led=on
+27.641 Host BLE_ROUND unique=1 dropped=0
+27.641 Host FEEDBACK confirmed=false match_count=0 led=off
+27.797 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+27.797 Host FEEDBACK confirmed=true match_count=1 led=on
+29.797 Host BLE_ROUND unique=1 dropped=0
+29.797 Host FEEDBACK confirmed=false match_count=0 led=off
+29.953 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+29.953 Host FEEDBACK confirmed=true match_count=1 led=on
+29.953 Host FEEDBACK confirmed=false match_count=0 led=off
+30.203 Host HEALTH http=200 healthy=true
+32.203 Host BLE_ROUND unique=1 dropped=0
+32.328 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+32.328 Host FEEDBACK confirmed=true match_count=1 led=on
+34.328 Host BLE_ROUND unique=1 dropped=0
+34.328 Host FEEDBACK confirmed=false match_count=0 led=off
+34.438 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+34.438 Host FEEDBACK confirmed=true match_count=1 led=on
+36.453 Host BLE_ROUND unique=1 dropped=0
+36.453 Host FEEDBACK confirmed=false match_count=0 led=off
+36.609 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+36.609 Host FEEDBACK confirmed=true match_count=1 led=on
+38.609 Host BLE_ROUND unique=1 dropped=0
+38.609 Host FEEDBACK confirmed=false match_count=0 led=off
+38.750 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+38.750 Host FEEDBACK confirmed=true match_count=1 led=on
+40.766 Host BLE_ROUND unique=1 dropped=0
+40.766 Host FEEDBACK confirmed=false match_count=0 led=off
+40.953 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+40.953 Host FEEDBACK confirmed=true match_count=1 led=on
+40.953 Host FEEDBACK confirmed=false match_count=0 led=off
+41.203 Host HEALTH http=200 healthy=true
+43.203 Host BLE_ROUND unique=1 dropped=0
+43.344 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+43.344 Host FEEDBACK confirmed=true match_count=1 led=on
+45.359 Host BLE_ROUND unique=1 dropped=0
+45.359 Host FEEDBACK confirmed=false match_count=0 led=off
+45.516 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+45.516 Host FEEDBACK confirmed=true match_count=1 led=on
+47.516 Host BLE_ROUND unique=1 dropped=0
+47.516 Host FEEDBACK confirmed=false match_count=0 led=off
+47.672 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+47.672 Host FEEDBACK confirmed=true match_count=1 led=on
+49.688 Host BLE_ROUND unique=1 dropped=0
+49.688 Host FEEDBACK confirmed=false match_count=0 led=off
+49.828 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+49.828 Host FEEDBACK confirmed=true match_count=1 led=on
+51.828 Host BLE_ROUND unique=1 dropped=0
+51.828 Host FEEDBACK confirmed=false match_count=0 led=off
+51.953 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+51.953 Host FEEDBACK confirmed=true match_count=1 led=on
+51.953 Host FEEDBACK confirmed=false match_count=0 led=off
+52.188 Host HEALTH http=200 healthy=true
+54.203 Host BLE_ROUND unique=1 dropped=0
+54.313 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+54.313 Host FEEDBACK confirmed=true match_count=1 led=on
+56.313 Host BLE_ROUND unique=1 dropped=0
+56.313 Host FEEDBACK confirmed=false match_count=0 led=off
+56.469 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+56.469 Host FEEDBACK confirmed=true match_count=1 led=on
+58.484 Host BLE_ROUND unique=1 dropped=0
+58.484 Host FEEDBACK confirmed=false match_count=0 led=off
+58.625 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+58.625 Host FEEDBACK confirmed=true match_count=1 led=on
+60.625 Host BLE_ROUND unique=1 dropped=0
+60.625 Host FEEDBACK confirmed=false match_count=0 led=off
+60.781 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+60.781 Host FEEDBACK confirmed=true match_count=1 led=on
+62.781 Host BLE_ROUND unique=1 dropped=0
+62.781 Host FEEDBACK confirmed=false match_count=0 led=off
+62.906 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+62.906 Host FEEDBACK confirmed=true match_count=1 led=on
+62.922 Host FEEDBACK confirmed=false match_count=0 led=off
+63.172 Host HEALTH http=200 healthy=true
+65.188 Host BLE_ROUND unique=1 dropped=0
+65.375 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+65.375 Host FEEDBACK confirmed=true match_count=1 led=on
+66.063 Host TX STATUS
+66.063 Beacon TX STATUS
+66.078 Beacon BEACON_STATUS remaining_s=1538 token_hidden
+67.375 Host BLE_ROUND unique=1 dropped=0
+67.375 Host HOST_STATUS wifi=on queued=1 halted=false mode=ble
+67.375 Host FEEDBACK confirmed=true match_count=1 led=on
+67.391 Host FEEDBACK confirmed=false match_count=0 led=off
+67.516 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+67.516 Host FEEDBACK confirmed=true match_count=1 led=on
+69.516 Host BLE_ROUND unique=1 dropped=0
+69.516 Host FEEDBACK confirmed=false match_count=0 led=off
+69.672 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+69.672 Host FEEDBACK confirmed=true match_count=1 led=on
+71.688 Host BLE_ROUND unique=1 dropped=0
+71.688 Host FEEDBACK confirmed=false match_count=0 led=off
+71.828 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+71.828 Host FEEDBACK confirmed=true match_count=1 led=on
+73.828 Host BLE_ROUND unique=1 dropped=0
+73.828 Host FEEDBACK confirmed=false match_count=0 led=off
+73.969 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+73.969 Host FEEDBACK confirmed=true match_count=1 led=on
+73.969 Host FEEDBACK confirmed=false match_count=0 led=off
+74.219 Host HEALTH http=200 healthy=true
+76.359 Host BLE_ROUND unique=1 dropped=0
+76.359 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+76.359 Host FEEDBACK confirmed=true match_count=1 led=on
+78.375 Host BLE_ROUND unique=1 dropped=0
+78.375 Host FEEDBACK confirmed=false match_count=0 led=off
+78.500 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+78.500 Host FEEDBACK confirmed=true match_count=1 led=on
+80.500 Host BLE_ROUND unique=1 dropped=0
+80.500 Host FEEDBACK confirmed=false match_count=0 led=off
+80.625 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+80.625 Host FEEDBACK confirmed=true match_count=1 led=on
+82.641 Host BLE_ROUND unique=1 dropped=0
+82.641 Host FEEDBACK confirmed=false match_count=0 led=off
+82.766 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+82.766 Host FEEDBACK confirmed=true match_count=1 led=on
+84.781 Host BLE_ROUND unique=1 dropped=0
+84.781 Host FEEDBACK confirmed=false match_count=0 led=off
+84.938 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+84.938 Host FEEDBACK confirmed=true match_count=1 led=on
+84.938 Host FEEDBACK confirmed=false match_count=0 led=off
+85.188 Host HEALTH http=200 healthy=true
+87.328 Host BLE_ROUND unique=1 dropped=0
+87.328 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+87.328 Host FEEDBACK confirmed=true match_count=1 led=on
+89.328 Host BLE_ROUND unique=1 dropped=0
+89.328 Host FEEDBACK confirmed=false match_count=0 led=off
+89.469 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+89.469 Host FEEDBACK confirmed=true match_count=1 led=on
+91.484 Host BLE_ROUND unique=1 dropped=0
+91.484 Host FEEDBACK confirmed=false match_count=0 led=off
+91.594 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+91.594 Host FEEDBACK confirmed=true match_count=1 led=on
+93.594 Host BLE_ROUND unique=1 dropped=0
+93.594 Host FEEDBACK confirmed=false match_count=0 led=off
+93.734 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+93.734 Host FEEDBACK confirmed=true match_count=1 led=on
+95.750 Host BLE_ROUND unique=1 dropped=0
+95.750 Host FEEDBACK confirmed=false match_count=0 led=off
+95.891 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+95.891 Host FEEDBACK confirmed=true match_count=1 led=on
+95.891 Host FEEDBACK confirmed=false match_count=0 led=off
+95.938 Host HEALTH http=200 healthy=true
+97.938 Host BLE_ROUND unique=1 dropped=0
+98.078 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+98.078 Host FEEDBACK confirmed=true match_count=1 led=on
+100.078 Host BLE_ROUND unique=1 dropped=0
+100.078 Host FEEDBACK confirmed=false match_count=0 led=off
+100.203 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+100.203 Host FEEDBACK confirmed=true match_count=1 led=on
+102.203 Host BLE_ROUND unique=1 dropped=0
+102.203 Host FEEDBACK confirmed=false match_count=0 led=off
+102.344 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+102.344 Host FEEDBACK confirmed=true match_count=1 led=on
+104.344 Host BLE_ROUND unique=1 dropped=0
+104.344 Host FEEDBACK confirmed=false match_count=0 led=off
+104.484 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+104.484 Host FEEDBACK confirmed=true match_count=1 led=on
+106.500 Host BLE_ROUND unique=1 dropped=0
+106.500 Host FEEDBACK confirmed=false match_count=0 led=off
+106.641 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+106.641 Host FEEDBACK confirmed=true match_count=1 led=on
+106.641 Host FEEDBACK confirmed=false match_count=0 led=off
+106.703 Host HEALTH http=200 healthy=true
+108.703 Host BLE_ROUND unique=1 dropped=0
+108.891 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+108.891 Host FEEDBACK confirmed=true match_count=1 led=on
+110.906 Host BLE_ROUND unique=1 dropped=0
+110.906 Host FEEDBACK confirmed=false match_count=0 led=off
+111.031 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+111.047 Host FEEDBACK confirmed=true match_count=1 led=on
+113.047 Host BLE_ROUND unique=1 dropped=0
+113.047 Host FEEDBACK confirmed=false match_count=0 led=off
+113.391 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+113.391 Host FEEDBACK confirmed=true match_count=1 led=on
+115.391 Host BLE_ROUND unique=1 dropped=0
+115.391 Host FEEDBACK confirmed=false match_count=0 led=off
+115.547 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+115.547 Host FEEDBACK confirmed=true match_count=1 led=on
+117.547 Host BLE_ROUND unique=1 dropped=0
+117.547 Host FEEDBACK confirmed=false match_count=0 led=off
+118.234 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+118.234 Host FEEDBACK confirmed=true match_count=1 led=on
+118.234 Host FEEDBACK confirmed=false match_count=0 led=off
+118.734 Host HEALTH http=200 healthy=true
+120.750 Host BLE_ROUND unique=1 dropped=0
+120.891 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+120.891 Host FEEDBACK confirmed=true match_count=1 led=on
+122.891 Host BLE_ROUND unique=1 dropped=0
+122.891 Host FEEDBACK confirmed=false match_count=0 led=off
+123.016 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+123.016 Host FEEDBACK confirmed=true match_count=1 led=on
+125.016 Host BLE_ROUND unique=1 dropped=0
+125.016 Host FEEDBACK confirmed=false match_count=0 led=off
+125.156 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+125.156 Host FEEDBACK confirmed=true match_count=1 led=on
+126.063 Host TX STATUS
+126.063 Beacon TX STATUS
+126.078 Beacon BEACON_STATUS remaining_s=1479 token_hidden
+127.172 Host BLE_ROUND unique=1 dropped=0
+127.172 Host HOST_STATUS wifi=on queued=1 halted=false mode=ble
+127.172 Host FEEDBACK confirmed=true match_count=1 led=on
+127.172 Host FEEDBACK confirmed=false match_count=0 led=off
+127.359 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+127.359 Host FEEDBACK confirmed=true match_count=1 led=on
+129.359 Host BLE_ROUND unique=1 dropped=0
+129.359 Host FEEDBACK confirmed=false match_count=0 led=off
+129.484 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+129.484 Host FEEDBACK confirmed=true match_count=1 led=on
+129.500 Host FEEDBACK confirmed=false match_count=0 led=off
+131.688 Host HEALTH http=200 healthy=true
+131.688 Host BLE_ROUND unique=1 dropped=0
+131.844 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+131.844 Host FEEDBACK confirmed=true match_count=1 led=on
+133.844 Host BLE_ROUND unique=1 dropped=0
+133.844 Host FEEDBACK confirmed=false match_count=0 led=off
+133.984 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+133.984 Host FEEDBACK confirmed=true match_count=1 led=on
+135.984 Host BLE_ROUND unique=1 dropped=0
+135.984 Host FEEDBACK confirmed=false match_count=0 led=off
+136.141 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+136.141 Host FEEDBACK confirmed=true match_count=1 led=on
+138.156 Host BLE_ROUND unique=1 dropped=0
+138.156 Host FEEDBACK confirmed=false match_count=0 led=off
+138.281 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+138.281 Host FEEDBACK confirmed=true match_count=1 led=on
+140.281 Host BLE_ROUND unique=1 dropped=0
+140.281 Host FEEDBACK confirmed=false match_count=0 led=off
+140.438 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+140.438 Host FEEDBACK confirmed=true match_count=1 led=on
+140.453 Host FEEDBACK confirmed=false match_count=0 led=off
+140.703 Host HEALTH http=200 healthy=true
+142.703 Host BLE_ROUND unique=1 dropped=0
+142.813 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+142.813 Host FEEDBACK confirmed=true match_count=1 led=on
+144.828 Host BLE_ROUND unique=1 dropped=0
+144.828 Host FEEDBACK confirmed=false match_count=0 led=off
+144.938 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+144.938 Host FEEDBACK confirmed=true match_count=1 led=on
+146.953 Host BLE_ROUND unique=1 dropped=0
+146.953 Host FEEDBACK confirmed=false match_count=0 led=off
+147.094 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+147.094 Host FEEDBACK confirmed=true match_count=1 led=on
+149.094 Host BLE_ROUND unique=1 dropped=0
+149.094 Host FEEDBACK confirmed=false match_count=0 led=off
+149.766 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+149.766 Host FEEDBACK confirmed=true match_count=1 led=on
+151.766 Host BLE_ROUND unique=1 dropped=0
+151.766 Host FEEDBACK confirmed=false match_count=0 led=off
+151.891 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+151.891 Host FEEDBACK confirmed=true match_count=1 led=on
+151.906 Host FEEDBACK confirmed=false match_count=0 led=off
+152.188 Host HEALTH http=200 healthy=true
+154.188 Host BLE_ROUND unique=1 dropped=0
+154.359 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+154.359 Host FEEDBACK confirmed=true match_count=1 led=on
+156.375 Host BLE_ROUND unique=1 dropped=0
+156.375 Host FEEDBACK confirmed=false match_count=0 led=off
+156.516 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+156.516 Host FEEDBACK confirmed=true match_count=1 led=on
+158.516 Host BLE_ROUND unique=1 dropped=0
+158.516 Host FEEDBACK confirmed=false match_count=0 led=off
+158.719 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+158.719 Host FEEDBACK confirmed=true match_count=1 led=on
+160.734 Host BLE_ROUND unique=1 dropped=0
+160.734 Host FEEDBACK confirmed=false match_count=0 led=off
+160.906 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+160.906 Host FEEDBACK confirmed=true match_count=1 led=on
+162.922 Host BLE_ROUND unique=1 dropped=0
+162.922 Host FEEDBACK confirmed=false match_count=0 led=off
+163.063 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+163.063 Host FEEDBACK confirmed=true match_count=1 led=on
+163.063 Host FEEDBACK confirmed=false match_count=0 led=off
+163.188 Host HEALTH http=200 healthy=true
+165.203 Host BLE_ROUND unique=1 dropped=0
+165.328 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+165.328 Host FEEDBACK confirmed=true match_count=1 led=on
+167.313 Host BLE_ROUND unique=1 dropped=0
+167.313 Host FEEDBACK confirmed=false match_count=0 led=off
+167.469 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+167.469 Host FEEDBACK confirmed=true match_count=1 led=on
+169.469 Host BLE_ROUND unique=1 dropped=0
+169.469 Host FEEDBACK confirmed=false match_count=0 led=off
+170.250 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+170.266 Host FEEDBACK confirmed=true match_count=1 led=on
+172.266 Host BLE_ROUND unique=1 dropped=0
+172.266 Host FEEDBACK confirmed=false match_count=0 led=off
+172.375 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+172.375 Host FEEDBACK confirmed=true match_count=1 led=on
+174.391 Host BLE_ROUND unique=1 dropped=0
+174.391 Host FEEDBACK confirmed=false match_count=0 led=off
+174.547 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+174.547 Host FEEDBACK confirmed=true match_count=1 led=on
+174.547 Host FEEDBACK confirmed=false match_count=0 led=off
+174.766 Host HEALTH http=200 healthy=true
+176.766 Host BLE_ROUND unique=1 dropped=0
+176.891 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+176.891 Host FEEDBACK confirmed=true match_count=1 led=on
+178.891 Host BLE_ROUND unique=1 dropped=0
+178.891 Host FEEDBACK confirmed=false match_count=0 led=off
+179.031 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+179.031 Host FEEDBACK confirmed=true match_count=1 led=on
+181.031 Host BLE_ROUND unique=1 dropped=0
+181.031 Host FEEDBACK confirmed=false match_count=0 led=off
+181.719 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+181.719 Host FEEDBACK confirmed=true match_count=1 led=on
+183.719 Host BLE_ROUND unique=1 dropped=0
+183.719 Host FEEDBACK confirmed=false match_count=0 led=off
+183.875 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+183.875 Host FEEDBACK confirmed=true match_count=1 led=on
+185.875 Host BLE_ROUND unique=1 dropped=0
+185.891 Host FEEDBACK confirmed=false match_count=0 led=off
+186.000 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+186.000 Host FEEDBACK confirmed=true match_count=1 led=on
+186.016 Host FEEDBACK confirmed=false match_count=0 led=off
+186.063 Host TX STATUS
+186.063 Beacon TX STATUS
+186.078 Beacon BEACON_STATUS remaining_s=1418 token_hidden
+186.219 Host HEALTH http=200 healthy=true
+188.234 Host BLE_ROUND unique=1 dropped=0
+188.234 Host HOST_STATUS wifi=on queued=1 halted=false mode=ble
+188.234 Host FEEDBACK confirmed=false match_count=0 led=off
+188.359 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+188.359 Host FEEDBACK confirmed=true match_count=1 led=on
+190.359 Host BLE_ROUND unique=1 dropped=0
+190.359 Host FEEDBACK confirmed=false match_count=0 led=off
+190.500 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+190.500 Host FEEDBACK confirmed=true match_count=1 led=on
+192.500 Host BLE_ROUND unique=1 dropped=0
+192.500 Host FEEDBACK confirmed=false match_count=0 led=off
+193.078 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+193.078 Host FEEDBACK confirmed=true match_count=1 led=on
+195.094 Host BLE_ROUND unique=1 dropped=0
+195.094 Host FEEDBACK confirmed=false match_count=0 led=off
+195.766 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+195.766 Host FEEDBACK confirmed=true match_count=1 led=on
+197.766 Host BLE_ROUND unique=1 dropped=0
+197.766 Host FEEDBACK confirmed=false match_count=0 led=off
+197.969 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+197.969 Host FEEDBACK confirmed=true match_count=1 led=on
+197.984 Host FEEDBACK confirmed=false match_count=0 led=off
+198.203 Host HEALTH http=200 healthy=true
+200.203 Host BLE_ROUND unique=1 dropped=0
+200.672 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+200.672 Host FEEDBACK confirmed=true match_count=1 led=on
+202.672 Host BLE_ROUND unique=1 dropped=0
+202.672 Host FEEDBACK confirmed=false match_count=0 led=off
+202.781 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+202.781 Host FEEDBACK confirmed=true match_count=1 led=on
+204.781 Host BLE_ROUND unique=1 dropped=0
+204.781 Host FEEDBACK confirmed=false match_count=0 led=off
+204.938 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+204.938 Host FEEDBACK confirmed=true match_count=1 led=on
+206.953 Host BLE_ROUND unique=1 dropped=0
+206.953 Host FEEDBACK confirmed=false match_count=0 led=off
+207.281 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+207.281 Host FEEDBACK confirmed=true match_count=1 led=on
+209.313 Host BLE_ROUND unique=1 dropped=0
+209.313 Host FEEDBACK confirmed=false match_count=0 led=off
+209.453 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+209.453 Host FEEDBACK confirmed=true match_count=1 led=on
+209.469 Host FEEDBACK confirmed=false match_count=0 led=off
+211.750 Host HEALTH http=200 healthy=true
+211.750 Host BLE_ROUND unique=1 dropped=0
+212.219 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+212.219 Host FEEDBACK confirmed=true match_count=1 led=on
+214.234 Host BLE_ROUND unique=1 dropped=0
+214.234 Host FEEDBACK confirmed=false match_count=0 led=off
+214.891 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+214.891 Host FEEDBACK confirmed=true match_count=1 led=on
+216.891 Host BLE_ROUND unique=1 dropped=0
+216.891 Host FEEDBACK confirmed=false match_count=0 led=off
+217.031 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+217.031 Host FEEDBACK confirmed=true match_count=1 led=on
+219.047 Host BLE_ROUND unique=1 dropped=0
+219.047 Host FEEDBACK confirmed=false match_count=0 led=off
+219.172 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+219.172 Host FEEDBACK confirmed=true match_count=1 led=on
+221.188 Host BLE_ROUND unique=1 dropped=0
+221.188 Host FEEDBACK confirmed=false match_count=0 led=off
+221.328 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+221.328 Host FEEDBACK confirmed=true match_count=1 led=on
+221.328 Host FEEDBACK confirmed=false match_count=0 led=off
+221.453 Host HEALTH http=200 healthy=true
+223.578 Host BLE_ROUND unique=1 dropped=0
+223.578 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+223.578 Host FEEDBACK confirmed=true match_count=1 led=on
+225.578 Host BLE_ROUND unique=1 dropped=0
+225.578 Host FEEDBACK confirmed=false match_count=0 led=off
+225.734 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+225.734 Host FEEDBACK confirmed=true match_count=1 led=on
+227.750 Host BLE_ROUND unique=1 dropped=0
+227.750 Host FEEDBACK confirmed=false match_count=0 led=off
+227.891 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+227.891 Host FEEDBACK confirmed=true match_count=1 led=on
+229.891 Host BLE_ROUND unique=1 dropped=0
+229.891 Host FEEDBACK confirmed=false match_count=0 led=off
+230.094 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+230.094 Host FEEDBACK confirmed=true match_count=1 led=on
+232.109 Host BLE_ROUND unique=1 dropped=0
+232.109 Host FEEDBACK confirmed=false match_count=0 led=off
+232.313 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+232.313 Host FEEDBACK confirmed=true match_count=1 led=on
+232.313 Host FEEDBACK confirmed=false match_count=0 led=off
+232.516 Host HEALTH http=200 healthy=true
+234.516 Host BLE_ROUND unique=1 dropped=0
+234.641 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+234.641 Host FEEDBACK confirmed=true match_count=1 led=on
+236.641 Host BLE_ROUND unique=1 dropped=0
+236.641 Host FEEDBACK confirmed=false match_count=0 led=off
+236.781 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+236.781 Host FEEDBACK confirmed=true match_count=1 led=on
+238.781 Host BLE_ROUND unique=1 dropped=0
+238.781 Host FEEDBACK confirmed=false match_count=0 led=off
+239.578 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+239.578 Host FEEDBACK confirmed=true match_count=1 led=on
+241.578 Host BLE_ROUND unique=1 dropped=0
+241.578 Host FEEDBACK confirmed=false match_count=0 led=off
+241.719 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+241.719 Host FEEDBACK confirmed=true match_count=1 led=on
+243.719 Host BLE_ROUND unique=1 dropped=0
+243.719 Host FEEDBACK confirmed=false match_count=0 led=off
+244.172 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+244.172 Host FEEDBACK confirmed=true match_count=1 led=on
+244.188 Host FEEDBACK confirmed=false match_count=0 led=off
+246.063 Host TX STATUS
+246.063 Beacon TX STATUS
+246.078 Beacon BEACON_STATUS remaining_s=1358 token_hidden
+246.500 Host HEALTH http=200 healthy=true
+246.500 Host BLE_ROUND unique=1 dropped=0
+246.500 Host HOST_STATUS wifi=on queued=1 halted=false mode=ble
+246.500 Host FEEDBACK confirmed=false match_count=0 led=off
+246.641 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+246.641 Host FEEDBACK confirmed=true match_count=1 led=on
+248.641 Host BLE_ROUND unique=1 dropped=0
+248.641 Host FEEDBACK confirmed=false match_count=0 led=off
+248.781 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+248.781 Host FEEDBACK confirmed=true match_count=1 led=on
+250.781 Host BLE_ROUND unique=1 dropped=0
+250.781 Host FEEDBACK confirmed=false match_count=0 led=off
+250.922 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+250.922 Host FEEDBACK confirmed=true match_count=1 led=on
+252.938 Host BLE_ROUND unique=1 dropped=0
+252.938 Host FEEDBACK confirmed=false match_count=0 led=off
+253.078 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+253.078 Host FEEDBACK confirmed=true match_count=1 led=on
+255.078 Host BLE_ROUND unique=1 dropped=0
+255.078 Host FEEDBACK confirmed=false match_count=0 led=off
+255.219 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+255.219 Host FEEDBACK confirmed=true match_count=1 led=on
+255.234 Host FEEDBACK confirmed=false match_count=0 led=off
+257.484 Host HEALTH http=200 healthy=true
+257.484 Host BLE_ROUND unique=1 dropped=0
+257.797 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+257.797 Host FEEDBACK confirmed=true match_count=1 led=on
+259.813 Host BLE_ROUND unique=1 dropped=0
+259.813 Host FEEDBACK confirmed=false match_count=0 led=off
+260.156 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+260.156 Host FEEDBACK confirmed=true match_count=1 led=on
+262.156 Host BLE_ROUND unique=1 dropped=0
+262.156 Host FEEDBACK confirmed=false match_count=0 led=off
+262.281 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+262.281 Host FEEDBACK confirmed=true match_count=1 led=on
+264.297 Host BLE_ROUND unique=1 dropped=0
+264.297 Host FEEDBACK confirmed=false match_count=0 led=off
+264.453 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+264.453 Host FEEDBACK confirmed=true match_count=1 led=on
+266.453 Host BLE_ROUND unique=1 dropped=0
+266.453 Host FEEDBACK confirmed=false match_count=0 led=off
+266.594 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+266.594 Host FEEDBACK confirmed=true match_count=1 led=on
+266.594 Host FEEDBACK confirmed=false match_count=0 led=off
+266.703 Host HEALTH http=200 healthy=true
+268.719 Host BLE_ROUND unique=1 dropped=0
+268.844 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+268.844 Host FEEDBACK confirmed=true match_count=1 led=on
+270.844 Host BLE_ROUND unique=1 dropped=0
+270.859 Host FEEDBACK confirmed=false match_count=0 led=off
+271.000 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+271.000 Host FEEDBACK confirmed=true match_count=1 led=on
+273.000 Host BLE_ROUND unique=1 dropped=0
+273.000 Host FEEDBACK confirmed=false match_count=0 led=off
+273.141 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+273.141 Host FEEDBACK confirmed=true match_count=1 led=on
+275.156 Host BLE_ROUND unique=1 dropped=0
+275.156 Host FEEDBACK confirmed=false match_count=0 led=off
+275.297 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+275.297 Host FEEDBACK confirmed=true match_count=1 led=on
+277.297 Host BLE_ROUND unique=1 dropped=0
+277.297 Host FEEDBACK confirmed=false match_count=0 led=off
+277.453 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+277.453 Host FEEDBACK confirmed=true match_count=1 led=on
+277.453 Host FEEDBACK confirmed=false match_count=0 led=off
+277.703 Host HEALTH http=200 healthy=true
+279.719 Host BLE_ROUND unique=1 dropped=0
+280.438 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+280.438 Host FEEDBACK confirmed=true match_count=1 led=on
+282.438 Host BLE_ROUND unique=1 dropped=0
+282.438 Host FEEDBACK confirmed=false match_count=0 led=off
+282.563 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+282.563 Host FEEDBACK confirmed=true match_count=1 led=on
+284.578 Host BLE_ROUND unique=1 dropped=0
+284.578 Host FEEDBACK confirmed=false match_count=0 led=off
+284.734 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+284.734 Host FEEDBACK confirmed=true match_count=1 led=on
+286.734 Host BLE_ROUND unique=1 dropped=0
+286.734 Host FEEDBACK confirmed=false match_count=0 led=off
+286.875 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+286.875 Host FEEDBACK confirmed=true match_count=1 led=on
+288.891 Host BLE_ROUND unique=1 dropped=0
+288.891 Host FEEDBACK confirmed=false match_count=0 led=off
+289.031 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+289.031 Host FEEDBACK confirmed=true match_count=1 led=on
+289.031 Host FEEDBACK confirmed=false match_count=0 led=off
+289.188 Host HEALTH http=200 healthy=true
+291.203 Host BLE_ROUND unique=1 dropped=0
+291.313 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+291.313 Host FEEDBACK confirmed=true match_count=1 led=on
+293.328 Host BLE_ROUND unique=1 dropped=0
+293.328 Host FEEDBACK confirmed=false match_count=0 led=off
+293.422 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+293.422 Host FEEDBACK confirmed=true match_count=1 led=on
+295.438 Host BLE_ROUND unique=1 dropped=0
+295.438 Host FEEDBACK confirmed=false match_count=0 led=off
+296.094 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+296.094 Host FEEDBACK confirmed=true match_count=1 led=on
+298.109 Host BLE_ROUND unique=1 dropped=0
+298.109 Host FEEDBACK confirmed=false match_count=0 led=off
+298.250 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+298.250 Host FEEDBACK confirmed=true match_count=1 led=on
+300.266 Host BLE_ROUND unique=1 dropped=0
+300.266 Host FEEDBACK confirmed=false match_count=0 led=off
+300.906 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+300.906 Host FEEDBACK confirmed=true match_count=1 led=on
+300.906 Host FEEDBACK confirmed=false match_count=0 led=off
+301.188 Host HEALTH http=200 healthy=true
+303.203 Host BLE_ROUND unique=1 dropped=0
+303.516 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+303.516 Host FEEDBACK confirmed=true match_count=1 led=on
+305.531 Host BLE_ROUND unique=1 dropped=0
+305.531 Host FEEDBACK confirmed=false match_count=0 led=off
+305.641 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+305.641 Host FEEDBACK confirmed=true match_count=1 led=on
+306.063 Host TX STATUS
+306.063 Beacon TX STATUS
+306.094 Beacon BEACON_STATUS remaining_s=1298 token_hidden
+307.656 Host BLE_ROUND unique=1 dropped=0
+307.656 Host HOST_STATUS wifi=on queued=1 halted=false mode=ble
+307.656 Host FEEDBACK confirmed=true match_count=1 led=on
+307.656 Host FEEDBACK confirmed=false match_count=0 led=off
+307.766 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+307.766 Host FEEDBACK confirmed=true match_count=1 led=on
+309.781 Host BLE_ROUND unique=1 dropped=0
+309.781 Host FEEDBACK confirmed=false match_count=0 led=off
+309.922 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+309.922 Host FEEDBACK confirmed=true match_count=1 led=on
+311.922 Host BLE_ROUND unique=1 dropped=0
+311.922 Host FEEDBACK confirmed=false match_count=0 led=off
+312.063 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+312.063 Host FEEDBACK confirmed=true match_count=1 led=on
+312.063 Host FEEDBACK confirmed=false match_count=0 led=off
+312.281 Host HEALTH http=200 healthy=true
+314.281 Host BLE_ROUND unique=1 dropped=0
+314.406 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+314.406 Host FEEDBACK confirmed=true match_count=1 led=on
+316.422 Host BLE_ROUND unique=1 dropped=0
+316.422 Host FEEDBACK confirmed=false match_count=0 led=off
+316.578 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+316.578 Host FEEDBACK confirmed=true match_count=1 led=on
+318.594 Host BLE_ROUND unique=1 dropped=0
+318.594 Host FEEDBACK confirmed=false match_count=0 led=off
+318.734 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+318.734 Host FEEDBACK confirmed=true match_count=1 led=on
+320.750 Host BLE_ROUND unique=1 dropped=0
+320.750 Host FEEDBACK confirmed=false match_count=0 led=off
+320.875 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+320.875 Host FEEDBACK confirmed=true match_count=1 led=on
+322.875 Host BLE_ROUND unique=1 dropped=0
+322.875 Host FEEDBACK confirmed=false match_count=0 led=off
+323.531 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+323.531 Host FEEDBACK confirmed=true match_count=1 led=on
+323.547 Host FEEDBACK confirmed=false match_count=0 led=off
+323.750 Host HEALTH http=200 healthy=true
+325.750 Host BLE_ROUND unique=1 dropped=0
+325.875 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+325.875 Host FEEDBACK confirmed=true match_count=1 led=on
+327.875 Host BLE_ROUND unique=1 dropped=0
+327.875 Host FEEDBACK confirmed=false match_count=0 led=off
+328.016 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+328.016 Host FEEDBACK confirmed=true match_count=1 led=on
+330.031 Host BLE_ROUND unique=1 dropped=0
+330.031 Host FEEDBACK confirmed=false match_count=0 led=off
+330.188 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+330.188 Host FEEDBACK confirmed=true match_count=1 led=on
+332.188 Host BLE_ROUND unique=1 dropped=0
+332.188 Host FEEDBACK confirmed=false match_count=0 led=off
+332.328 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+332.328 Host FEEDBACK confirmed=true match_count=1 led=on
+334.328 Host BLE_ROUND unique=1 dropped=0
+334.328 Host FEEDBACK confirmed=false match_count=0 led=off
+334.719 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+334.719 Host FEEDBACK confirmed=true match_count=1 led=on
+334.734 Host FEEDBACK confirmed=false match_count=0 led=off
+336.984 Host HEALTH http=200 healthy=true
+336.984 Host BLE_ROUND unique=1 dropped=0
+337.156 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+337.156 Host FEEDBACK confirmed=true match_count=1 led=on
+339.156 Host BLE_ROUND unique=1 dropped=0
+339.156 Host FEEDBACK confirmed=false match_count=0 led=off
+339.313 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+339.313 Host FEEDBACK confirmed=true match_count=1 led=on
+341.313 Host BLE_ROUND unique=1 dropped=0
+341.313 Host FEEDBACK confirmed=false match_count=0 led=off
+341.469 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+341.469 Host FEEDBACK confirmed=true match_count=1 led=on
+343.484 Host BLE_ROUND unique=1 dropped=0
+343.484 Host FEEDBACK confirmed=false match_count=0 led=off
+343.594 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+343.594 Host FEEDBACK confirmed=true match_count=1 led=on
+345.594 Host BLE_ROUND unique=1 dropped=0
+345.594 Host FEEDBACK confirmed=false match_count=0 led=off
+345.750 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+345.750 Host FEEDBACK confirmed=true match_count=1 led=on
+345.750 Host FEEDBACK confirmed=false match_count=0 led=off
+347.984 Host HEALTH http=200 healthy=true
+347.984 Host BLE_ROUND unique=1 dropped=0
+348.078 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+348.078 Host FEEDBACK confirmed=true match_count=1 led=on
+350.094 Host BLE_ROUND unique=1 dropped=0
+350.094 Host FEEDBACK confirmed=false match_count=0 led=off
+350.266 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+350.266 Host FEEDBACK confirmed=true match_count=1 led=on
+352.266 Host BLE_ROUND unique=1 dropped=0
+352.266 Host FEEDBACK confirmed=false match_count=0 led=off
+352.453 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+352.453 Host FEEDBACK confirmed=true match_count=1 led=on
+354.453 Host BLE_ROUND unique=1 dropped=0
+354.453 Host FEEDBACK confirmed=false match_count=0 led=off
+354.594 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+354.594 Host FEEDBACK confirmed=true match_count=1 led=on
+356.594 Host BLE_ROUND unique=1 dropped=0
+356.594 Host FEEDBACK confirmed=false match_count=0 led=off
+356.734 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+356.734 Host FEEDBACK confirmed=true match_count=1 led=on
+356.750 Host FEEDBACK confirmed=false match_count=0 led=off
+356.938 Host HEALTH http=200 healthy=true
+358.938 Host BLE_ROUND unique=1 dropped=0
+359.594 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+359.594 Host FEEDBACK confirmed=true match_count=1 led=on
+361.594 Host BLE_ROUND unique=1 dropped=0
+361.594 Host FEEDBACK confirmed=false match_count=0 led=off
+361.750 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+361.750 Host FEEDBACK confirmed=true match_count=1 led=on
+363.766 Host BLE_ROUND unique=1 dropped=0
+363.766 Host FEEDBACK confirmed=false match_count=0 led=off
+363.891 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+363.891 Host FEEDBACK confirmed=true match_count=1 led=on
+365.906 Host BLE_ROUND unique=1 dropped=0
+365.906 Host FEEDBACK confirmed=false match_count=0 led=off
+366.047 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+366.047 Host FEEDBACK confirmed=true match_count=1 led=on
+366.063 Host TX STATUS
+366.063 Beacon TX STATUS
+366.078 Beacon BEACON_STATUS remaining_s=1239 token_hidden
+368.047 Host BLE_ROUND unique=1 dropped=0
+368.047 Host HOST_STATUS wifi=on queued=1 halted=false mode=ble
+368.047 Host FEEDBACK confirmed=true match_count=1 led=on
+368.047 Host FEEDBACK confirmed=false match_count=0 led=off
+368.422 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+368.422 Host FEEDBACK confirmed=true match_count=1 led=on
+368.422 Host FEEDBACK confirmed=false match_count=0 led=off
+368.688 Host HEALTH http=200 healthy=true
+371.188 Host BLE_ROUND unique=1 dropped=0
+371.188 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+371.188 Host FEEDBACK confirmed=true match_count=1 led=on
+373.203 Host BLE_ROUND unique=1 dropped=0
+373.203 Host FEEDBACK confirmed=false match_count=0 led=off
+373.328 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+373.328 Host FEEDBACK confirmed=true match_count=1 led=on
+375.328 Host BLE_ROUND unique=1 dropped=0
+375.344 Host FEEDBACK confirmed=false match_count=0 led=off
+375.453 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+375.453 Host FEEDBACK confirmed=true match_count=1 led=on
+377.469 Host BLE_ROUND unique=1 dropped=0
+377.469 Host FEEDBACK confirmed=false match_count=0 led=off
+377.594 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+377.594 Host FEEDBACK confirmed=true match_count=1 led=on
+379.609 Host BLE_ROUND unique=1 dropped=0
+379.609 Host FEEDBACK confirmed=false match_count=0 led=off
+379.750 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+379.750 Host FEEDBACK confirmed=true match_count=1 led=on
+379.750 Host FEEDBACK confirmed=false match_count=0 led=off
+379.938 Host HEALTH http=200 healthy=true
+381.953 Host BLE_ROUND unique=1 dropped=0
+382.141 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+382.141 Host FEEDBACK confirmed=true match_count=1 led=on
+384.141 Host BLE_ROUND unique=1 dropped=0
+384.141 Host FEEDBACK confirmed=false match_count=0 led=off
+384.266 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+384.266 Host FEEDBACK confirmed=true match_count=1 led=on
+386.266 Host BLE_ROUND unique=1 dropped=0
+386.266 Host FEEDBACK confirmed=false match_count=0 led=off
+386.391 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+386.391 Host FEEDBACK confirmed=true match_count=1 led=on
+388.406 Host BLE_ROUND unique=1 dropped=0
+388.406 Host FEEDBACK confirmed=false match_count=0 led=off
+388.578 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+388.578 Host FEEDBACK confirmed=true match_count=1 led=on
+390.578 Host BLE_ROUND unique=1 dropped=0
+390.578 Host FEEDBACK confirmed=false match_count=0 led=off
+390.719 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+390.719 Host FEEDBACK confirmed=true match_count=1 led=on
+390.719 Host FEEDBACK confirmed=false match_count=0 led=off
+390.953 Host HEALTH http=200 healthy=true
+392.969 Host BLE_ROUND unique=1 dropped=0
+393.109 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+393.109 Host FEEDBACK confirmed=true match_count=1 led=on
+395.109 Host BLE_ROUND unique=1 dropped=0
+395.109 Host FEEDBACK confirmed=false match_count=0 led=off
+395.828 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+395.828 Host FEEDBACK confirmed=true match_count=1 led=on
+397.844 Host BLE_ROUND unique=1 dropped=0
+397.844 Host FEEDBACK confirmed=false match_count=0 led=off
+397.969 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+397.969 Host FEEDBACK confirmed=true match_count=1 led=on
+399.984 Host BLE_ROUND unique=1 dropped=0
+399.984 Host FEEDBACK confirmed=false match_count=0 led=off
+400.125 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+400.125 Host FEEDBACK confirmed=true match_count=1 led=on
+402.125 Host BLE_ROUND unique=1 dropped=0
+402.125 Host FEEDBACK confirmed=false match_count=0 led=off
+402.266 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+402.266 Host FEEDBACK confirmed=true match_count=1 led=on
+402.266 Host FEEDBACK confirmed=false match_count=0 led=off
+402.438 Host HEALTH http=200 healthy=true
+404.547 Host BLE_ROUND unique=1 dropped=0
+404.547 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+404.547 Host FEEDBACK confirmed=true match_count=1 led=on
+406.563 Host BLE_ROUND unique=1 dropped=0
+406.563 Host FEEDBACK confirmed=false match_count=0 led=off
+406.688 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+406.688 Host FEEDBACK confirmed=true match_count=1 led=on
+408.703 Host BLE_ROUND unique=1 dropped=0
+408.703 Host FEEDBACK confirmed=false match_count=0 led=off
+408.859 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+408.859 Host FEEDBACK confirmed=true match_count=1 led=on
+410.859 Host BLE_ROUND unique=1 dropped=0
+410.859 Host FEEDBACK confirmed=false match_count=0 led=off
+410.984 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+410.984 Host FEEDBACK confirmed=true match_count=1 led=on
+412.984 Host BLE_ROUND unique=1 dropped=0
+412.984 Host FEEDBACK confirmed=false match_count=0 led=off
+413.141 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+413.141 Host FEEDBACK confirmed=true match_count=1 led=on
+413.141 Host FEEDBACK confirmed=false match_count=0 led=off
+413.188 Host HEALTH http=200 healthy=true
+415.328 Host BLE_ROUND unique=1 dropped=0
+415.328 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+415.328 Host FEEDBACK confirmed=true match_count=1 led=on
+417.328 Host BLE_ROUND unique=1 dropped=0
+417.328 Host FEEDBACK confirmed=false match_count=0 led=off
+417.469 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+417.469 Host FEEDBACK confirmed=true match_count=1 led=on
+419.469 Host BLE_ROUND unique=1 dropped=0
+419.469 Host FEEDBACK confirmed=false match_count=0 led=off
+419.578 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+419.578 Host FEEDBACK confirmed=true match_count=1 led=on
+421.578 Host BLE_ROUND unique=1 dropped=0
+421.578 Host FEEDBACK confirmed=false match_count=0 led=off
+421.766 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+421.766 Host FEEDBACK confirmed=true match_count=1 led=on
+423.766 Host BLE_ROUND unique=1 dropped=0
+423.766 Host FEEDBACK confirmed=false match_count=0 led=off
+423.875 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+423.875 Host FEEDBACK confirmed=true match_count=1 led=on
+423.891 Host FEEDBACK confirmed=false match_count=0 led=off
+425.938 Host HEALTH http=200 healthy=true
+425.938 Host BLE_ROUND unique=1 dropped=0
+426.063 Host TX STATUS
+426.063 Beacon TX STATUS
+426.063 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+426.063 Host FEEDBACK confirmed=true match_count=1 led=on
+426.078 Beacon BEACON_STATUS remaining_s=1178 token_hidden
+428.078 Host BLE_ROUND unique=1 dropped=0
+428.078 Host HOST_STATUS wifi=on queued=1 halted=false mode=ble
+428.078 Host FEEDBACK confirmed=true match_count=1 led=on
+428.078 Host FEEDBACK confirmed=false match_count=0 led=off
+428.219 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+428.219 Host FEEDBACK confirmed=true match_count=1 led=on
+430.219 Host BLE_ROUND unique=1 dropped=0
+430.219 Host FEEDBACK confirmed=false match_count=0 led=off
+430.875 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+430.875 Host FEEDBACK confirmed=true match_count=1 led=on
+432.875 Host BLE_ROUND unique=1 dropped=0
+432.875 Host FEEDBACK confirmed=false match_count=0 led=off
+435.063 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+435.063 Host FEEDBACK confirmed=true match_count=1 led=on
+435.078 Host FEEDBACK confirmed=false match_count=0 led=off
+435.250 Host HEALTH http=200 healthy=true
+437.250 Host BLE_ROUND unique=1 dropped=0
+437.922 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+437.922 Host FEEDBACK confirmed=true match_count=1 led=on
+439.938 Host BLE_ROUND unique=1 dropped=0
+439.938 Host FEEDBACK confirmed=false match_count=0 led=off
+441.000 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+441.000 Host FEEDBACK confirmed=true match_count=1 led=on
+443.016 Host BLE_ROUND unique=1 dropped=0
+443.016 Host FEEDBACK confirmed=false match_count=0 led=off
+443.750 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+443.750 Host FEEDBACK confirmed=true match_count=1 led=on
+445.766 Host BLE_ROUND unique=1 dropped=0
+445.766 Host FEEDBACK confirmed=false match_count=0 led=off
+445.906 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+445.906 Host FEEDBACK confirmed=true match_count=1 led=on
+445.906 Host FEEDBACK confirmed=false match_count=0 led=off
+446.203 Host HEALTH http=200 healthy=true
+448.188 Host BLE_ROUND unique=1 dropped=0
+448.359 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+448.359 Host FEEDBACK confirmed=true match_count=1 led=on
+450.375 Host BLE_ROUND unique=1 dropped=0
+450.375 Host FEEDBACK confirmed=false match_count=0 led=off
+450.516 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+450.516 Host FEEDBACK confirmed=true match_count=1 led=on
+452.516 Host BLE_ROUND unique=1 dropped=0
+452.516 Host FEEDBACK confirmed=false match_count=0 led=off
+452.656 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+452.656 Host FEEDBACK confirmed=true match_count=1 led=on
+454.656 Host BLE_ROUND unique=1 dropped=0
+454.656 Host FEEDBACK confirmed=false match_count=0 led=off
+454.797 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+454.797 Host FEEDBACK confirmed=true match_count=1 led=on
+456.813 Host BLE_ROUND unique=1 dropped=0
+456.813 Host FEEDBACK confirmed=false match_count=0 led=off
+456.969 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+456.969 Host FEEDBACK confirmed=true match_count=1 led=on
+456.969 Host FEEDBACK confirmed=false match_count=0 led=off
+457.188 Host HEALTH http=200 healthy=true
+459.203 Host BLE_ROUND unique=1 dropped=0
+459.344 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+459.344 Host FEEDBACK confirmed=true match_count=1 led=on
+461.344 Host BLE_ROUND unique=1 dropped=0
+461.344 Host FEEDBACK confirmed=false match_count=0 led=off
+461.672 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+461.672 Host FEEDBACK confirmed=true match_count=1 led=on
+463.672 Host BLE_ROUND unique=1 dropped=0
+463.672 Host FEEDBACK confirmed=false match_count=0 led=off
+463.813 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+463.813 Host FEEDBACK confirmed=true match_count=1 led=on
+465.828 Host BLE_ROUND unique=1 dropped=0
+465.828 Host FEEDBACK confirmed=false match_count=0 led=off
+465.969 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+465.969 Host FEEDBACK confirmed=true match_count=1 led=on
+467.969 Host BLE_ROUND unique=1 dropped=0
+467.969 Host FEEDBACK confirmed=false match_count=0 led=off
+468.141 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+468.141 Host FEEDBACK confirmed=true match_count=1 led=on
+468.141 Host FEEDBACK confirmed=false match_count=0 led=off
+468.203 Host HEALTH http=200 healthy=true
+470.203 Host BLE_ROUND unique=1 dropped=0
+470.391 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+470.391 Host FEEDBACK confirmed=true match_count=1 led=on
+472.406 Host BLE_ROUND unique=1 dropped=0
+472.406 Host FEEDBACK confirmed=false match_count=0 led=off
+472.516 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+472.516 Host FEEDBACK confirmed=true match_count=1 led=on
+474.531 Host BLE_ROUND unique=1 dropped=0
+474.531 Host FEEDBACK confirmed=false match_count=0 led=off
+474.672 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+474.672 Host FEEDBACK confirmed=true match_count=1 led=on
+476.672 Host BLE_ROUND unique=1 dropped=0
+476.672 Host FEEDBACK confirmed=false match_count=0 led=off
+476.969 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+476.969 Host FEEDBACK confirmed=true match_count=1 led=on
+478.984 Host BLE_ROUND unique=1 dropped=0
+478.984 Host FEEDBACK confirmed=false match_count=0 led=off
+479.109 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+479.109 Host FEEDBACK confirmed=true match_count=1 led=on
+479.109 Host FEEDBACK confirmed=false match_count=0 led=off
+479.188 Host HEALTH http=200 healthy=true
+481.203 Host BLE_ROUND unique=1 dropped=0
+481.688 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+481.688 Host FEEDBACK confirmed=true match_count=1 led=on
+483.688 Host BLE_ROUND unique=1 dropped=0
+483.688 Host FEEDBACK confirmed=false match_count=0 led=off
+484.016 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+484.016 Host FEEDBACK confirmed=true match_count=1 led=on
+486.016 Host BLE_ROUND unique=1 dropped=0
+486.016 Host FEEDBACK confirmed=false match_count=0 led=off
+486.063 Host TX STATUS
+486.063 Beacon TX STATUS
+486.063 Beacon BEACON_STATUS remaining_s=1119 token_hidden
+486.141 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+486.141 Host FEEDBACK confirmed=true match_count=1 led=on
+486.141 Host HOST_STATUS wifi=on queued=0 halted=false mode=ble
+486.141 Host FEEDBACK confirmed=true match_count=1 led=on
+488.141 Host BLE_ROUND unique=1 dropped=0
+488.141 Host FEEDBACK confirmed=false match_count=0 led=off
+488.313 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+488.313 Host FEEDBACK confirmed=true match_count=1 led=on
+490.328 Host BLE_ROUND unique=1 dropped=0
+490.328 Host FEEDBACK confirmed=false match_count=0 led=off
+490.438 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+490.438 Host FEEDBACK confirmed=true match_count=1 led=on
+490.438 Host FEEDBACK confirmed=false match_count=0 led=off
+492.688 Host HEALTH http=200 healthy=true
+492.688 Host BLE_ROUND unique=1 dropped=0
+492.891 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+492.891 Host FEEDBACK confirmed=true match_count=1 led=on
+494.922 Host BLE_ROUND unique=1 dropped=0
+494.922 Host FEEDBACK confirmed=false match_count=0 led=off
+495.047 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+495.047 Host FEEDBACK confirmed=true match_count=1 led=on
+497.063 Host BLE_ROUND unique=1 dropped=0
+497.063 Host FEEDBACK confirmed=false match_count=0 led=off
+497.219 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+497.219 Host FEEDBACK confirmed=true match_count=1 led=on
+499.219 Host BLE_ROUND unique=1 dropped=0
+499.219 Host FEEDBACK confirmed=false match_count=0 led=off
+499.344 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+499.344 Host FEEDBACK confirmed=true match_count=1 led=on
+501.359 Host BLE_ROUND unique=1 dropped=0
+501.359 Host FEEDBACK confirmed=false match_count=0 led=off
+501.531 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+501.531 Host FEEDBACK confirmed=true match_count=1 led=on
+501.531 Host FEEDBACK confirmed=false match_count=0 led=off
+501.719 Host HEALTH http=200 healthy=true
+503.875 Host BLE_ROUND unique=1 dropped=0
+503.875 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+503.875 Host FEEDBACK confirmed=true match_count=1 led=on
+505.875 Host BLE_ROUND unique=1 dropped=0
+505.875 Host FEEDBACK confirmed=false match_count=0 led=off
+506.000 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+506.000 Host FEEDBACK confirmed=true match_count=1 led=on
+508.016 Host BLE_ROUND unique=1 dropped=0
+508.016 Host FEEDBACK confirmed=false match_count=0 led=off
+508.172 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+508.172 Host FEEDBACK confirmed=true match_count=1 led=on
+510.156 Host BLE_ROUND unique=1 dropped=0
+510.172 Host FEEDBACK confirmed=false match_count=0 led=off
+510.516 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+510.516 Host FEEDBACK confirmed=true match_count=1 led=on
+512.531 Host BLE_ROUND unique=1 dropped=0
+512.531 Host FEEDBACK confirmed=false match_count=0 led=off
+512.688 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+512.688 Host FEEDBACK confirmed=true match_count=1 led=on
+512.688 Host FEEDBACK confirmed=false match_count=0 led=off
+512.938 Host HEALTH http=200 healthy=true
+514.953 Host BLE_ROUND unique=1 dropped=0
+515.063 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+515.063 Host FEEDBACK confirmed=true match_count=1 led=on
+517.063 Host BLE_ROUND unique=1 dropped=0
+517.063 Host FEEDBACK confirmed=false match_count=0 led=off
+517.172 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+517.172 Host FEEDBACK confirmed=true match_count=1 led=on
+519.172 Host BLE_ROUND unique=1 dropped=0
+519.172 Host FEEDBACK confirmed=false match_count=0 led=off
+519.328 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+519.328 Host FEEDBACK confirmed=true match_count=1 led=on
+521.344 Host BLE_ROUND unique=1 dropped=0
+521.344 Host FEEDBACK confirmed=false match_count=0 led=off
+521.469 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+521.469 Host FEEDBACK confirmed=true match_count=1 led=on
+523.484 Host BLE_ROUND unique=1 dropped=0
+523.484 Host FEEDBACK confirmed=false match_count=0 led=off
+523.625 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+523.625 Host FEEDBACK confirmed=true match_count=1 led=on
+523.625 Host FEEDBACK confirmed=false match_count=0 led=off
+523.750 Host HEALTH http=200 healthy=true
+525.750 Host BLE_ROUND unique=1 dropped=0
+525.891 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+525.891 Host FEEDBACK confirmed=true match_count=1 led=on
+527.891 Host BLE_ROUND unique=1 dropped=0
+527.891 Host FEEDBACK confirmed=false match_count=0 led=off
+528.359 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+528.359 Host FEEDBACK confirmed=true match_count=1 led=on
+530.359 Host BLE_ROUND unique=1 dropped=0
+530.359 Host FEEDBACK confirmed=false match_count=0 led=off
+530.484 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+530.484 Host FEEDBACK confirmed=true match_count=1 led=on
+532.500 Host BLE_ROUND unique=1 dropped=0
+532.500 Host FEEDBACK confirmed=false match_count=0 led=off
+532.641 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+532.641 Host FEEDBACK confirmed=true match_count=1 led=on
+534.641 Host BLE_ROUND unique=1 dropped=0
+534.641 Host FEEDBACK confirmed=false match_count=0 led=off
+534.797 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+534.797 Host FEEDBACK confirmed=true match_count=1 led=on
+534.797 Host FEEDBACK confirmed=false match_count=0 led=off
+535.000 Host HEALTH http=200 healthy=true
+537.000 Host BLE_ROUND unique=1 dropped=0
+537.344 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+537.344 Host FEEDBACK confirmed=true match_count=1 led=on
+539.344 Host BLE_ROUND unique=1 dropped=0
+539.344 Host FEEDBACK confirmed=false match_count=0 led=off
+539.516 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+539.516 Host FEEDBACK confirmed=true match_count=1 led=on
+541.531 Host BLE_ROUND unique=1 dropped=0
+541.531 Host FEEDBACK confirmed=false match_count=0 led=off
+541.656 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+541.656 Host FEEDBACK confirmed=true match_count=1 led=on
+543.656 Host BLE_ROUND unique=1 dropped=0
+543.656 Host FEEDBACK confirmed=false match_count=0 led=off
+543.797 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+543.797 Host FEEDBACK confirmed=true match_count=1 led=on
+545.797 Host BLE_ROUND unique=1 dropped=0
+545.797 Host FEEDBACK confirmed=false match_count=0 led=off
+545.984 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+545.984 Host FEEDBACK confirmed=true match_count=1 led=on
+545.984 Host FEEDBACK confirmed=false match_count=0 led=off
+546.063 Host TX STATUS
+546.063 Beacon TX STATUS
+546.078 Beacon BEACON_STATUS remaining_s=1058 token_hidden
+546.266 Host HEALTH http=200 healthy=true
+548.266 Host BLE_ROUND unique=1 dropped=0
+548.266 Host HOST_STATUS wifi=on queued=1 halted=false mode=ble
+548.266 Host FEEDBACK confirmed=false match_count=0 led=off
+548.406 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+548.406 Host FEEDBACK confirmed=true match_count=1 led=on
+550.422 Host BLE_ROUND unique=1 dropped=0
+550.422 Host FEEDBACK confirmed=false match_count=0 led=off
+550.563 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+550.563 Host FEEDBACK confirmed=true match_count=1 led=on
+552.563 Host BLE_ROUND unique=1 dropped=0
+552.563 Host FEEDBACK confirmed=false match_count=0 led=off
+552.703 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+552.703 Host FEEDBACK confirmed=true match_count=1 led=on
+554.703 Host BLE_ROUND unique=1 dropped=0
+554.703 Host FEEDBACK confirmed=false match_count=0 led=off
+554.859 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+554.859 Host FEEDBACK confirmed=true match_count=1 led=on
+556.891 Host BLE_ROUND unique=1 dropped=0
+556.891 Host FEEDBACK confirmed=false match_count=0 led=off
+557.016 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+557.016 Host FEEDBACK confirmed=true match_count=1 led=on
+557.016 Host FEEDBACK confirmed=false match_count=0 led=off
+557.188 Host HEALTH http=200 healthy=true
+559.203 Host BLE_ROUND unique=1 dropped=0
+559.359 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+559.359 Host FEEDBACK confirmed=true match_count=1 led=on
+561.375 Host BLE_ROUND unique=1 dropped=0
+561.375 Host FEEDBACK confirmed=false match_count=0 led=off
+561.516 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+561.516 Host FEEDBACK confirmed=true match_count=1 led=on
+563.531 Host BLE_ROUND unique=1 dropped=0
+563.531 Host FEEDBACK confirmed=false match_count=0 led=off
+563.672 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+563.672 Host FEEDBACK confirmed=true match_count=1 led=on
+565.672 Host BLE_ROUND unique=1 dropped=0
+565.672 Host FEEDBACK confirmed=false match_count=0 led=off
+565.891 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+565.891 Host FEEDBACK confirmed=true match_count=1 led=on
+567.891 Host BLE_ROUND unique=1 dropped=0
+567.891 Host FEEDBACK confirmed=false match_count=0 led=off
+568.047 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+568.047 Host FEEDBACK confirmed=true match_count=1 led=on
+568.047 Host FEEDBACK confirmed=false match_count=0 led=off
+570.203 Host HEALTH http=200 healthy=true
+570.203 Host BLE_ROUND unique=1 dropped=0
+570.844 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+570.844 Host FEEDBACK confirmed=true match_count=1 led=on
+572.859 Host BLE_ROUND unique=1 dropped=0
+572.859 Host FEEDBACK confirmed=false match_count=0 led=off
+572.984 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+572.984 Host FEEDBACK confirmed=true match_count=1 led=on
+575.000 Host BLE_ROUND unique=1 dropped=0
+575.000 Host FEEDBACK confirmed=false match_count=0 led=off
+575.125 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+575.125 Host FEEDBACK confirmed=true match_count=1 led=on
+577.141 Host BLE_ROUND unique=1 dropped=0
+577.141 Host FEEDBACK confirmed=false match_count=0 led=off
+577.297 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+577.297 Host FEEDBACK confirmed=true match_count=1 led=on
+579.297 Host BLE_ROUND unique=1 dropped=0
+579.297 Host FEEDBACK confirmed=false match_count=0 led=off
+579.453 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+579.453 Host FEEDBACK confirmed=true match_count=1 led=on
+579.453 Host FEEDBACK confirmed=false match_count=0 led=off
+579.703 Host HEALTH http=200 healthy=true
+581.703 Host BLE_ROUND unique=1 dropped=0
+581.828 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+581.844 Host FEEDBACK confirmed=true match_count=1 led=on
+583.844 Host BLE_ROUND unique=1 dropped=0
+583.844 Host FEEDBACK confirmed=false match_count=0 led=off
+583.969 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+583.969 Host FEEDBACK confirmed=true match_count=1 led=on
+585.969 Host BLE_ROUND unique=1 dropped=0
+585.969 Host FEEDBACK confirmed=false match_count=0 led=off
+586.078 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+586.078 Host FEEDBACK confirmed=true match_count=1 led=on
+588.094 Host BLE_ROUND unique=1 dropped=0
+588.094 Host FEEDBACK confirmed=false match_count=0 led=off
+588.234 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+588.234 Host FEEDBACK confirmed=true match_count=1 led=on
+590.250 Host BLE_ROUND unique=1 dropped=0
+590.250 Host FEEDBACK confirmed=false match_count=0 led=off
+590.391 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+590.391 Host FEEDBACK confirmed=true match_count=1 led=on
+590.391 Host FEEDBACK confirmed=false match_count=0 led=off
+590.438 Host HEALTH http=200 healthy=true
+592.453 Host BLE_ROUND unique=1 dropped=0
+592.578 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+592.578 Host FEEDBACK confirmed=true match_count=1 led=on
+594.578 Host BLE_ROUND unique=1 dropped=0
+594.578 Host FEEDBACK confirmed=false match_count=0 led=off
+594.703 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+594.703 Host FEEDBACK confirmed=true match_count=1 led=on
+596.703 Host BLE_ROUND unique=1 dropped=0
+596.703 Host FEEDBACK confirmed=false match_count=0 led=off
+596.844 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+596.844 Host FEEDBACK confirmed=true match_count=1 led=on
+598.859 Host BLE_ROUND unique=1 dropped=0
+598.859 Host FEEDBACK confirmed=false match_count=0 led=off
+598.984 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+598.984 Host FEEDBACK confirmed=true match_count=1 led=on
+601.000 Host BLE_ROUND unique=1 dropped=0
+601.000 Host FEEDBACK confirmed=false match_count=0 led=off
+601.141 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+601.141 Host FEEDBACK confirmed=true match_count=1 led=on
+601.141 Host FEEDBACK confirmed=false match_count=0 led=off
+603.203 Host HEALTH http=200 healthy=true
+603.203 Host BLE_ROUND unique=1 dropped=0
+603.328 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+603.328 Host FEEDBACK confirmed=true match_count=1 led=on
+605.344 Host BLE_ROUND unique=1 dropped=0
+605.344 Host FEEDBACK confirmed=false match_count=0 led=off
+605.453 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+605.453 Host FEEDBACK confirmed=true match_count=1 led=on
+606.063 Host TX STATUS
+606.063 Beacon TX STATUS
+606.063 Beacon TX CLEAR
+606.078 Beacon BEACON_STATUS remaining_s=998 token_hidden
+606.078 Beacon BEACON_CLEARED
+607.453 Host BLE_ROUND unique=1 dropped=0
+607.453 Host HOST_STATUS wifi=on queued=1 halted=false mode=ble
+607.453 Host FEEDBACK confirmed=true match_count=1 led=on
+607.453 Host FEEDBACK confirmed=false match_count=0 led=off
+607.594 Host UPLOAD_OK accepted=1 match_count=1 ttl_seconds=60
+607.594 Host FEEDBACK confirmed=true match_count=1 led=on
+609.063 Beacon TX STATUS
+609.078 Beacon BEACON_STATUS remaining_s=0 token_hidden
+609.609 Host BLE_ROUND unique=0 dropped=0
+611.625 Host BLE_ROUND unique=0 dropped=0
+611.625 Host FEEDBACK confirmed=false match_count=0 led=off
+611.938 Host HEALTH http=200 healthy=true
+613.953 Host BLE_ROUND unique=0 dropped=0
+615.953 Host BLE_ROUND unique=0 dropped=0
+617.969 Host BLE_ROUND unique=0 dropped=0
+618.094 Host UPLOAD_OK accepted=0 match_count=1 ttl_seconds=49
+618.094 Host FEEDBACK confirmed=true match_count=1 led=on
+620.094 Host BLE_ROUND unique=0 dropped=0
+622.109 Host BLE_ROUND unique=0 dropped=0
+622.109 Host FEEDBACK confirmed=false match_count=0 led=off
+622.188 Host HEALTH http=200 healthy=true
+624.203 Host BLE_ROUND unique=0 dropped=0
+626.203 Host BLE_ROUND unique=0 dropped=0
+628.313 Host BLE_ROUND unique=0 dropped=0
+630.328 Host UPLOAD_OK accepted=0 match_count=1 ttl_seconds=39
+630.328 Host FEEDBACK confirmed=true match_count=1 led=on
+630.328 Host BLE_ROUND unique=0 dropped=0
+632.328 Host BLE_ROUND unique=0 dropped=0
+632.328 Host FEEDBACK confirmed=false match_count=0 led=off
+632.500 Host HEALTH http=200 healthy=true
+634.500 Host BLE_ROUND unique=0 dropped=0
+638.516 Host BLE_ROUND unique=0 dropped=0
+638.516 Host BLE_ROUND unique=0 dropped=0
+638.609 Host UPLOAD_OK accepted=0 match_count=1 ttl_seconds=29
+638.609 Host FEEDBACK confirmed=true match_count=1 led=on
+640.609 Host BLE_ROUND unique=0 dropped=0
+642.609 Host BLE_ROUND unique=0 dropped=0
+642.625 Host FEEDBACK confirmed=false match_count=0 led=off
+642.734 Host HEALTH http=200 healthy=true
+644.734 Host BLE_ROUND unique=0 dropped=0
+646.734 Host BLE_ROUND unique=0 dropped=0
+648.734 Host BLE_ROUND unique=0 dropped=0
+648.859 Host UPLOAD_OK accepted=0 match_count=1 ttl_seconds=18
+648.859 Host FEEDBACK confirmed=true match_count=1 led=on
+650.875 Host BLE_ROUND unique=0 dropped=0
+652.875 Host BLE_ROUND unique=0 dropped=0
+652.891 Host FEEDBACK confirmed=false match_count=0 led=off
+652.969 Host HEALTH http=200 healthy=true
+656.984 Host BLE_ROUND unique=0 dropped=0
+656.984 Host BLE_ROUND unique=0 dropped=0
+658.984 Host BLE_ROUND unique=0 dropped=0
+659.094 Host UPLOAD_OK accepted=0 match_count=1 ttl_seconds=8
+659.094 Host FEEDBACK confirmed=true match_count=1 led=on
+661.109 Host BLE_ROUND unique=0 dropped=0
+663.125 Host BLE_ROUND unique=0 dropped=0
+663.125 Host FEEDBACK confirmed=false match_count=0 led=off
+663.219 Host HEALTH http=200 healthy=true
+665.219 Host BLE_ROUND unique=0 dropped=0
+667.219 Host BLE_ROUND unique=0 dropped=0
+669.234 Host BLE_ROUND unique=0 dropped=0
+669.328 Host UPLOAD_OK accepted=0 match_count=0 ttl_seconds=0
+669.328 Host FEEDBACK confirmed=true match_count=0 led=off
+671.328 Host BLE_ROUND unique=0 dropped=0
+673.344 Host BLE_ROUND unique=0 dropped=0
+673.359 Host FEEDBACK confirmed=false match_count=0 led=off
+673.703 Host HEALTH http=200 healthy=true
+675.688 Host BLE_ROUND unique=0 dropped=0
+676.063 Host TX STATUS
+677.703 Host BLE_ROUND unique=0 dropped=0
+677.703 Host HOST_STATUS wifi=on queued=0 halted=false mode=ble
+677.703 Host FEEDBACK confirmed=false match_count=0 led=off
+679.719 Host BLE_ROUND unique=0 dropped=0
+679.906 Host UPLOAD_OK accepted=0 match_count=0 ttl_seconds=0
+679.906 Host FEEDBACK confirmed=true match_count=0 led=off
+681.922 Host BLE_ROUND unique=0 dropped=0
+683.938 Host BLE_ROUND unique=0 dropped=0
+683.938 Host FEEDBACK confirmed=false match_count=0 led=off
+684.203 Host HEALTH http=200 healthy=true
+686.203 Host BLE_ROUND unique=0 dropped=0

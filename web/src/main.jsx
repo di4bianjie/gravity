@@ -3,7 +3,11 @@ import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 import './style.css';
 
-const mode = import.meta.env.VITE_DATA_MODE || 'mock';
+let mode = import.meta.env.VITE_DATA_MODE || 'mock';
+// 正式产物绝不允许退化成浏览器内假数据；开发态保留 mock 供离线演示。
+if (import.meta.env.PROD && mode !== 'live') {
+  mode = 'live';
+}
 const root = createRoot(document.getElementById('root'));
 
 root.render(

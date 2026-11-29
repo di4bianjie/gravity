@@ -10,7 +10,8 @@
     "mock:api": "node tools/mock-backend.mjs --demo",
     "device:sim": "node tools/device-sim.mjs",
     "check:api": "node tools/check-api.mjs",
-    "build": "vite build",
+    "build": "vite build --mode live",
+    "build:dev": "vite build",
     "build:live": "vite build --mode live",
     "preview": "vite preview --port 5280 --strictPort"
   },

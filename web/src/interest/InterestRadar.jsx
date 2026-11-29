@@ -266,8 +266,8 @@ export default function InterestRadar({
               兴趣<span>雷达</span>
             </h1>
             <p className="radarx__desc">
-              左边是你的标签分布，右边是同频的人。相似度由服务端算，
-              页面只按它排序，不改分数。
+              左边是你的兴趣分布，右边是和你同频的人。匹配度由系统综合计算，
+              页面只负责展示，不会改动结果。
             </p>
           </div>
           <div className="radarx__status">
@@ -280,18 +280,18 @@ export default function InterestRadar({
             {isLive && demo ? (
               <span className="chip chip--amber">
                 <i className="dot" aria-hidden="true" />
-                模拟数据 · 后端演示节点
+                演示数据 · 暂无真实设备
               </span>
             ) : null}
             {!isLive ? (
               <span className="chip chip--amber">
                 <i className="dot" aria-hidden="true" />
-                模拟匹配 · 未接入 AI
+                演示匹配 · 体验模式
               </span>
             ) : null}
             {/* 正式模式下可见性由后端 0.20 判定，本机阈值不参与，就别挂个会误导人的数字 */}
             <span className="chip chip--plain">
-              {isLive ? '后端判定 ≥ 0.20' : `阈值 ${state.prefs.threshold.toFixed(2)}`}
+              {isLive ? '匹配度达标' : `匹配度 ≥ ${(state.prefs.threshold * 100).toFixed(0)}%`}
             </span>
           </div>
         </div>

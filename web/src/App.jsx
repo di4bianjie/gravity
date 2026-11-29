@@ -294,7 +294,7 @@ export default function App({ mode }) {
       .catch((error) => {
         if (!alive) return;
         // 后端暂时不可达：不动本地会话，只提示，雷达会自己重试
-        showToast(error?.message || '后端暂时连不上，雷达可能为空。');
+        showToast(error?.message || '服务暂时连不上，稍后会自动重试。');
       })
       .finally(() => {
         if (alive) setRestoring(false);
@@ -601,12 +601,10 @@ export default function App({ mode }) {
       <div className="page">
         <main className="page__body">
           <h1 className="tagpage__title">
-            没有配置后端<span>地址</span>
+            服务暂时<span>不可用</span>
           </h1>
           <p className="tagpage__desc">
-            live 模式需要 <code>VITE_API_BASE</code>，只填后端 origin，例如{' '}
-            <code>http://192.168.1.10:8000</code>，不要带 <code>/api/v1</code>。
-            改完 <code>.env.local</code> 后重启 <code>npm run dev</code>。
+            配置还没有完成，请联系管理员，或者稍后再试。
           </p>
         </main>
       </div>
@@ -844,7 +842,7 @@ export default function App({ mode }) {
             // 只改本机不够：discover 在后端，不同步的话下次登录会被服务端改回开启
             if (mode === 'live' && typeof api?.saveDiscover === 'function') {
               api.saveDiscover(false).catch((error) => {
-                showToast(error?.message || '没能同步到后端，下次登录可能又开了。');
+                showToast(error?.message || '设置没能保存，下次登录可能恢复原来的状态。');
               });
             }
             showToast('已关闭靠近提醒。可在偏好设置里重新打开。');

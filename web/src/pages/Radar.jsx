@@ -275,9 +275,9 @@ export default function Radar({ api, mode, onBack, onNodeSelect }) {
                 <dt>method</dt>
                 <dd>计算方法标识，前端不重算</dd>
                 <dt>last_seen</dt>
-                <dd>服务选用的最近观察时刻</dd>
+                <dd>最近一次发现对方的时间</dd>
                 <dt>signal / rssi</dt>
-                <dd>信号来源与强度，不换算距离</dd>
+                <dd>设备信号的来源和强弱</dd>
               </dl>
             </div>
           </div>

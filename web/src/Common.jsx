@@ -114,12 +114,12 @@ export function ModeChip({ mode }) {
   return mode === 'live' ? (
     <span className="chip chip--moss">
       <i className="dot" aria-hidden="true" />
-      正式接口<span className="chip__tail"> · /api/v1</span>
+      已连接<span className="chip__tail"> · 校园服务</span>
     </span>
   ) : (
     <span className="chip chip--amber">
       <i className="dot" aria-hidden="true" />
-      模拟数据<span className="chip__tail"> · 未接入实体雷达</span>
+      演示模式<span className="chip__tail"> · 暂无实体设备</span>
     </span>
   );
 }

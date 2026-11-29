@@ -139,11 +139,11 @@ export default function Preferences({ onToast, api = null, mode = 'mock' }) {
 
       <div className="prefs__row prefs__row--slider">
         <div className="prefs__lead">
-          <h3>列表筛选阈值</h3>
+          <h3>匹配度筛选</h3>
           <p>
             {isLive
-              ? '正式模式下是否可见由后端按 0.20 判定，本机滑杆不再二次过滤 —— 免得出现「后端说可见、页面却看不到」。'
-              : '模拟模式下的列表筛选：低于这个相似度的人不显示。接后端后由后端判定可见性。'}
+              ? '系统会自动判断哪些人对你可见，这个设置仅在体验模式下生效。'
+              : '低于这个匹配度的人将不在列表中显示。'}
           </p>
         </div>
         <div className="prefs__slider">

@@ -47,7 +47,7 @@ function messageForError(error) {
     case 'RATE_LIMITED':
       return '尝试太频繁，请一分钟后再试';
     case 'NETWORK_ERROR':
-      return '连不上后端。检查地址、端口与跨域白名单后重试。';
+      return '暂时连不上服务，请检查网络后重试。';
     default:
       return error?.message || '操作失败，请稍后重试';
   }
@@ -336,11 +336,11 @@ export default function Auth({ view = 'login', auth, onSwitch, onSuccess, onBack
         {auth?.mode === 'mock' ? (
           <p className="auth__mock">
             演示账号 <code>demo</code> / <code>gravity</code>，也可用 <code>demo@gravity.edu</code>{' '}
-            或 <code>13800000000</code> 登录。账号只存在本机浏览器，未接入后端。
+            或 <code>13800000000</code> 登录。当前为演示模式，账号仅保存在本机浏览器。
           </p>
         ) : (
           <p className="auth__mock">
-            已接入后端 <code>{auth?.baseUrl || '同源'}</code>。登录态保存在本标签页，1 小时后需重新登录。
+            你的账号已安全连接校园服务。登录有效期为 1 小时，到期后重新登录即可。
           </p>
         )}
       </div>

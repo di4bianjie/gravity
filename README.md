@@ -93,6 +93,21 @@ npm run build        # 产物 web/dist，纯静态，可直接托管
 
 > 仓库地址统一为 `https://github.com/di4bianjie/gravity`（私有）；`zhiyuanqing` 只是 E 的个人登录账号，不是仓库 owner。队员 clone 的是**自己的 Fork**，不是主仓库。
 
+### 代码库地址（可直接复制）
+
+- **主仓库主页**：<https://github.com/di4bianjie/gravity>
+- **主仓库 Clone 地址（HTTPS）**：`https://github.com/di4bianjie/gravity.git`
+
+```bash
+# 队员 clone 自己的 Fork（把 <你的用户名> 换成自己的 GitHub 用户名）
+git clone https://github.com/<你的用户名>/gravity.git
+
+# 仅评审/归档需要时，clone 主仓库（需仓库权限）
+git clone https://github.com/di4bianjie/gravity.git
+```
+
+> 私有库：clone 前需先用得到授权的账号登录 GitHub；无权限时可用交付包里的 `第四边界_代码库.bundle` 离线还原完整历史。
+
 ## 一句话原则
 
 **交付物不是「已完成」，而是一条别人能复现的记录。** 没有条件做的实验写「未执行」，不写估计值。

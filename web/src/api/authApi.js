@@ -10,6 +10,13 @@
  * 约定：baseUrl 是后端 origin，不带 /api/v1；令牌存 sessionStorage，1 小时有效。
  */
 
+/** 公网发布地址需要分享码，前端每次请求自动带上，用户无感 */
+const SHARE_CODE = (import.meta.env.VITE_API_SHARECODE || '').trim();
+function withShareCode(url) {
+  if (!SHARE_CODE) return url;
+  return url + (url.includes('?') ? '&' : '?') + 'sharecode=' + encodeURIComponent(SHARE_CODE);
+}
+
 export class AuthError extends Error {
   constructor(message, code, status = 0) {
     super(message);
@@ -146,7 +153,9 @@ export function createAuthClient({
     }
 
     try {
-      const response = await fetchImpl(`${base}/api/v1${path}`, {
+      const url = withShareCode(`${base}/api/v1${path}`);
+      const finalUrl = usedToken ? url + (url.includes('?') ? '&' : '?') + 'token=' + encodeURIComponent(usedToken) : url;
+      const response = await fetchImpl(finalUrl, {
         method,
         headers,
         body: body === undefined ? undefined : JSON.stringify(body),

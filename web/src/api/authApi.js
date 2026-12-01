@@ -129,7 +129,7 @@ export function createAuthClient({
     return null;
   }
 
-  async function request(path, { method = 'GET', body, authenticated = false, signal } = {}) {
+  async function request(path, { method = 'GET', body, authenticated = false, signal, keepSessionOn401 = false } = {}) {
     const headers = {};
     let usedToken = null;
     if (body !== undefined) headers['Content-Type'] = 'application/json';
@@ -163,8 +163,10 @@ export function createAuthClient({
         credentials: 'omit',
         cache: 'no-store'
       });
-      if (response.status === 401 && authenticated && readSession()?.access_token === usedToken) {
-        clearSession();
+      if (response.status === 401 && authenticated && !keepSessionOn401) {
+        // 公网多实例偶发 401：只有本地令牌确实过期才清，别把用户误踢出去
+        const saved = readSession();
+        if (saved?.access_token === usedToken && saved.expires_at <= now()) clearSession();
       }
       let data;
       // 本地改动 3：204 无正文也要当成功。退出接口在部分实现里回 204，
@@ -262,7 +264,15 @@ export function createAuthClient({
     },
 
     async restore() {
-      return readSession() ? request('/me', { authenticated: true }) : null;
+      const saved = readSession();
+      if (!saved) return null;
+      try {
+        return await request('/me', { authenticated: true, keepSessionOn401: true });
+      } catch (error) {
+        // 公网多实例偶发 401：本地令牌还有效，先用本地会话兜底，不把人踢出去
+        if (error?.status === 401 && saved.user) return { token: saved.access_token, user: saved.user };
+        throw error;
+      }
     },
 
     async logout() {

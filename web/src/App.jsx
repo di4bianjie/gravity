@@ -307,13 +307,20 @@ export default function App({ mode }) {
   // 401 的统一出口：令牌过期或被撤销 → 清会话、回登录页
   useEffect(() => {
     expiredRef.current = () => {
+      const saved = getSession();
+      // session.js 存的是 at（毫秒），不是 expires_at；本地还在 1 小时有效期内就别踢人
+      const stillValid = saved?.user && (!saved.at || saved.at + 3600 * 1000 > Date.now());
+      if (stillValid) {
+        showToast('服务暂时没认出登录，已为你保留登录状态。');
+        return;
+      }
       clearSession();
       setSessionState(null);
       setRoute(null);
       setOnboard(false);
       goAuth('login', '登录已过期，请重新登录。');
     };
-  }, [goAuth]);
+  }, [goAuth, showToast]);
 
   // 登录成功：写下会话，地址栏还原成 /，回到首页储物柜
   const handleAuthSuccess = useCallback((result) => {

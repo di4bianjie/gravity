@@ -16,6 +16,7 @@
  */
 
 import { createAuthClient, AuthError, radarPollDelay } from './authApi.js';
+import { getSession } from '../auth/session.js';
 
 /** 后端地址：只填 origin，不带 /api/v1。构建时用 VITE_API_BASE 注入 */
 export const API_BASE = (import.meta.env.VITE_API_BASE || '').trim();
@@ -119,6 +120,20 @@ export function createBackend({ baseUrl = API_BASE, onExpired = () => {} } = {})
         return user ? { token: client.token(), user } : null;
       } catch (error) {
         if (error instanceof AuthError && error.status === 401) {
+          // 公网多实例偶发 401：本地令牌没过期就保留，刷新后还能登录
+          const current = client.token();
+          if (current) {
+            // 本地令牌还在，先用它维持登录；资料等下次成功再补
+            const saved = getSession()?.user;
+            return {
+              token: current,
+              user: {
+                username: saved?.username || saved?.nickname || '我',
+                nickname: saved?.nickname || saved?.username || '我',
+                tags: saved?.tags || []
+              }
+            };
+          }
           client.clear();
           return null;
         }

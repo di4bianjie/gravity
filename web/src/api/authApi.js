@@ -7,7 +7,8 @@
  *   2. token() / expire() —— 页面层需要知道「当前是否已登录」与主动清场
  *   3. saveTags 等业务封装放在 backend.js，本文件只管 HTTP 与契约
  *
- * 约定：baseUrl 是后端 origin，不带 /api/v1；令牌存 sessionStorage，1 小时有效。
+ * 约定：baseUrl 是后端 origin，不带 /api/v1；令牌优先存 localStorage（跨关闭网页仍保留），
+ * 隐私模式下退回 sessionStorage，1 小时有效。
  */
 
 /** 公网发布地址需要分享码，前端每次请求自动带上，用户无感 */
@@ -83,9 +84,30 @@ export function radarPollDelay(result) {
   return result.ttl_seconds === 0 ? 5000 : 2000;
 }
 
+/**
+ * 令牌要能跨「关掉网页再打开」存活，所以优先用 localStorage。
+ * sessionStorage 只在关闭标签页时清空，会让人每次重开都得重新登录。
+ * 隐私模式可能禁掉 localStorage，这时退回 sessionStorage，至少本页内可用。
+ */
+function pickStorage() {
+  try {
+    const ls = globalThis.localStorage;
+    const probe = '__gravity_probe__';
+    ls.setItem(probe, '1');
+    ls.removeItem(probe);
+    return ls;
+  } catch {
+    try {
+      return globalThis.sessionStorage;
+    } catch {
+      return { getItem: () => null, setItem: () => {}, removeItem: () => {} };
+    }
+  }
+}
+
 export function createAuthClient({
   baseUrl = '',
-  storage = globalThis.sessionStorage,
+  storage = pickStorage(),
   fetchImpl = globalThis.fetch,
   now = () => Date.now(),
   timeoutMs = 10000
@@ -107,11 +129,20 @@ export function createAuthClient({
   const key = `gravity.account.v1:${base || 'same-origin'}`;
 
   function clearSession() {
-    storage.removeItem(key);
+    try {
+      storage.removeItem(key);
+    } catch {
+      /* 清不掉也不该让页面崩 */
+    }
   }
 
   function readSession() {
-    const raw = storage.getItem(key);
+    let raw = null;
+    try {
+      raw = storage.getItem(key);
+    } catch {
+      return null;
+    }
     if (!raw) return null;
     try {
       const value = JSON.parse(raw);
@@ -237,13 +268,17 @@ export function createAuthClient({
       ) {
         throw new AuthError('登录响应格式不正确。', 'INVALID_RESPONSE');
       }
-      storage.setItem(
-        key,
-        JSON.stringify({
-          access_token: result.access_token,
-          expires_at: now() + result.expires_in * 1000
-        })
-      );
+      try {
+        storage.setItem(
+          key,
+          JSON.stringify({
+            access_token: result.access_token,
+            expires_at: now() + result.expires_in * 1000
+          })
+        );
+      } catch {
+        /* 存储被禁用或已满：本次仍算登录成功，只是关页后要重新登录 */
+      }
       return result;
     },
 

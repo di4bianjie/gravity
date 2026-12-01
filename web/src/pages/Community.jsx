@@ -27,14 +27,17 @@ export default function Community({ api, mode, onBack }) {
     }
   }
 
+  // 列表统一归一成数组：数据源（后端/mock）任何一处返回非数组都不该让整页崩掉
+  const list = Array.isArray(result.data) ? result.data : [];
+
   // 标签索引：只用当前列表里真实出现过的标签，不另外编一份
   const tags = useMemo(() => {
     const map = new Map();
-    (result.data || []).forEach((q) => {
-      (q.tags || []).forEach((t) => map.set(t, (map.get(t) || 0) + 1));
+    list.forEach((q) => {
+      (Array.isArray(q.tags) ? q.tags : []).forEach((t) => map.set(t, (map.get(t) || 0) + 1));
     });
     return [...map.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-  }, [result.data]);
+  }, [list]);
 
   return (
     <div className="page">
@@ -49,7 +52,7 @@ export default function Community({ api, mode, onBack }) {
             </>
           }
           desc="从书架上抽出一张便签，就是一个正在被认真对待的问题。这里只展示正文与回答，不渲染任何富文本。"
-          aside={<span className="chip">当前 {result.data?.length ?? 0} 个问题</span>}
+          aside={<span className="chip">当前 {list.length} 个问题</span>}
         />
 
         <div className="two-col">
@@ -78,16 +81,16 @@ export default function Community({ api, mode, onBack }) {
 
             <LoadState phase={result.phase} message={result.message} onRetry={() => setVersion((v) => v + 1)} />
 
-            {result.phase === 'ready' && result.data.length === 0 ? (
+            {result.phase === 'ready' && list.length === 0 ? (
               <EmptyState
                 title="没有匹配的问题"
                 desc="读取成功，只是这个关键词下还没有人开口。可以清空搜索，或自己发第一个问题。"
               />
             ) : null}
 
-            {result.phase === 'ready' && result.data.length > 0 ? (
+            {result.phase === 'ready' && list.length > 0 ? (
               <div className="q-list">
-                {result.data.map((q) => (
+                {list.map((q) => (
                   <button
                     key={q.id}
                     type="button"
@@ -96,9 +99,9 @@ export default function Community({ api, mode, onBack }) {
                   >
                     <span className="q-item__id">{q.id}</span>
                     <span>
-                      <span className="q-item__body">{q.body}</span>
+                      <span className="q-item__body">{q.body || q.title || '（无标题）'}</span>
                       <span className="tags">
-                        {q.tags.map((t) => (
+                        {(Array.isArray(q.tags) ? q.tags : []).map((t) => (
                           <span className="chip" key={t}>
                             {t}
                           </span>
@@ -106,7 +109,7 @@ export default function Community({ api, mode, onBack }) {
                       </span>
                     </span>
                     <span className="q-item__meta">
-                      {q.answers} 回答 · {q.ago}
+                      {Number(q.answers ?? 0)} 回答 · {q.ago || '刚刚'}
                     </span>
                   </button>
                 ))}

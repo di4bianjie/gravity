@@ -17,6 +17,36 @@
 
 import { createAuthClient, AuthError, radarPollDelay } from './authApi.js';
 import { getSession } from '../auth/session.js';
+import { relTime } from '../utils.js';
+
+/**
+ * 后端 questions/answers → 页面渲染用的形状。
+ *
+ * 后端只有 title/body/answer_count/created_at/author_nickname，
+ * 页面（Community.jsx）原本按 mock 的 tags/answers/ago/who 取名。
+ * 这里一次映射到位，页面不用改，也不会因为 tags 是 undefined 而崩。
+ */
+function toQuestion(item) {
+  return {
+    id: item.id,
+    title: item.title || '',
+    body: item.body || item.title || '',
+    author: item.author_nickname || '匿名',
+    tags: Array.isArray(item.tags) ? item.tags : [],
+    answers: Number(item.answer_count ?? 0),
+    ago: relTime((Number(item.created_at) || 0) * 1000),
+    createdAt: item.created_at || 0
+  };
+}
+
+function toAnswer(item) {
+  return {
+    id: item.id,
+    uid: item.author_uid,
+    who: item.author_nickname || '匿名',
+    body: item.body || ''
+  };
+}
 
 /** 后端地址：只填 origin，不带 /api/v1。构建时用 VITE_API_BASE 注入 */
 export const API_BASE = (import.meta.env.VITE_API_BASE || '').trim();
@@ -206,7 +236,8 @@ export function createBackend({ baseUrl = API_BASE, onExpired = () => {} } = {})
     /** 书架讨论：列表 + 关键词（后端只分页，关键词本地过滤） */
     async questions(query = '', signal) {
       try {
-        return await client.questions({ q: query }, signal);
+        const items = await client.questions({ q: query }, signal);
+        return (Array.isArray(items) ? items : []).map(toQuestion);
       } catch (error) {
         if (error instanceof AuthError) return guard(error);
         throw error;
@@ -232,7 +263,8 @@ export function createBackend({ baseUrl = API_BASE, onExpired = () => {} } = {})
 
     async answers(qid, signal) {
       try {
-        return await client.answers(qid, signal);
+        const items = await client.answers(qid, signal);
+        return (Array.isArray(items) ? items : []).map(toAnswer);
       } catch (error) {
         if (error instanceof AuthError) return guard(error);
         throw error;
@@ -272,7 +304,7 @@ export function createBackend({ baseUrl = API_BASE, onExpired = () => {} } = {})
       const kw = String(query || '').trim();
       let items = [];
       try {
-        items = await client.questions({ q: kw }, undefined);
+        items = (await client.questions({ q: kw }, undefined)).map(toQuestion);
       } catch (error) {
         if (error instanceof AuthError && error.status === 401) return guard(error);
         items = [];
@@ -284,7 +316,7 @@ export function createBackend({ baseUrl = API_BASE, onExpired = () => {} } = {})
       }
       return items.slice(0, 8).map((item, i) => ({
         mark: String(i + 1).padStart(2, '0'),
-        text: `${item.title || '（无标题）'}${item.author_nickname ? ` · ${item.author_nickname}` : ''}`
+        text: `${item.title || item.body || '（无标题）'} · ${item.author}`
       }));
     }
   };

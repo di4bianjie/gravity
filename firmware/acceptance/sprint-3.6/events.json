@@ -1,0 +1,1342 @@
+[
+  {
+    "record": 1,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 2,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 3,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 4,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 5,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 6,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 7,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 8,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 9,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 10,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 11,
+    "rssi": -79,
+    "token_validated": true
+  },
+  {
+    "record": 12,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 13,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 14,
+    "rssi": -77,
+    "token_validated": true
+  },
+  {
+    "record": 15,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 16,
+    "rssi": -81,
+    "token_validated": true
+  },
+  {
+    "record": 17,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 18,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 19,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 20,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 21,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 22,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 23,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 24,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 25,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 26,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 27,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 28,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 29,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 30,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 31,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 32,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 33,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 34,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 35,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 36,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 37,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 38,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 39,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 40,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 41,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 42,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 43,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 44,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 45,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 46,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 47,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 48,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 49,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 50,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 51,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 52,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 53,
+    "rssi": -74,
+    "token_validated": true
+  },
+  {
+    "record": 54,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 55,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 56,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 57,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 58,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 59,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 60,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 61,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 62,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 63,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 64,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 65,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 66,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 67,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 68,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 69,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 70,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 71,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 72,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 73,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 74,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 75,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 76,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 77,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 78,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 79,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 80,
+    "rssi": -25,
+    "token_validated": true
+  },
+  {
+    "record": 81,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 82,
+    "rssi": -78,
+    "token_validated": true
+  },
+  {
+    "record": 83,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 84,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 85,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 86,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 87,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 88,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 89,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 90,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 91,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 92,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 93,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 94,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 95,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 96,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 97,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 98,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 99,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 100,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 101,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 102,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 103,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 104,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 105,
+    "rssi": -74,
+    "token_validated": true
+  },
+  {
+    "record": 106,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 107,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 108,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 109,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 110,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 111,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 112,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 113,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 114,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 115,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 116,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 117,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 118,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 119,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 120,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 121,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 122,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 123,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 124,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 125,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 126,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 127,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 128,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 129,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 130,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 131,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 132,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 133,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 134,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 135,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 136,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 137,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 138,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 139,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 140,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 141,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 142,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 143,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 144,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 145,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 146,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 147,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 148,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 149,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 150,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 151,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 152,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 153,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 154,
+    "rssi": -72,
+    "token_validated": true
+  },
+  {
+    "record": 155,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 156,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 157,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 158,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 159,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 160,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 161,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 162,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 163,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 164,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 165,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 166,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 167,
+    "rssi": -78,
+    "token_validated": true
+  },
+  {
+    "record": 168,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 169,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 170,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 171,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 172,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 173,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 174,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 175,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 176,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 177,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 178,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 179,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 180,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 181,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 182,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 183,
+    "rssi": -74,
+    "token_validated": true
+  },
+  {
+    "record": 184,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 185,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 186,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 187,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 188,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 189,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 190,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 191,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 192,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 193,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 194,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 195,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 196,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 197,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 198,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 199,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 200,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 201,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 202,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 203,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 204,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 205,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 206,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 207,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 208,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 209,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 210,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 211,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 212,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 213,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 214,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 215,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 216,
+    "rssi": -81,
+    "token_validated": true
+  },
+  {
+    "record": 217,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 218,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 219,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 220,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 221,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 222,
+    "rssi": -79,
+    "token_validated": true
+  },
+  {
+    "record": 223,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 224,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 225,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 226,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 227,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 228,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 229,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 230,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 231,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 232,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 233,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 234,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 235,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 236,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 237,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 238,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 239,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 240,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 241,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 242,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 243,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 244,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 245,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 246,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 247,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 248,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 249,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 250,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 251,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 252,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 253,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 254,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 255,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 256,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 257,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 258,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 259,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 260,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 261,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 262,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 263,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 264,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 265,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 266,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 267,
+    "rssi": -8,
+    "token_validated": true
+  },
+  {
+    "record": 268,
+    "rssi": -8,
+    "token_validated": true
+  }
+]

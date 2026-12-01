@@ -76,6 +76,12 @@ const ALERT_MIN_SCORE = 0.5;
 const ALERT_COOLDOWN = 10 * 60 * 1000;
 const ALERT_GAP = 90 * 1000;
 
+/**
+ * 本地会话的有效期，必须与后端令牌一致（后端 security.py 的 LOGIN_SECONDS）。
+ * 后端默认 30 天；这里同口径，避免「令牌还没过期、本地却先判失效」把人踢回登录页。
+ */
+const SESSION_TTL = 30 * 24 * 3600 * 1000;
+
 const KEY_INTRO = 'gravity.intro.v1';
 const KEY_GUIDE = 'gravity.guide.v1';
 
@@ -309,7 +315,7 @@ export default function App({ mode }) {
     expiredRef.current = () => {
       const saved = getSession();
       // session.js 存的是 at（毫秒），不是 expires_at；本地还在 1 小时有效期内就别踢人
-      const stillValid = saved?.user && (!saved.at || saved.at + 3600 * 1000 > Date.now());
+      const stillValid = saved?.user && (!saved.at || saved.at + SESSION_TTL > Date.now());
       if (stillValid) {
         showToast('服务暂时没认出登录，已为你保留登录状态。');
         return;

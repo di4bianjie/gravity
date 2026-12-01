@@ -201,6 +201,91 @@ export function createBackend({ baseUrl = API_BASE, onExpired = () => {} } = {})
         if (error instanceof AuthError) return guard(error);
         throw error;
       }
+    },
+
+    /** 书架讨论：列表 + 关键词（后端只分页，关键词本地过滤） */
+    async questions(query = '', signal) {
+      try {
+        return await client.questions({ q: query }, signal);
+      } catch (error) {
+        if (error instanceof AuthError) return guard(error);
+        throw error;
+      }
+    },
+
+    /**
+     * 发一条问题。页面传的是纯文本，后端要的是 {title, body}：
+     * 取首行 / 前 40 字作标题，全文作正文，避免「悄悄截断还不告诉人」。
+     */
+    async ask(text) {
+      const raw = String(text || '').trim();
+      if (!raw) throw new Error('先写点内容再发布吧。');
+      const firstLine = raw.split(/\r?\n/)[0].trim() || raw;
+      const title = firstLine.length > 40 ? `${firstLine.slice(0, 40)}…` : firstLine;
+      try {
+        return await client.ask({ title, body: raw });
+      } catch (error) {
+        if (error instanceof AuthError) return guard(error);
+        throw error;
+      }
+    },
+
+    async answers(qid, signal) {
+      try {
+        return await client.answers(qid, signal);
+      } catch (error) {
+        if (error instanceof AuthError) return guard(error);
+        throw error;
+      }
+    },
+
+    async answer(qid, body) {
+      try {
+        return await client.answer(qid, body);
+      } catch (error) {
+        if (error instanceof AuthError) return guard(error);
+        throw error;
+      }
+    },
+
+    /** 保存名片：只提交页面真正改过的字段，其余留给后端保持原值 */
+    async saveProfile(patch = {}) {
+      const body = {};
+      if (patch.nickname !== undefined) body.nickname = patch.nickname;
+      if (Array.isArray(patch.tags)) body.tags = patch.tags.slice(0, 8);
+      if (patch.public !== undefined) body.public = Boolean(patch.public);
+      if (!Object.keys(body).length) return me();
+      try {
+        await client.updateProfile(body);
+      } catch (error) {
+        return guard(error);
+      }
+      return me();
+    },
+
+    /**
+     * 检索台：后端目前没有独立的 AI 检索接口（模型接口待冻结），
+     * 先用「书架问题」做关键词检索，返回页面能直接渲染的 [{mark, text}]。
+     * 查不到就给一条说明，而不是抛出网络错误吓人。
+     */
+    async search(query) {
+      const kw = String(query || '').trim();
+      let items = [];
+      try {
+        items = await client.questions({ q: kw }, undefined);
+      } catch (error) {
+        if (error instanceof AuthError && error.status === 401) return guard(error);
+        items = [];
+      }
+      if (!items.length) {
+        return [
+          { mark: '—', text: '书架上还没有和这个问题相关的内容。换个说法，或先把它发布成一个问题。' }
+        ];
+      }
+      return items.slice(0, 8).map((item, i) => ({
+        mark: String(i + 1).padStart(2, '0'),
+        text: `${item.title || '（无标题）'}${item.author_nickname ? ` · ${item.author_nickname}` : ''}`
+      }));
     }
   };
 }

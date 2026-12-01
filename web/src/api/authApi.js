@@ -263,6 +263,47 @@ export function createAuthClient({
       return adaptRadar(await request('/radar', { authenticated: true, signal }));
     },
 
+    /**
+     * 学术问答（书架讨论区）：后端 GET /questions 只接受分页参数，
+     * 关键词在本地过滤，避免把不存在的 q 参数发给后端。
+     */
+    async questions({ q = '', offset = 0, limit = 50 } = {}, signal) {
+      const params = new URLSearchParams({ offset: String(offset), limit: String(limit) });
+      const data = await request(`/questions?${params}`, { authenticated: true, signal });
+      const items = Array.isArray(data) ? data : data?.items || [];
+      const kw = String(q || '').trim().toLowerCase();
+      if (!kw) return items;
+      return items.filter((item) =>
+        `${item.title || ''} ${item.body || ''} ${item.author_nickname || ''}`
+          .toLowerCase()
+          .includes(kw)
+      );
+    },
+
+    async ask({ title, body, sourceMistakeId = null } = {}) {
+      const payload = { title, body };
+      if (sourceMistakeId !== null && sourceMistakeId !== undefined) {
+        payload.source_mistake_id = sourceMistakeId;
+      }
+      return request('/questions', { method: 'POST', body: payload, authenticated: true });
+    },
+
+    async answers(qid, signal) {
+      const data = await request(`/questions/${encodeURIComponent(qid)}/answers`, {
+        authenticated: true,
+        signal
+      });
+      return Array.isArray(data) ? data : data?.items || [];
+    },
+
+    async answer(qid, body) {
+      return request(`/questions/${encodeURIComponent(qid)}/answers`, {
+        method: 'POST',
+        body: { body },
+        authenticated: true
+      });
+    },
+
     async restore() {
       const saved = readSession();
       if (!saved) return null;

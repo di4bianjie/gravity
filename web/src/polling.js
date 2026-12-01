@@ -13,7 +13,6 @@
 export function startPolling({
   load,
   onState,
-  onExpired = () => {},
   interval = 2000,
   nextDelay = () => interval,
   setEvery = setTimeout,
@@ -24,6 +23,10 @@ export function startPolling({
   let busy = false;
   let controller;
   let timer;
+  // 最近一次成功的结果。偶发 401 / 网络抖动只是"这一轮没读到新数据"，
+  // 不该把页面清空成"节点 0"，也不该让用户下线 —— 继续展示上一轮并自动重试。
+  let lastGood = null;
+  let failures = 0;
 
   function normalize(payload) {
     if (Array.isArray(payload)) return { nodes: payload, meta: {} };
@@ -46,31 +49,19 @@ export function startPolling({
     try {
       const { nodes, meta } = normalize(await load(controller.signal));
       if (stopped) return;
-      onState({
-        phase: nodes.length ? 'ready' : 'empty',
-        nodes,
-        meta,
-        checkedAt: now(),
-        message: ''
-      });
+      failures = 0;
+      lastGood = { nodes, meta, checkedAt: now() };
+      onState({ phase: nodes.length ? 'ready' : 'empty', ...lastGood, message: '' });
       schedule(nextDelay(meta));
     } catch (error) {
       if (stopped || error?.name === 'AbortError') return;
-      const expired = error.status === 401;
-      onState({
-        phase: expired ? 'expired' : 'error',
-        nodes: [],
-        meta: {},
-        checkedAt: null,
-        message: error.message || '扫描失败'
-      });
-      if (expired) {
-        stopped = true;
-        clearEvery(timer);
-        onExpired();
-        return;
-      }
-      schedule(interval);
+      // 401 与普通网络错误一视同仁：保留已有结果、标记 retrying、稍后自动再来。
+      // 本地登录态是否过期由 App 层按时间判断，轮询层不再负责踢人。
+      failures += 1;
+      const shown = lastGood || { nodes: [], meta: {}, checkedAt: null };
+      onState({ phase: 'retrying', ...shown, message: '' });
+      const backoff = Math.min(interval * 2 ** Math.min(failures, 2), 8000);
+      schedule(backoff);
     } finally {
       busy = false;
     }

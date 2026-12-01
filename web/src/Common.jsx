@@ -63,33 +63,19 @@ export function LoadState({ phase, message, onRetry }) {
     );
   }
 
-  if (phase === 'error') {
+  if (phase === 'error' || phase === 'expired' || phase === 'retrying') {
     return (
-      <div className="state state--error" role="alert">
+      <div className="state state--error" role="status">
         <span className="state__icon" aria-hidden="true">
-          ！
+          ↻
         </span>
-        <h3>这次扫描没有拿到结果</h3>
-        <p>{message || '无法确认服务状态。页面不会用上一帧的数据冒充当前附近。'}</p>
+        <h3>暂时没读到最新结果</h3>
+        <p>连接有点波动，我们正在自动重试，请稍等片刻。你的登录状态不受影响。</p>
         {onRetry ? (
           <button className="btn btn--ghost" onClick={onRetry} type="button">
             重新尝试
           </button>
         ) : null}
-      </div>
-    );
-  }
-
-  if (phase === 'expired') {
-    return (
-      <div className="state state--error" role="status">
-        <span className="state__icon" aria-hidden="true">
-          ×
-        </span>
-        <h3>会话已失效</h3>
-        <p>
-          服务返回 401，本轮扫描已停止。账号接入在阶段 3 完成，当前原型不提供登录入口。
-        </p>
       </div>
     );
   }

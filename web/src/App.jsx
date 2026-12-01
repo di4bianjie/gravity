@@ -529,8 +529,8 @@ export default function App({ mode }) {
         timer = window.setTimeout(tick, delay);
       } catch (error) {
         if (stopped || error?.name === 'AbortError') return;
-        // 401 由 onExpired 统一处理，这里停下，别和它抢着回登录页
-        if (error?.status === 401) return;
+        // 偶发 401 / 网络波动都只是本轮没读到数据，继续重试；
+        // 本地登录态是否有效由 App 统一判断，这里不因为一轮失败就停下提醒。
         timer = window.setTimeout(tick, 8000);
       }
     }

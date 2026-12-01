@@ -162,13 +162,10 @@ export default function InterestRadar({
         timer = window.setTimeout(tick, api.pollDelay({ ttl_seconds: result.ttl }));
       } catch (error) {
         if (stopped || error?.name === 'AbortError') return;
-        if (error?.status === 401) {
-          // App 的 onExpired 会清会话并回登录页，这里只停下轮询
-          setPhase('expired');
-          return;
-        }
+        // 401 与普通网络错误都只是"这一轮没读到新数据"：保留已有结果，
+        // 显示温和提示后继续轮询，不停止扫描、也不踢用户下线。
         setPhase('error');
-        setHint(error?.message || '雷达读取失败。');
+        setHint('暂时没读到最新结果，正在自动重试，请稍等。');
         timer = window.setTimeout(tick, 5000);
       }
     };
@@ -303,14 +300,8 @@ export default function InterestRadar({
         ) : null}
 
         {isLive && phase === 'error' ? (
-          <div className="radarx__notice" role="alert">
-            <p>{hint || '雷达读取失败，稍后会自动重试。'}</p>
-          </div>
-        ) : null}
-
-        {isLive && phase === 'expired' ? (
-          <div className="radarx__notice" role="alert">
-            <p>登录已过期，请重新登录后再看雷达。</p>
+          <div className="radarx__notice" role="status">
+            <p>{hint || '暂时没读到最新结果，正在自动重试，请稍等。'}</p>
           </div>
         ) : null}
 

@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Gravity 硬件对接清单</title>
+<style>
+  @page { size: A4; margin: 2.0cm 2.0cm 2.2cm 2.0cm; }
+  body {
+    margin: 0;
+    color: #2B241D;
+    background: #FFFFFF;
+    font-family: "SimSun", "宋体", serif;
+    font-size: 10.5pt;
+    line-height: 1.72;
+  }
+  p { margin: 0 0 6pt 0; text-align: justify; }
+  h1, h2, h3, h4 { font-family: "Microsoft YaHei", "微软雅黑", sans-serif; color: #1E1811; }
+  h2 {
+    margin: 18pt 0 8pt 0;
+    padding: 0 0 0 9pt;
+    border-left: 4pt solid #C08A3E;
+    font-size: 15pt;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  h3 {
+    margin: 12pt 0 5pt 0;
+    font-size: 11.5pt;
+    font-weight: 700;
+    color: #6B4A1F;
+  }
+  h4 { margin: 9pt 0 4pt 0; font-size: 10.5pt; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt 0; }
+  th {
+    padding: 5pt 6pt;
+    border: 0.6pt solid #D9CBB4;
+    background: #F3EADC;
+    color: #4A3A28;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    text-align: left;
+  }
+  td {
+    padding: 5pt 6pt;
+    border: 0.6pt solid #D9CBB4;
+    font-size: 9.5pt;
+    line-height: 1.62;
+    vertical-align: top;
+  }
+  td.k { background: #FBF8F2; font-weight: 700; white-space: nowrap; }
+  code {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 9pt;
+    color: #7A4A12;
+    background: #F7F0E4;
+  }
+  pre {
+    margin: 0;
+    padding: 6pt 8pt;
+    border: 0.6pt solid #E2D6C2;
+    background: #FCF9F3;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 7.6pt;
+    line-height: 1.36;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+  .cover-cell {
+    padding: 34pt 26pt 30pt 26pt;
+    background: #211A13;
+    color: #FFFFFF;
+  }
+  .cover-kicker {
+    margin: 0 0 18pt 0;
+    color: #D8A85E;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 9pt;
+    letter-spacing: 2pt;
+  }
+  .cover-title {
+    margin: 0 0 10pt 0;
+    color: #FFFFFF;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 30pt;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .cover-sub {
+    margin: 0;
+    color: #C9B99F;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 11pt;
+  }
+  .lead {
+    margin: 14pt 0 4pt 0;
+    padding: 10pt 12pt;
+    border-left: 3pt solid #C08A3E;
+    background: #FBF6EC;
+    font-size: 10pt;
+    line-height: 1.75;
+  }
+  .warn {
+    margin: 6pt 0 10pt 0;
+    padding: 8pt 10pt;
+    border-left: 3pt solid #B23B2E;
+    background: #FBEEEB;
+    font-size: 9.5pt;
+    line-height: 1.7;
+  }
+  .muted { color: #7B6A55; font-size: 9pt; }
+  ul, ol { margin: 2pt 0 8pt 0; padding-left: 18pt; }
+  li { margin-bottom: 3pt; font-size: 10pt; line-height: 1.7; }
+  .pb { page-break-before: always; }
+  .note { font-size: 9pt; color: #6E5C46; }
+  .codecap { margin: 8pt 0 2pt 0; font-size: 9pt; color: #6B4A1F; font-family: "Microsoft YaHei", "微软雅黑", sans-serif; }
+</style>
+</head>
+<body>
+
+<table>
+  <tr>
+    <td class="cover-cell">
+      <p class="cover-kicker">GRAVITY · 学术引力实验室</p>
+      <p class="cover-title">硬件对接清单</p>
+      <p class="cover-sub">v1.0 · 用 ESP32 + 蓝牙模拟雷达：广播、响铃、测距</p>
+    </td>
+  </tr>
+</table>
+
+<p class="lead">
+  这份给硬件同学。目标只有一个：用一块单片机和一枚蜂鸣器，把“附近有匹配的同学”变成一声响。
+  读完应该能独立完成选型、接线、烧录，并在十分钟内和网页连通。
+</p>
+
+<table>
+  <tr><td class="k">文档版本</td><td>v1.0</td><td class="k">编写日期</td><td>2026-11-11</td></tr>
+  <tr><td class="k">硬件平台</td><td>ESP32-C3（Arduino 框架）</td><td class="k">协议版本</td><td>ASCII 行协议 v1</td></tr>
+  <tr><td class="k">对接对象</td><td>网页（Web Bluetooth）+ 后端（在场事件）</td><td class="k">样机数量</td><td>2 台起（要能互测）</td></tr>
+  <tr><td class="k">配套文档</td><td colspan="3">《Gravity 后端对接清单 v1.2》——账号、画像、匹配、好友的接口，与本文完全独立</td></tr>
+</table>
+
+<div class="warn">
+  <strong>先看这一条，能省一天：</strong>网页用 Web Bluetooth 连接设备，<strong>iOS 不支持</strong>。
+  演示机必须是 Android 的 Chrome，或电脑上的 Chrome / Edge，并且页面必须是 <code>https</code>。
+  用 iPhone 打不开不是固件问题，换手机即可。
+</div>
+
+<h2>一、硬件到底要做三件事</h2>
+
+<p>不要把“雷达”理解成要测出真实距离和方位。这一版要的是<strong>可被演示的靠近反馈</strong>，拆开只有三件事，做完前两件就能上台。</p>
+
+<table>
+  <tr><th style="width:8%">序</th><th style="width:22%">能力</th><th style="width:38%">具体做什么</th><th>验收方式</th></tr>
+  <tr>
+    <td class="k">1</td>
+    <td>可被发现</td>
+    <td>开机广播，名字以 <code>Gravity</code> 开头；提供 <code>FFE0</code> 服务与 <code>FFE1</code> 可写特征</td>
+    <td>手机装 nRF Connect，能扫到并看到两个 UUID</td>
+  </tr>
+  <tr>
+    <td class="k">2</td>
+    <td>可被指挥</td>
+    <td>收到一行 <code>BEEP</code> 就响，<code>OFF</code> 就停，<code>PING</code> 回 <code>PONG</code></td>
+    <td>网页点“测试蜂鸣”，设备响 180ms</td>
+  </tr>
+  <tr>
+    <td class="k">3</td>
+    <td>可自主判断（可选）</td>
+    <td>自己扫周围广播，发现另一台 <code>Gravity-</code> 且信号够强，主动响</td>
+    <td>两台设备靠近到 1 米内，两边都响</td>
+  </tr>
+</table>
+
+<p>第 3 件是“像雷达”的关键：它让设备在<strong>没有网页、没有网络</strong>的情况下也能工作。答辩现场网络不稳时，这一条能救场。</p>
+
+<h2>二、三条技术路线，先选一条再动手</h2>
+
+<table>
+  <tr><th style="width:16%">路线</th><th style="width:26%">数据怎么走</th><th style="width:22%">优点</th><th style="width:22%">代价</th><th>建议</th></tr>
+  <tr>
+    <td class="k">A · 网页直连</td>
+    <td>网页 —BLE— 设备，网页决定什么时候响</td>
+    <td>不需要后端，今天就能通</td>
+    <td>必须开着网页、Android / 桌面 Chrome</td>
+    <td><strong>先做这个</strong>，验证链路</td>
+  </tr>
+  <tr>
+    <td class="k">B · 设备联网</td>
+    <td>设备 —WiFi/MQTT— 后端 —推送— 网页</td>
+    <td>不依赖网页，可后台常驻</td>
+    <td>要配网、要后端配合、耗电高</td>
+    <td>后期做，别一开始就上</td>
+  </tr>
+  <tr>
+    <td class="k">C · 设备自主</td>
+    <td>设备扫描同伴设备，按 RSSI 自己判断</td>
+    <td>最像雷达，断网可用</td>
+    <td>不知道对方是谁，只能“有人靠近”</td>
+    <td><strong>和 A 一起做</strong>，演示效果最好</td>
+  </tr>
+</table>
+
+<p><strong>推荐组合：A + C 同时烧进一块板子，用一个宏切换。</strong>演示时先放 A（网页控制，讲清“平台在指挥硬件”），再放 C（两台靠近自己响，讲清“硬件本身有感知能力”）。B 留到答辩后的联网版。</p>
+
+<p class="note">不要一上来做 B。ESP32 配网（SmartConfig 或门户页）加上断线重连，很容易吃掉两三天，而它在演示里只多一句“不用开网页”。</p>
+
+<h2>三、物料清单（两台样机）</h2>
+
+<table>
+  <tr><th style="width:26%">物料</th><th style="width:12%">数量</th><th style="width:18%">参考价</th><th>选型说明</th></tr>
+  <tr><td class="k">ESP32-C3 SuperMini</td><td>2</td><td>¥12–18 / 块</td><td>带 USB-C、体积小、自带 BLE。也可用 ESP32 DevKit v1，代码不变，只改引脚</td></tr>
+  <tr><td class="k">有源蜂鸣器模块（3.3V）</td><td>2</td><td>¥1.5</td><td><strong>一定要“有源”</strong>：给高电平就响，不需要 PWM。无源的需要方波，代码多一段且挑 core 版本</td></tr>
+  <tr><td class="k">LED 3mm + 330Ω</td><td>2 套</td><td>¥0.5</td><td>连接状态指示，调试时非常有用</td></tr>
+  <tr><td class="k">杜邦线 / 面包板</td><td>1 套</td><td>¥8</td><td>先面包板验证，再焊</td></tr>
+  <tr><td class="k">500mAh 锂电 + TP4056</td><td>2 套</td><td>¥10</td><td>演示要能拿着走。TP4056 带保护板</td></tr>
+  <tr><td class="k">外壳</td><td>2</td><td>¥5</td><td>3D 打印，见第十三节；没有打印机先用扎带固定在卡套里</td></tr>
+</table>
+
+<p class="note">合计约 ¥60–80。多买一块 C3 做备件，烧录时锁死或烧坏的情况并不罕见。</p>
+
+<h2>四、接线</h2>
+
+<h3>4.1 引脚分配</h3>
+<table>
+  <tr><th style="width:22%">ESP32-C3 引脚</th><th style="width:26%">接到</th><th>说明</th></tr>
+  <tr><td class="k">3V3</td><td>蜂鸣器模块 VCC</td><td>模块若标 5V，仍可试 3V3；响了但声音小就换 5V 供电（C3 的 5V 脚来自 USB）</td></tr>
+  <tr><td class="k">GND</td><td>蜂鸣器 GND、LED 阴极</td><td>必须共地</td></tr>
+  <tr><td class="k">GPIO4</td><td>蜂鸣器 I/O</td><td>高电平响。选 4 是因为它不在 strapping 引脚里</td></tr>
+  <tr><td class="k">GPIO5</td><td>330Ω → LED 长脚</td><td>连上就常亮，断开熄灭</td></tr>
+  <tr><td class="k">GPIO9</td><td>板载 BOOT 键</td><td><strong>不要复用</strong>，烧录要用</td></tr>
+  <tr><td class="k">5V</td><td>TP4056 OUT+</td><td>电池供电；USB 与电池不要同时接</td></tr>
+</table>
+
+<p><strong>为什么要避开 GPIO2 / 8 / 9：</strong>这三个是 strapping 引脚，上电瞬间的电平决定启动模式。外接器件把它们拉低，板子会进不了正常启动，表现为“烧录成功但不运行”。C3 SuperMini 的板载 RGB 灯挂在 GPIO8 上，也别拿去驱动蜂鸣器。</p>
+
+<h3>4.2 如果你只有裸蜂鸣器（没有模块）</h3>
+<p>裸的有源蜂鸣器不能直接挂 GPIO：启动电流常超过 20mA，会烧引脚。加一级三极管：</p>
+<table>
+  <tr><th style="width:30%">连接</th><th>说明</th></tr>
+  <tr><td class="k">GPIO4 → 1kΩ → S8050 基极</td><td>限流，防止拉爆 GPIO</td></tr>
+  <tr><td class="k">S8050 发射极 → GND</td><td>共地</td></tr>
+  <tr><td class="k">S8050 集电极 → 蜂鸣器负极</td><td>低边驱动</td></tr>
+  <tr><td class="k">蜂鸣器正极 → 3V3</td><td>—</td></tr>
+  <tr><td class="k">蜂鸣器两端反并 1N4148</td><td>续流，防止关断反峰打穿三极管</td></tr>
+</table>
+
+<h2 class="pb">五、烧录环境</h2>
+
+<table>
+  <tr><th style="width:26%">项</th><th>设置</th></tr>
+  <tr><td class="k">IDE</td><td>Arduino IDE 2.x（不要用 1.8，串口驱动容易出问题）</td></tr>
+  <tr><td class="k">开发板包</td><td>esp32 by Espressif，2.0.17 与 3.x 都能编译本文代码</td></tr>
+  <tr><td class="k">开发板</td><td><code>ESP32C3 Dev Module</code></td></tr>
+  <tr><td class="k">USB CDC On Boot</td><td><strong>Enabled</strong>。不开这一项，串口监视器一片空白，会误判成板子坏了</td></tr>
+  <tr><td class="k">Flash Size</td><td>4MB (32Mb)</td></tr>
+  <tr><td class="k">Partition Scheme</td><td>Default 4MB with spiffs</td></tr>
+  <tr><td class="k">Upload Speed</td><td>921600；不稳定就降到 115200</td></tr>
+</table>
+
+<p><strong>烧录手法：</strong>插上 USB，按住 BOOT 不放，点上传，看到 <code>Connecting...</code> 后松开。C3 SuperMini 的 USB 有时不自动进下载模式，这一步别省。</p>
+
+<h2>六、固件（可直接编译）</h2>
+
+<p>下面这份是完整代码，不含任何私有库。分三段看：身份与状态、协议解析、初始化与主循环。</p>
+
+<h3>6.1 头部、引脚与状态</h3>
+<div class="codecap">文件：GravityRadar.ino（第 1 段）</div>
+<pre>/* ===== Gravity 蓝牙雷达终端 · 固件 v1.0 =====
+ * 板子：ESP32-C3 SuperMini
+ * 环境：Arduino IDE 2.x + esp32 core 2.0.17 / 3.x
+ * 依赖：BLE 库随 core 自带，无需额外安装
+ */
+#include &lt;BLEDevice.h&gt;
+#include &lt;BLEServer.h&gt;
+#include &lt;BLEUtils.h&gt;
+#include &lt;BLE2902.h&gt;
+
+// ---------- 1. 身份与协议（必须与网页端一致）----------
+#define DEVICE_NAME   "Gravity-01"   // 必须以 Gravity 或 GL- 开头
+#define SERVICE_UUID  "0000ffe0-0000-1000-8000-00805f9b34fb"
+#define CHAR_UUID     "0000ffe1-0000-1000-8000-00805f9b34fb"
+
+// ---------- 2. 引脚 ----------
+static const uint8_t PIN_BUZZ = 4;   // 有源蜂鸣器 I/O
+static const uint8_t PIN_LED  = 5;   // 状态灯：连上常亮
+
+// ---------- 3. 自主模式 ----------
+#define AUTO_MODE   1        // 1 = 同时扫描同伴；0 = 只当受控蜂鸣器
+#define RSSI_NEAR   (-65)    // dBm，越接近 0 越近
+#define PEER_PREFIX "Gravity-"
+
+// ---------- 4. 全局状态 ----------
+BLEServer*         gServer = nullptr;
+BLECharacteristic* gChar   = nullptr;
+volatile bool      gConnected = false;
+bool     gBuzzing  = false;
+uint32_t gBuzzEnd  = 0;
+uint32_t gLastBeep = 0;
+String   gRx;                 // 收包缓冲，按换行切分
+
+void startBuzz(uint32_t ms) {
+  digitalWrite(PIN_BUZZ, HIGH);
+  gBuzzing = true;
+  gBuzzEnd = millis() + ms;
+}
+
+void stopBuzz() {
+  digitalWrite(PIN_BUZZ, LOW);
+  gBuzzing = false;
+}
+
+void notifyLine(const char* s) {
+  if (!gConnected || !gChar) return;
+  gChar-&gt;setValue((uint8_t*)s, strlen(s));
+  gChar-&gt;notify();
+}</pre>
+
+<h3>6.2 协议解析（核心，别改语义）</h3>
+<div class="codecap">文件：GravityRadar.ino（第 2 段）</div>
+<pre>void handleLine(const String&amp; raw) {
+  String line = raw;
+  line.trim();
+  if (!line.length()) return;
+
+  if (line == "PING") { notifyLine("PONG\n"); return; }
+  if (line == "OFF")  { stopBuzz(); notifyLine("OK\n"); return; }
+
+  if (line == "BEEP" || line.startsWith("BEEP:")) {
+    uint32_t ms = 180;                       // 不带参数就是 180ms
+    if (line.length() &gt; 5) {
+      long v = line.substring(5).toInt();
+      if (v &lt; 80 || v &gt; 2000) { notifyLine("ERR:2\n"); return; }
+      ms = (uint32_t)v;
+    }
+    // 800ms 内重复到达（两人同时靠近）只响一次
+    if (millis() - gLastBeep &lt; 800) { notifyLine("OK\n"); return; }
+    gLastBeep = millis();
+    startBuzz(ms);
+    notifyLine("OK\n");
+    return;
+  }
+  notifyLine("ERR:1\n");                     // 未知指令
+}
+
+class ServerCB : public BLEServerCallbacks {
+  void onConnect(BLEServer*) override {
+    gConnected = true;
+    digitalWrite(PIN_LED, HIGH);
+    Serial.println("[BLE] connected");
+  }
+  void onDisconnect(BLEServer* s) override {
+    gConnected = false;
+    digitalWrite(PIN_LED, LOW);
+    stopBuzz();
+    gRx = "";
+    s-&gt;startAdvertising();                   // 关键：断开后必须重新广播
+    Serial.println("[BLE] disconnected, advertising");
+  }
+};
+
+class CmdCB : public BLECharacteristicCallbacks {
+  void onWrite(BLECharacteristic* c) override {
+    std::string v = c-&gt;getValue();
+    for (size_t i = 0; i &lt; v.size(); i++) {
+      char ch = v[i];
+      if (ch == '\n' || ch == '\r') {
+        if (gRx.length()) { handleLine(gRx); gRx = ""; }
+      } else if (gRx.length() &lt; 32) {
+        gRx += ch;                           // 单帧上限 32 字节
+      }
+    }
+  }
+};</pre>
+
+<p><strong>三个容易写错的地方：</strong>① 必须按 <code>\n</code> 切包，不能假设一次写入就是一整帧，手机端可能把 <code>BEEP</code> 拆成两段；② 断开回调里要重新 <code>startAdvertising()</code>，否则第二次连不上；③ 响铃不能用 <code>delay()</code>，那会阻塞 BLE 栈，表现为“响完就掉线”。</p>
+
+<h3>6.3 初始化与主循环</h3>
+<div class="codecap">文件：GravityRadar.ino（第 3 段）</div>
+<pre>#if AUTO_MODE
+BLEScan* gScan     = nullptr;
+uint32_t gLastAuto = 0;
+
+class ScanCB : public BLEAdvertisedDeviceCallbacks {
+  void onResult(BLEAdvertisedDevice dev) override {
+    String name = dev.getName().c_str();
+    if (!name.startsWith(PEER_PREFIX)) return;
+    if (name == DEVICE_NAME) return;             // 自己
+    int rssi = dev.getRSSI();
+    if (rssi &lt; RSSI_NEAR) return;                // 太远
+    if (millis() - gLastAuto &lt; 3000) return;     // 冷却 3 秒
+    gLastAuto = millis();
+    startBuzz(220);
+    Serial.printf("[AUTO] peer=%s rssi=%d\n", name.c_str(), rssi);
+  }
+};
+#endif
+
+void setup() {
+  Serial.begin(115200);
+  delay(200);
+  pinMode(PIN_BUZZ, OUTPUT);
+  pinMode(PIN_LED, OUTPUT);
+  digitalWrite(PIN_BUZZ, LOW);
+  digitalWrite(PIN_LED, LOW);
+
+  BLEDevice::init(DEVICE_NAME);
+  BLEDevice::setMTU(64);
+
+  gServer = BLEDevice::createServer();
+  gServer-&gt;setCallbacks(new ServerCB());
+
+  BLEService* svc = gServer-&gt;createService(SERVICE_UUID);
+  gChar = svc-&gt;createCharacteristic(
+      CHAR_UUID,
+      BLECharacteristic::PROPERTY_WRITE |
+      BLECharacteristic::PROPERTY_WRITE_NR |
+      BLECharacteristic::PROPERTY_NOTIFY |
+      BLECharacteristic::PROPERTY_READ);
+  gChar-&gt;addDescriptor(new BLE2902());   // 没有它 notify 不出去
+  gChar-&gt;setCallbacks(new CmdCB());
+  svc-&gt;start();
+
+  BLEAdvertising* adv = BLEDevice::getAdvertising();
+  adv-&gt;addServiceUUID(SERVICE_UUID);
+  adv-&gt;setScanResponse(true);
+  adv-&gt;setMinPreferred(0x06);
+  adv-&gt;start();
+
+#if AUTO_MODE
+  gScan = BLEDevice::getScan();
+  gScan-&gt;setAdvertisedDeviceCallbacks(new ScanCB(), true);
+  gScan-&gt;setActiveScan(true);
+  gScan-&gt;setInterval(100);
+  gScan-&gt;setWindow(60);      // 60% 占空比；连不上就降到 30
+  gScan-&gt;start(0, false);    // 0 = 持续扫描
+#endif
+
+  Serial.println("[BOOT] " DEVICE_NAME " ready");
+}
+
+void loop() {
+  if (gBuzzing &amp;&amp; (int32_t)(millis() - gBuzzEnd) &gt;= 0) stopBuzz();
+  delay(2);
+}</pre>
+
+<h3>6.4 自主模式的取舍（务必知道）</h3>
+<ul>
+  <li><strong>扫描会抢射频。</strong>边广播、边被连、边扫描三者共存时，连接间隔可能被拉长。实测若出现“连上就掉”，先把 <code>AUTO_MODE</code> 设为 0 验证，再把 <code>setWindow(60)</code> 降到 30。</li>
+  <li><strong>只认名字，不认身份。</strong>设备只能看到对方的广播名，不知道对方是谁。要知道“是谁”，必须把 MAC 或名字上报后端，由后端映射到用户。这一步是可选的，不做也能演示。</li>
+  <li><strong>RSSI 波动很大。</strong>人体遮挡、握持姿势、天线朝向都会让读数跳 10dBm 以上。所以阈值不要卡太紧，配合 3 秒冷却，宁可漏一次也别一直响。</li>
+</ul>
+
+<h2 class="pb">七、协议契约（逐字对齐，不要自行发挥）</h2>
+
+<table>
+  <tr><th style="width:14%">方向</th><th style="width:20%">帧</th><th style="width:26%">含义</th><th>设备应答</th></tr>
+  <tr><td class="k">网页 → 设备</td><td><code>PING\n</code></td><td>心跳，确认链路还活着</td><td><code>PONG\n</code></td></tr>
+  <tr><td class="k">网页 → 设备</td><td><code>BEEP\n</code></td><td>短鸣 180ms</td><td><code>OK\n</code></td></tr>
+  <tr><td class="k">网页 → 设备</td><td><code>BEEP:600\n</code></td><td>指定时长，80–2000ms</td><td><code>OK\n</code>；越界 <code>ERR:2\n</code></td></tr>
+  <tr><td class="k">网页 → 设备</td><td><code>OFF\n</code></td><td>立即停</td><td><code>OK\n</code></td></tr>
+  <tr><td class="k">网页 → 设备</td><td>其他任意行</td><td>未知指令</td><td><code>ERR:1\n</code></td></tr>
+</table>
+
+<p><strong>编码与格式：</strong>纯 ASCII，<code>\n</code> 结尾（收到 <code>\r\n</code> 也接受，代码里两个都当分隔符）。单帧不超过 32 字节。数值范围之外的参数一律拒绝，不要“帮它修正”，否则调试时分不清是前端传错还是固件算错。</p>
+
+<p><strong>为什么用文本而不是二进制：</strong>串口监视器里能直接看懂，换 MCU 只要照表实现，不需要同步结构体对齐。代价是每帧多几个字节，对蜂鸣器这种低频指令完全无所谓。</p>
+
+<h2>八、广播与连接参数</h2>
+
+<table>
+  <tr><th style="width:26%">参数</th><th style="width:20%">建议值</th><th>原因</th></tr>
+  <tr><td class="k">广播名</td><td><code>Gravity-01</code> / <code>Gravity-02</code></td><td>网页的过滤器写死了 <code>namePrefix: 'Gravity'</code> 与 <code>'GL-'</code>，名字不对就搜不到</td></tr>
+  <tr><td class="k">广播间隔</td><td>100–300ms</td><td>太快耗电，太慢网页要等</td></tr>
+  <tr><td class="k">连接间隔</td><td>30–50ms</td><td>蜂鸣器对延迟不敏感，没必要压到 7.5ms</td></tr>
+  <tr><td class="k">发射功率</td><td>0dBm 起</td><td>要测得更远再往上加，别一上来拉满</td></tr>
+  <tr><td class="k">配对 / 绑定</td><td><strong>不要启用</strong></td><td>启用后 Web Bluetooth 会多一步系统配对弹窗，演示时很容易卡住</td></tr>
+  <tr><td class="k">MTU</td><td>默认 23 即可</td><td>一帧不到 10 字节，设 64 只是给以后留余量</td></tr>
+</table>
+
+<h2>九、和网页联调（十分钟走通）</h2>
+
+<ol>
+  <li>烧录，打开串口监视器（115200），看到 <code>[BOOT] Gravity-01 ready</code>。</li>
+  <li>手机装 nRF Connect，扫描，确认能看到 <code>Gravity-01</code>，展开后有两个 UUID：<code>FFE0</code> 与 <code>FFE1</code>。</li>
+  <li>在 nRF Connect 里连上，往 <code>FFE1</code> 写 <code>BEEP</code>（UTF-8，带换行），应听到一声短鸣；写 <code>PING</code>，应收到 <code>PONG</code>。<strong>这一步过了，硬件就算完成。</strong></li>
+  <li>电脑或 Android 打开线上页面，登录，进「偏好开关」，打开蓝牙那一项。</li>
+  <li>点“连接实体雷达”，浏览器弹出设备选择框，选中 <code>Gravity-01</code>。</li>
+  <li>页面显示“已连接”，点“测试蜂鸣”，设备响。</li>
+  <li>拔掉设备电源，页面应在 1 秒内变成“已断开”，不是一直转圈。</li>
+  <li>再上电，重新点连接能连上（验证断开后重新广播的逻辑）。</li>
+</ol>
+
+<p class="note">网页端连接逻辑在 <code>src/interest/bluetooth.js</code>，服务与特征 UUID 写在文件顶部的 <code>BT_PROTOCOL</code> 里。如果固件改了 UUID，这里必须同步改，否则报 <code>NotFoundError</code>。</p>
+
+<h2>十、和后端的边界</h2>
+
+<p>如果你走 B 路线（设备联网），只需要向后端发一条瘦消息，不要传用户身份，也不要传 JSON 之外的东西：</p>
+
+<table>
+  <tr><th style="width:18%">项</th><th>约定</th></tr>
+  <tr><td class="k">传输</td><td>MQTT over TLS，topic <code>gravity/presence/{deviceId}</code>；或用 WebSocket 直连</td></tr>
+  <tr><td class="k">负载</td><td><code>{ "device_id": "GL-01", "rssi": -63, "peer_hint": "Gravity-02", "at": 1762..., "fw": "1.0" }</code></td></tr>
+  <tr><td class="k">频率</td><td>≤ 1 条 / 3 秒；变化小于 5dBm 不发</td></tr>
+  <tr><td class="k">设备身份</td><td>只用于区分机器，<strong>不要写死用户 id</strong>。绑定关系由用户在网页里完成，存在后端</td></tr>
+  <tr><td class="k">离线缓存</td><td>断网时最多缓存 20 条，重连后按时间顺序补发，超过就丢最早的</td></tr>
+</table>
+
+<p><strong>三条硬边界：</strong>设备不解析用户信息、不判断匹配度、不存聊天或标签。这三件事一旦下沉到固件，后端改规则就要重新烧录，分工就乱了。</p>
+
+<h2>十一、验收清单（逐条打勾）</h2>
+
+<table>
+  <tr><th style="width:8%">#</th><th style="width:44%">项目</th><th>通过标准</th></tr>
+  <tr><td class="k">1</td><td>上电启动</td><td>串口 2 秒内打印 <code>[BOOT] ... ready</code>，LED 不亮</td></tr>
+  <tr><td class="k">2</td><td>广播可见</td><td>nRF Connect 能扫到，名字正确，RSSI 在 -40 ~ -70 之间</td></tr>
+  <tr><td class="k">3</td><td>服务完整</td><td>能看到 <code>FFE0</code>，其下有 <code>FFE1</code>，属性含 Write 与 Notify</td></tr>
+  <tr><td class="k">4</td><td>PING</td><td>写 <code>PING</code> 收到 <code>PONG</code></td></tr>
+  <tr><td class="k">5</td><td>BEEP</td><td>写 <code>BEEP</code> 响约 180ms</td></tr>
+  <tr><td class="k">6</td><td>BEEP 带参</td><td><code>BEEP:600</code> 明显更长；<code>BEEP:50</code> 返回 <code>ERR:2</code> 且不响</td></tr>
+  <tr><td class="k">7</td><td>OFF</td><td>长鸣中写 <code>OFF</code> 立即停</td></tr>
+  <tr><td class="k">8</td><td>限流</td><td>1 秒内连发 5 次 <code>BEEP</code>，只响 1 次</td></tr>
+  <tr><td class="k">9</td><td>重连</td><td>断开后 3 秒内能再次被搜到并连上</td></tr>
+  <tr><td class="k">10</td><td>网页全链路</td><td>网页连接 → 测试蜂鸣 → 听到响 → 拔电变“已断开”</td></tr>
+  <tr><td class="k">11</td><td>双机互测</td><td>两台相距 1m 内，各自响一次；拉开 5m 不响</td></tr>
+  <tr><td class="k">12</td><td>续航</td><td>500mAh 电池，广播 + 每 10 秒响一次，连续工作 ≥ 8 小时</td></tr>
+</table>
+
+<h2>十二、故障排查</h2>
+
+<table>
+  <tr><th style="width:26%">现象</th><th style="width:34%">最可能的原因</th><th>处理</th></tr>
+  <tr><td class="k">网页搜不到设备</td><td>名字不以 <code>Gravity</code> 开头；或页面不是 https</td><td>改 <code>DEVICE_NAME</code>；确认地址栏是 https 或 localhost</td></tr>
+  <tr><td class="k">nRF 能连，网页连不上</td><td>UUID 写错；或被 nRF 占着连接</td><td>核对 <code>BT_PROTOCOL</code>；先断开 nRF</td></tr>
+  <tr><td class="k">连上但发指令没反应</td><td>特征只有 Write 没有 Write Without Response，或前端写到了错误的特征</td><td>属性里同时加 <code>WRITE</code> 与 <code>WRITE_NR</code></td></tr>
+  <tr><td class="k">能响但网页收不到 OK</td><td>没加 <code>BLE2902</code> 描述符</td><td><code>gChar-&gt;addDescriptor(new BLE2902())</code></td></tr>
+  <tr><td class="k">响一下就没声，之后都不响</td><td>用了 <code>delay()</code> 阻塞 BLE 栈导致断连</td><td>改成主循环里按 <code>millis()</code> 关断</td></tr>
+  <tr><td class="k">一直响不停</td><td>蜂鸣器模块是低电平触发</td><td>把 <code>startBuzz</code> 里的 <code>HIGH</code> / <code>LOW</code> 对调，或换模块</td></tr>
+  <tr><td class="k">串口全是乱码</td><td>波特率不对，或 USB CDC 没开</td><td>115200；勾选 USB CDC On Boot</td></tr>
+  <tr><td class="k">烧录成功但不运行</td><td>外接器件拉低了 strapping 引脚（GPIO2/8/9）</td><td>换到 GPIO4 / 5，拔掉外设再上电试</td></tr>
+  <tr><td class="k">第二次连不上</td><td>断开回调里没重新广播</td><td><code>s-&gt;startAdvertising()</code></td></tr>
+  <tr><td class="k">iPhone 打不开</td><td>iOS Safari 不支持 Web Bluetooth</td><td>换 Android Chrome，无解，不要在这上面耗时间</td></tr>
+</table>
+
+<h2>十三、外壳与供电</h2>
+
+<ul>
+  <li><strong>开孔：</strong>蜂鸣器要留出声孔（直径 ≥ 3mm，3–5 个），否则声音闷在壳里，1 米外听不见。</li>
+  <li><strong>天线：</strong>C3 的板载天线在板子一端，外壳那一侧不要贴金属、不要包锡纸，否则 RSSI 直接掉 10dBm。</li>
+  <li><strong>供电：</strong>TP4056 输出接 C3 的 5V 脚，不要接 3V3（3V3 是稳压输出，反灌会烧）。</li>
+  <li><strong>续航估算：</strong>广播 + 空闲约 25–40mA，500mAh 大概 12 小时；开启自主扫描会翻倍，约 6 小时。演示前一夜充满即可。</li>
+  <li><strong>开关：</strong>加一个拨动开关串在电池正极，别靠拔线——反复插拔容易扯断焊盘。</li>
+</ul>
+
+<h2>十四、下一步（按顺序做）</h2>
+
+<table>
+  <tr><th style="width:14%">阶段</th><th style="width:34%">做什么</th><th>完成标志</th></tr>
+  <tr><td class="k">第 1 天</td><td>面包板 + 受控模式（<code>AUTO_MODE 0</code>）</td><td>nRF Connect 能写 <code>BEEP</code> 并听到响</td></tr>
+  <tr><td class="k">第 2 天</td><td>接网页，跑通第九节八步</td><td>线上页面点按钮能响</td></tr>
+  <tr><td class="k">第 3 天</td><td>打开自主模式，两台互测</td><td>1 米内双边响，5 米不响</td></tr>
+  <tr><td class="k">第 4 天</td><td>RSSI 标定</td><td>填完下表，把阈值写回固件</td></tr>
+  <tr><td class="k">第 5 天</td><td>焊板、装壳、装电池</td><td>脱机可演示，续航 ≥ 8 小时</td></tr>
+</table>
+
+<h4>RSSI 标定记录表（实测后填写，阈值以此为准）</h4>
+<table>
+  <tr><th style="width:22%">距离</th><th style="width:26%">实测 RSSI（正面）</th><th style="width:26%">实测 RSSI（人体遮挡）</th><th>备注</th></tr>
+  <tr><td class="k">0.3 m</td><td>　</td><td>　</td><td>贴在一起</td></tr>
+  <tr><td class="k">1 m</td><td>　</td><td>　</td><td>演示常用距离</td></tr>
+  <tr><td class="k">3 m</td><td>　</td><td>　</td><td>教室座位间隔</td></tr>
+  <tr><td class="k">5 m</td><td>　</td><td>　</td><td>应判定为“不靠近”</td></tr>
+  <tr><td class="k">10 m</td><td>　</td><td>　</td><td>隔一排桌子的极限</td></tr>
+</table>
+
+<p class="muted">附：网页端相关文件——<code>src/interest/bluetooth.js</code>（连接与指令）、<code>src/interest/Preferences.jsx</code>（蓝牙开关与连接入口）、<code>src/interest/NearAlert.jsx</code>（靠近提醒卡片）。固件改协议时，这三处要一起看。</p>
+
+</body>
+</html>

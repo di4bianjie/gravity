@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Gravity 硬件交接需求</title>
+<style>
+  @page { size: A4; margin: 2.0cm 2.0cm 2.2cm 2.0cm; }
+  body {
+    margin: 0;
+    color: #2B241D;
+    background: #FFFFFF;
+    font-family: "SimSun", "宋体", serif;
+    font-size: 10.5pt;
+    line-height: 1.72;
+  }
+  p { margin: 0 0 6pt 0; text-align: justify; }
+  h1, h2, h3, h4 { font-family: "Microsoft YaHei", "微软雅黑", sans-serif; color: #1E1811; }
+  h2 {
+    margin: 18pt 0 8pt 0;
+    padding: 0 0 0 9pt;
+    border-left: 4pt solid #C08A3E;
+    font-size: 15pt;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  h3 {
+    margin: 12pt 0 5pt 0;
+    font-size: 11.5pt;
+    font-weight: 700;
+    color: #6B4A1F;
+  }
+  h4 { margin: 9pt 0 4pt 0; font-size: 10.5pt; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt 0; }
+  th {
+    padding: 5pt 6pt;
+    border: 0.6pt solid #D9CBB4;
+    background: #F3EADC;
+    color: #4A3A28;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    text-align: left;
+  }
+  td {
+    padding: 5pt 6pt;
+    border: 0.6pt solid #D9CBB4;
+    font-size: 9.5pt;
+    line-height: 1.62;
+    vertical-align: top;
+  }
+  td.k { background: #FBF8F2; font-weight: 700; white-space: nowrap; }
+  td.ok { color: #2F6B3A; }
+  td.no { color: #9A3B2E; }
+  code {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 9pt;
+    color: #7A4A12;
+    background: #F7F0E4;
+  }
+  pre {
+    margin: 0;
+    padding: 6pt 8pt;
+    border: 0.6pt solid #E2D6C2;
+    background: #FCF9F3;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 7.8pt;
+    line-height: 1.38;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+  .cover-cell {
+    padding: 34pt 26pt 30pt 26pt;
+    background: #211A13;
+    color: #FFFFFF;
+  }
+  .cover-kicker {
+    margin: 0 0 18pt 0;
+    color: #D8A85E;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 9pt;
+    letter-spacing: 2pt;
+  }
+  .cover-title {
+    margin: 0 0 10pt 0;
+    color: #FFFFFF;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 30pt;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .cover-sub {
+    margin: 0;
+    color: #C9B99F;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 11pt;
+  }
+  .lead {
+    margin: 14pt 0 4pt 0;
+    padding: 10pt 12pt;
+    border-left: 3pt solid #C08A3E;
+    background: #FBF6EC;
+    font-size: 10pt;
+    line-height: 1.75;
+  }
+  .warn {
+    margin: 6pt 0 10pt 0;
+    padding: 8pt 10pt;
+    border-left: 3pt solid #B23B2E;
+    background: #FBEEEB;
+    font-size: 9.5pt;
+    line-height: 1.7;
+  }
+  .muted { color: #7B6A55; font-size: 9pt; }
+  ul, ol { margin: 2pt 0 8pt 0; padding-left: 18pt; }
+  li { margin-bottom: 3pt; font-size: 10pt; line-height: 1.7; }
+  .pb { page-break-before: always; }
+  .note { font-size: 9pt; color: #6E5C46; }
+  .codecap { margin: 8pt 0 2pt 0; font-size: 9pt; color: #6B4A1F; font-family: "Microsoft YaHei", "微软雅黑", sans-serif; }
+</style>
+</head>
+<body>
+
+<table>
+  <tr>
+    <td class="cover-cell">
+      <p class="cover-kicker">GRAVITY · 学术引力实验室</p>
+      <p class="cover-title">硬件交接需求</p>
+      <p class="cover-sub">v1.0 · BLE 广播链路、LED 闪烁反馈与双板联调</p>
+    </td>
+  </tr>
+</table>
+
+<p class="lead">
+  这份文档写给硬件 A 组。链路本身是通的：B 板广播、A 板扫描、上报后端、拿回匹配结果，源码都在。
+  缺的是最后一步——<strong>把后端返回的 <code>led=on</code> 变成一颗真的会闪的灯</strong>，
+  以及证明它真的闪了。文档按「现状核对 → 差异 → 待办 → 验收」组织，每一条都能直接开工。
+</p>
+
+<table>
+  <tr><td class="k">文档版本</td><td>v1.0</td><td class="k">编写日期</td><td>2026-11-11</td></tr>
+  <tr><td class="k">核对对象</td><td><code>Gravity_A硬件_集成提交包</code>（57 项，2026-11-11）</td><td class="k">对接方</td><td>前端 C · 后端 B</td></tr>
+  <tr><td class="k">当前形态</td><td>源码完整、构建通过、实物未验证</td><td class="k">本轮目标</td><td>LED 真实反馈 + 双板端到端证据</td></tr>
+</table>
+
+<h2>零、先定三件事，避免再讨论</h2>
+
+<p>产品口径已经定稿，下面三条不再是可选项。文档后面的所有要求都建立在它们之上。</p>
+
+<table>
+  <tr><th style="width:22%">已定</th><th>说明</th></tr>
+  <tr>
+    <td class="k">不做蜂鸣器</td>
+    <td>雷达反馈不用声音。之前前端按「网页发 <code>BEEP</code>、设备响」设计过一版，那个方案整体作废，A 组不需要实现任何音频。</td>
+  </tr>
+  <tr>
+    <td class="k">不做 GATT</td>
+    <td>网页不会通过 Web Bluetooth 连设备，也不需要 <code>FFE0/FFE1</code> 服务、不需要可写特征、不需要设备名被网页搜到。A 组不用为网页开放任何连接能力。</td>
+  </tr>
+  <tr>
+    <td class="k">反馈 = LED 闪烁 + 网页提醒</td>
+    <td>A 板按后端返回的 <code>feedback.led</code> 与 <code>ttl_seconds</code> 点灯；网页自己轮询 <code>/api/v1/radar</code> 弹提醒。两条链路并行，互不依赖。</td>
+  </tr>
+</table>
+
+<p>换句话说：<strong>设备侧只负责「有人匹配了 → 灯闪一会儿」，网页侧只负责「有人匹配了 → 弹一张卡」。</strong>中间的判定完全在后端，两边都不需要知道对方存在。</p>
+
+<h2>一、你们交付了什么（我方核对结果）</h2>
+
+<h3>1.1 两块板的分工</h3>
+
+<table>
+  <tr><th style="width:12%">板</th><th style="width:16%">角色</th><th style="width:40%">实际做什么</th><th>源码位置</th></tr>
+  <tr>
+    <td class="k">A 板</td>
+    <td>Host（ESP32-S3）</td>
+    <td>BLE 被动扫描，从 manufacturer data 解出 16 字节 Token 与 RSSI，组事件经 WiFi 上报后端，读回匹配结果</td>
+    <td><code>01_主机程序/src/MainStateMachine.cpp</code></td>
+  </tr>
+  <tr>
+    <td class="k">B 板</td>
+    <td>Beacon</td>
+    <td>串口 <code>SET</code> 装载临时 Token 后，以非连接广播持续发出 26 字节数据，到期自停</td>
+    <td><code>02_信标程序/src/BleBeacon.cpp</code></td>
+  </tr>
+</table>
+
+<p>两板之间是<strong>单向广播</strong>，不配对、不连接；A 板与后端在同一可达网络。这个结构我方认可，不需要改。</p>
+
+<h3>1.2 已通过 / 未通过，照你们自己的清单列</h3>
+
+<table>
+  <tr><th style="width:50%">已交付且我方核对无异议</th><th>你们自述未完成、我方也无法替代验证</th></tr>
+  <tr>
+    <td class="ok">
+      · A/B 两套 PlatformIO 工程与锁定的板型、框架版本<br>
+      · 广播编码/解码两端字节顺序一致（<code>FF FF</code> / <code>47 52</code> / <code>01</code> / 16 字节 Token）<br>
+      · 事件批上报、重试预算、断连 halted 的状态机<br>
+      · 后端 8 个内存用例通过、49 + 45 项离线断言通过<br>
+      · <code>kHealthCheckOnly = false</code>，正常业务入口已恢复
+    </td>
+    <td class="no">
+      · A/B 真实 BLE 广播与接收全链路未测<br>
+      · B 板未烧录、未抓包，丝印与容量未核<br>
+      · <strong>LED GPIO 控制代码未实现</strong>（串口横幅自述 <code>feedback=SERIAL_ONLY</code>）<br>
+      · LED 亮/灭实物照片缺失，串口截图缺失<br>
+      · 正式 Company ID 未定（现为测试值 <code>0xFFFF</code>）
+    </td>
+  </tr>
+</table>
+
+<div class="warn">
+  <strong>需要说清的一点：</strong>你们交付记录里的那次人工注入（<code>INJECT</code> → <code>UPLOAD_OK accepted=1 match_count=1 led=on</code>）
+  证明了「上报 → 后端 → 反馈」这段是通的，这段我方认可。但它不经过 BLE，
+  不能作为「双板联通」的证据。本轮的验收必须有真实的广播与真实的扫描。
+</div>
+
+<h2 class="pb">二、四条硬差异</h2>
+
+<table>
+  <tr><th style="width:16%">项</th><th style="width:26%">你们现在</th><th style="width:30%">我们需要</th><th>影响</th></tr>
+  <tr>
+    <td class="k">反馈方式</td>
+    <td><code>feedback_.led</code> 只是一个 bool，仅在串口打印 <code>led=on</code></td>
+    <td>真实驱动一颗 LED：有匹配就闪，TTL 到期就灭</td>
+    <td>不补这条，硬件在答辩现场等于没有输出，只剩串口日志</td>
+  </tr>
+  <tr>
+    <td class="k">可发现性</td>
+    <td><code>BLEDevice::init("")</code>，没有广播名</td>
+    <td>建议加一个可读名字（如 <code>Gravity-B-01</code>）</td>
+    <td>不影响业务，但现场用 nRF Connect 排障时一屏都是无名设备，定位慢一倍</td>
+  </tr>
+  <tr>
+    <td class="k">凭据链</td>
+    <td>在 <code>include/secrets.h</code> 手填 WiFi、后端地址、<code>device_token</code></td>
+    <td>保留手填，但需要一份可复现的取号步骤（谁在网页上建 host、token 从哪来）</td>
+    <td>换人接手时不知道 token 怎么签发，联调会卡在 <code>DEVICE_TOKEN_REQUIRED</code></td>
+  </tr>
+  <tr>
+    <td class="k">Company ID</td>
+    <td><code>0xFFFF</code>（测试值）</td>
+    <td>确定正式值，两端同改同编译</td>
+    <td>不定也能跑，但答辩被问「这是不是标准 ID」时没有答案</td>
+  </tr>
+</table>
+
+<h2>三、P0：不做就联调不了</h2>
+
+<h3>3.1 LED：从串口字段到真实点灯</h3>
+
+<p>这是本轮唯一必须写代码的部分。你们的状态机已经算好了「该不该亮」和「该亮多久」，
+缺的只是把这个状态映射到 GPIO。</p>
+
+<h4>（1）先定引脚与电平</h4>
+<p>请与接线同学确认后，把三个常量写死在 <code>MainStateMachine.h</code> 或一个独立的 <code>LedFeedback.h</code> 里：</p>
+<ul>
+  <li><strong>引脚</strong>：选一个没被占用的普通 GPIO。避开 strapping 引脚（GPIO0/3/45/46 一类）与 USB、PSRAM 占用的脚；</li>
+  <li><strong>极性</strong>：模块高电平点亮还是低电平点亮，必须显式写成一个 bool，不要靠试；</li>
+  <li><strong>串阻</strong>：普通 LED 串 330Ω–1kΩ，不要直接挂 GPIO；</li>
+  <li><strong>不要用板载 RGB 灯</strong>（WS2812 一类）：它需要 RMT 外设驱动，为了一个状态指示灯不值得，而且出问题时很难判断是代码没跑还是灯坏了。</li>
+</ul>
+
+<h4>（2）闪烁语义（三态，必须能肉眼区分）</h4>
+
+<table>
+  <tr><th style="width:16%">状态</th><th style="width:22%">触发条件</th><th style="width:26%">灯的表现</th><th>说明</th></tr>
+  <tr>
+    <td class="k">待机</td>
+    <td>没有匹配结果</td>
+    <td>灭</td>
+    <td>常态。不要用「常亮表示在线」，那会和匹配态混淆</td>
+  </tr>
+  <tr>
+    <td class="k">有匹配</td>
+    <td><code>feedback.led == "on"</code> 且 <code>match_count &gt; 0</code></td>
+    <td><strong>2 Hz 快闪</strong>（亮 250ms / 灭 250ms）</td>
+    <td>持续时长以 <code>ttl_seconds</code> 为准，后端说多久就多久</td>
+  </tr>
+  <tr>
+    <td class="k">故障</td>
+    <td><code>UPLOAD_HALTED</code> 或 401 类不可恢复错误</td>
+    <td><strong>1 Hz 慢闪</strong>（亮 500ms / 灭 500ms）</td>
+    <td>与匹配态区分开，现场一眼能看出「不是没人，是传不上去」</td>
+  </tr>
+</table>
+
+<p>只有一颗灯也能表达三种状态，靠频率区分即可。如果你们有第二颗灯，可以把故障态挪过去，主灯只表达匹配。</p>
+
+<h4>（3）实现方式：不要自己再存一份 TTL</h4>
+<p><code>FeedbackController</code> 里已经有 <code>confirmed</code>、<code>led</code>、<code>matchCount</code> 和内部到期时间，
+且 <code>tick()</code> 顶部已经调用了 <code>feedback_.expire(millis())</code>。所以 LED 只管读状态、翻转电平，
+<strong>不要再写一个 <code>ledUntil_</code></strong>——两个计时器一定会不同步。</p>
+
+<div class="codecap">建议实现（约 20 行，可直接放进 MainStateMachine.cpp）</div>
+<pre>// ---------- 配置：与接线同学确认后写死 ----------
+static const int  PIN_LED         = 38;    // 以实际接线为准
+static const bool LED_ACTIVE_HIGH = true;  // 高电平点亮
+static const int  LED_ON  = LED_ACTIVE_HIGH ? HIGH : LOW;
+static const int  LED_OFF = LED_ACTIVE_HIGH ? LOW  : HIGH;
+
+// ---------- 每帧调用，不阻塞 ----------
+void MainStateMachine::updateLed(uint32_t now) {
+  const bool matched = feedback_.confirmed &amp;&amp; feedback_.led
+                       &amp;&amp; feedback_.matchCount &gt; 0;
+
+  if (halted_) {                    // 故障：1 Hz 慢闪
+    digitalWrite(PIN_LED, ((now / 500) % 2) ? LED_OFF : LED_ON);
+  } else if (matched) {             // 有匹配：2 Hz 快闪
+    digitalWrite(PIN_LED, ((now / 250) % 2) ? LED_OFF : LED_ON);
+  } else {                          // 待机：灭
+    digitalWrite(PIN_LED, LED_OFF);
+  }
+}
+
+// ---------- tick() 末尾加一行 ----------
+// updateLed(millis());
+
+// ---------- begin() 里初始化 ----------
+// pinMode(PIN_LED, OUTPUT);
+// digitalWrite(PIN_LED, LED_OFF);</pre>
+
+<p class="note">如果 <code>digitalWrite</code> 每 5ms 调一次觉得浪费，可以缓存上一次的电平，只在变化时写；但先跑通再优化，这个开销对 ESP32-S3 可以忽略。</p>
+
+<h4>（4）三个不要</h4>
+<ul>
+  <li><strong>不要在收到反馈后 <code>delay(ttl_seconds * 1000)</code></strong>。那会卡住扫描窗口与 HTTP 循环，表现成「灯亮了一下，然后整块板没反应」。</li>
+  <li><strong>不要用本地时间重算时长</strong>。设备 <code>millis()</code> 与后端 <code>time.time()</code> 不同源，网页提醒用的是服务端 TTL，两边必须同一个数。</li>
+  <li><strong>不要在 <code>clearFeedback()</code> 里忘了关灯</strong>。你们现有的 <code>clearFeedback()</code> 会清状态并打印，LED 也必须在这里回到灭——否则断网后灯会一直亮着。</li>
+</ul>
+
+<h3>3.2 双板端到端联调与证据</h3>
+
+<p>不接受「我这边跑通了」的口头结论。本轮验收看五份材料，缺一份就不算通过：</p>
+
+<table>
+  <tr><th style="width:8%">#</th><th style="width:26%">材料</th><th>必须包含的内容</th></tr>
+  <tr><td class="k">1</td><td>A 板串口日志</td><td><code>GRAVITY_HOST v1</code>（不能是 <code>health_check_only=1</code>）、<code>BLE_ROUND unique≥1</code>、<code>UPLOAD_OK accepted=1 match_count≥1</code>、<code>FEEDBACK confirmed=true led=on</code></td></tr>
+  <tr><td class="k">2</td><td>B 板串口日志</td><td><code>BEACON_SET</code> 与剩余时间；到期时 <code>BEACON_EXPIRED</code></td></tr>
+  <tr><td class="k">3</td><td>抓包截图</td><td>手机 nRF Connect 或同类工具，能看到 26 字节原始数据，标出 <code>FF FF 47 52 01</code> 与 Token 段</td></tr>
+  <tr><td class="k">4</td><td>LED 亮</td><td><strong>实物照片</strong>：灯在闪、板子与桌面同框，能看出是哪块板</td></tr>
+  <tr><td class="k">5</td><td>LED 灭</td><td>同一机位，TTL 到期后的照片</td></tr>
+</table>
+
+<p>另外请在日志里保留一行时间戳（或录一段 10 秒视频），用来核对「灯亮的持续时间」与后端返回的 <code>ttl_seconds</code> 是否一致。这是验收第 5 条的依据。</p>
+
+<h3>3.3 正式 Company ID</h3>
+
+<p><code>0xFFFF</code> 是蓝牙规范里保留的测试值，任何厂家的设备都可能用它，理论上会互相干扰。
+本轮不要求改用真实注册的 ID（申请周期长），但需要：</p>
+<ul>
+  <li>组长拍一个四字节内的固定值（例如从项目缩写派生），写进两端的 <code>GravityCore</code>；</li>
+  <li>两端同时改、同时重新编译、同时烧录，只改一端会直接导致 <code>unique=0</code>；</li>
+  <li>把这个值记进交接文档，后端不需要知道，但换人时必须能查到。</li>
+</ul>
+
+<h2 class="pb">四、P1：影响演示质量</h2>
+
+<h3>4.1 TTL 末段的抖动</h3>
+<p>你们自己的日志里，65–67 秒出现频繁空批次查询，串口 <code>led</code> 字段 on/off 交替。
+原因是 <code>feedback_.expiresWithin(millis(), 2500)</code> 一旦成立就 <code>clearFeedback()</code>，
+而下一轮 <code>query_</code> 又把同样的结果拉回来。</p>
+<p><strong>要求：</strong>在 <code>expiresWithin</code> 分支加一个最小刷新间隔（≥1000ms），
+或把 margin 从 2500 降到 1000 并只在跨过阈值时触发一次。现象消失即可，不必重构。</p>
+
+<h3>4.2 上报节奏与网页对齐</h3>
+<p>现状：扫描一轮 2 秒，没有新事件时每 10 秒 refresh 一次。网页是 2 秒轮询。
+于是会出现「网页已经弹出提醒，灯要等 10 秒才亮」的割裂感。</p>
+<p><strong>要求：</strong>把空闲 refresh 从 10 秒降到 3–5 秒。代价是每小时多几百次请求，局域网内可忽略。</p>
+
+<h3>4.3 RSSI 标定</h3>
+<p>你们允许 <code>-127..0</code>，但没有实测数据，后端的匹配并不看 RSSI，
+可网页要显示信号强度，现场也需要一个「多近才算近」的说法。请补一张表：</p>
+
+<table>
+  <tr><th style="width:22%">距离</th><th style="width:26%">正面 RSSI</th><th style="width:26%">人体遮挡</th><th>备注</th></tr>
+  <tr><td class="k">0.3 m</td><td>　</td><td>　</td><td>贴在一起</td></tr>
+  <tr><td class="k">1 m</td><td>　</td><td>　</td><td>演示常用</td></tr>
+  <tr><td class="k">3 m</td><td>　</td><td>　</td><td>教室座位</td></tr>
+  <tr><td class="k">5 m</td><td>　</td><td>　</td><td>应判为「不靠近」</td></tr>
+  <tr><td class="k">10 m</td><td>　</td><td>　</td><td>隔一排桌子</td></tr>
+</table>
+
+<h3>4.4 广播名</h3>
+<p>加一个 <code>Gravity-B-01</code> 这样的名字，只为排障方便（nRF Connect 里能直接认出）。
+它仍然是<strong>非连接广播</strong>，不改变任何协议行为，也不代表网页能连它。</p>
+
+<h2>五、P2：有余力再做</h2>
+<ul>
+  <li>外壳开孔与天线净空（天线那一侧不要贴金属，会掉 10dBm）；</li>
+  <li>电池续航实测：广播 + 每 10 秒上报，500mAh 能撑多久；</li>
+  <li>B 板丝印与 Flash/PSRAM 容量核验（你们自己也标了「未实物核验」）；</li>
+  <li>串口截图补全，替换现在的文字记录。</li>
+</ul>
+
+<h2>六、网页提醒不归你们</h2>
+
+<p>这一节是为了避免误会。真实的链路是：</p>
+
+<table>
+  <tr><th style="width:12%">步骤</th><th style="width:26%">发生什么</th><th>谁负责</th></tr>
+  <tr><td class="k">1</td><td>B 板广播带 Token 的 26 字节</td><td>硬件</td></tr>
+  <tr><td class="k">2</td><td>A 板扫描、解出 Token 与 RSSI、组事件</td><td>硬件</td></tr>
+  <tr><td class="k">3</td><td>A 板 POST <code>/api/v1/device/events</code></td><td>硬件</td></tr>
+  <tr><td class="k">4</td><td>算 Jaccard 相似度、决定有没有匹配</td><td>后端</td></tr>
+  <tr><td class="k">5</td><td>返回 <code>feedback.led</code> 与 <code>ttl_seconds</code></td><td>后端</td></tr>
+  <tr><td class="k">6</td><td>按 TTL 点灯</td><td>硬件</td></tr>
+  <tr><td class="k">7</td><td>网页轮询 <code>/api/v1/radar</code>，弹出提醒卡</td><td>前端</td></tr>
+</table>
+
+<p>第 4 步和第 7 步都不经过设备。<strong>A 组不需要为网页做任何事</strong>——不用开放 GATT、不用加服务、
+不用让网页能搜到设备，也不用把匹配结果主动推给网页。如果之后有人提「让网页连一下硬件」，
+请把这张表给对方看。</p>
+
+<h2>七、验收标准</h2>
+
+<table>
+  <tr><th style="width:6%">#</th><th style="width:38%">场景</th><th>判定条件</th></tr>
+  <tr><td class="k">1</td><td>A 板冷启动</td><td>10 秒内串口出现 <code>GRAVITY_HOST v1</code>，且不出现 <code>health_check_only=1</code></td></tr>
+  <tr><td class="k">2</td><td>B 板装载 Token</td><td><code>SET</code> 后 3 秒内，手机能抓到 26 字节广播，<code>FF FF 47 52 01</code> 位置正确</td></tr>
+  <tr><td class="k">3</td><td>A 板一轮扫描</td><td><code>BLE_ROUND unique ≥ 1</code>；<code>unique=0</code> 视为未通过</td></tr>
+  <tr><td class="k">4</td><td>上报与匹配</td><td>后端返回 <code>accepted=1</code>、<code>match_count ≥ 1</code>，串口出现 <code>FEEDBACK ... led=on</code></td></tr>
+  <tr><td class="k">5</td><td><strong>实物灯亮</strong></td><td>LED 肉眼可辨地闪烁；持续时间与后端 <code>ttl_seconds</code> 误差 ≤ 2 秒</td></tr>
+  <tr><td class="k">6</td><td>TTL 到期</td><td>灯在 2 秒内熄灭，串口出现 <code>led=off</code></td></tr>
+  <tr><td class="k">7</td><td>断网</td><td>拔掉后端网线：灯灭，串口 <code>UPLOAD_ERROR</code>，无看门狗重启</td></tr>
+  <tr><td class="k">8</td><td>对方离场</td><td>断开 B 板电源：A 板下一轮 <code>unique=0</code>，灯保持灭</td></tr>
+  <tr><td class="k">9</td><td>稳定性</td><td>连续 10 分钟，无重启、无 <code>UPLOAD_HALTED</code>、无 on/off 抖动</td></tr>
+  <tr><td class="k">10</td><td>证据完整</td><td>3.2 节的五份材料齐全，且 LED 两张是实物照片而非串口文字</td></tr>
+</table>
+
+<h2>八、联调排期</h2>
+
+<table>
+  <tr><th style="width:16%">时间</th><th style="width:34%">做什么</th><th>完成标志</th></tr>
+  <tr><td class="k">Day 1 上午</td><td>接 LED、写 <code>updateLed</code>、定引脚与极性</td><td>烧录后灯按 2Hz 闪（先用 <code>INJECT</code> 触发即可）</td></tr>
+  <tr><td class="k">Day 1 下午</td><td>单板自测：待机灭 / 匹配闪 / 故障慢闪</td><td>三种状态肉眼可分</td></tr>
+  <tr><td class="k">Day 2 上午</td><td>双板联通：B 装 Token、A 扫描、抓包核对</td><td><code>unique≥1</code>，抓包截图留存</td></tr>
+  <tr><td class="k">Day 2 下午</td><td>接后端跑真实匹配，拍照取证</td><td>十项验收过八项以上</td></tr>
+  <tr><td class="k">Day 3</td><td>补 TTL 抖动、RSSI 标定、外壳</td><td>十项全过</td></tr>
+</table>
+
+<h2>九、责任边界</h2>
+
+<table>
+  <tr><th style="width:34%">事项</th><th style="width:22%">谁拍板</th><th style="width:20%">谁实现</th><th>谁验收</th></tr>
+  <tr><td class="k">「有匹配」的业务含义</td><td>前端（对齐网页提醒）</td><td>后端判定 + 硬件点灯</td><td>前端看实物</td></tr>
+  <tr><td class="k">闪烁频率、引脚、极性</td><td>硬件</td><td>硬件</td><td>硬件自测 + 前端确认可辨</td></tr>
+  <tr><td class="k">Company ID 正式值</td><td>组长</td><td>硬件两端</td><td>硬件</td></tr>
+  <tr><td class="k">广播 Token 签发</td><td>后端</td><td>后端</td><td>硬件（能 SET 成功即通过）</td></tr>
+  <tr><td class="k">device_token 下发与绑定</td><td>后端</td><td>后端 + 前端</td><td>三方联调</td></tr>
+  <tr><td class="k">上报字段与 TTL 口径</td><td>后端</td><td>后端</td><td>硬件（按返回值执行，不自算）</td></tr>
+</table>
+
+<p>一句话原则：<strong>硬件语义由前端定，实现细节由硬件定；后端给什么数就执行什么数，不自作主张。</strong>
+遇到两边说法不一致时，以接口返回值为准，先跑通再讨论。</p>
+
+<p class="muted">附：本包源码位置——<code>01_主机程序/src/MainStateMachine.cpp</code>（状态机与反馈）、
+<code>01_主机程序/lib/GravityCore/src/GravityCore.h</code>（<code>FeedbackController</code>）、
+<code>01_主机程序/src/ApiClient.cpp</code>（HTTP 与鉴权头）、
+<code>02_信标程序/src/BleBeacon.cpp</code>（广播与到期停播）。</p>
+
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Gravity 阶段报告</title>
+<style>
+  @page { size: A4; margin: 2.0cm 2.0cm 2.2cm 2.0cm; }
+  body {
+    margin: 0;
+    color: #2B241D;
+    background: #FFFFFF;
+    font-family: "SimSun", "宋体", serif;
+    font-size: 10.5pt;
+    line-height: 1.72;
+  }
+  p { margin: 0 0 6pt 0; text-align: justify; }
+  h1, h2, h3 { font-family: "Microsoft YaHei", "微软雅黑", sans-serif; color: #1E1811; }
+  h2 {
+    margin: 16pt 0 7pt 0;
+    padding: 0 0 0 9pt;
+    border-left: 4pt solid #C08A3E;
+    font-size: 14.5pt;
+    font-weight: 700;
+  }
+  h3 { margin: 10pt 0 4pt 0; font-size: 11pt; color: #6B4A1F; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 9pt 0; }
+  th {
+    padding: 5pt 6pt;
+    border: 0.6pt solid #D9CBB4;
+    background: #F3EADC;
+    color: #4A3A28;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 9pt;
+    text-align: left;
+  }
+  td {
+    padding: 5pt 6pt;
+    border: 0.6pt solid #D9CBB4;
+    font-size: 9.5pt;
+    line-height: 1.6;
+    vertical-align: top;
+  }
+  td.k { background: #FBF8F2; font-weight: 700; white-space: nowrap; }
+  code {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 9pt;
+    color: #7A4A12;
+    background: #F7F0E4;
+  }
+  .cover-cell { padding: 30pt 26pt 26pt 26pt; background: #211A13; color: #FFFFFF; }
+  .cover-kicker {
+    margin: 0 0 16pt 0;
+    color: #D8A85E;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 9pt;
+    letter-spacing: 2pt;
+  }
+  .cover-title {
+    margin: 0 0 9pt 0;
+    color: #FFFFFF;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 30pt;
+    font-weight: 700;
+  }
+  .cover-sub {
+    margin: 0;
+    color: #C9B99F;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 11pt;
+  }
+  .lead {
+    margin: 13pt 0 6pt 0;
+    padding: 9pt 12pt;
+    border-left: 3pt solid #C08A3E;
+    background: #FBF6EC;
+    font-size: 10pt;
+    line-height: 1.75;
+  }
+  ul, ol { margin: 2pt 0 8pt 0; padding-left: 18pt; }
+  li { margin-bottom: 3pt; font-size: 10pt; }
+  .muted { color: #7B6A55; font-size: 9pt; }
+  .pb { page-break-before: always; }
+  .big { font-size: 13pt; font-weight: 700; color: #A8732C; }
+</style>
+</head>
+<body>
+
+<table>
+  <tr>
+    <td class="cover-cell">
+      <p class="cover-kicker">GRAVITY · 学术引力实验室</p>
+      <p class="cover-title">阶段报告</p>
+      <p class="cover-sub">网页端 v1.1 · 2026-11-11 · 精简版</p>
+    </td>
+  </tr>
+</table>
+
+<p class="lead">
+  一句话概括：三维实验室的四个入口已经稳定，兴趣匹配从“能看”走到“能找人、能加好友、能聊天”，
+  本轮补齐了账号体系与好友搜索，并把 AI 归一收回后台。剩下的是接后端，不是继续堆页面。
+</p>
+
+<table>
+  <tr><td class="k">技术栈</td><td>React 18 + Vite + Three.js，纯前端，无路由库</td><td class="k">路由</td><td>7 条（含 4 条需登录的深链接）</td></tr>
+  <tr><td class="k">页面</td><td>实验室 / 书架 / 终端 / 书桌 / 雷达 / 标签 / 偏好 / 好友 / 聊天 / 账号</td><td class="k">数据</td><td>全部为 mock 或本机存储</td></tr>
+</table>
+
+<h2>一、本阶段完成</h2>
+
+<table>
+  <tr><th style="width:22%">模块</th><th style="width:14%">状态</th><th>说明</th></tr>
+  <tr><td class="k">三维实验室</td><td>完成</td><td>四个入口（书架 / 终端 / 书桌 / 雷达）两段式点击；台灯、环境、吊牌、雷达云台可用；模型为 v6 运行时改造版</td></tr>
+  <tr><td class="k">账号</td><td>完成（mock）</td><td>用户名 + 邮箱 + 手机号注册；三者任一登录；用户名唯一，失焦即查重</td></tr>
+  <tr><td class="k">兴趣标签</td><td>完成</td><td>自定义、勾选、搜索、词表推荐；同义词归一改在后台完成，页面不再出现“分析”按钮</td></tr>
+  <tr><td class="k">雷达与匹配</td><td>完成（mock）</td><td>归一后的多边形、相似度降序、共同标签解释、对方公开资料</td></tr>
+  <tr><td class="k">好友</td><td>完成（mock）</td><td>按用户名 / 邮箱 / 手机号 / 昵称搜索；申请、同意、拒绝、移除；列表可筛选</td></tr>
+  <tr><td class="k">私聊</td><td>完成（mock）</td><td>仅好友可进；气泡左右分列；对方回复为本地模拟</td></tr>
+  <tr><td class="k">偏好设置</td><td>完成</td><td>独立页 <code>/preferences</code>，蓝牙、公开资料、阈值；顶栏、雷达页头、名片三处常驻入口</td></tr>
+</table>
+
+<h2>二、本轮四个重点</h2>
+
+<h3>1. 注册登录：从“一个用户名”到三条唯一标识</h3>
+<p>注册现在要填用户名、邮箱、手机号。三条都能登录，三条都不能重复。用户名是公开标识，好友搜索靠它；邮箱和手机号只用于登录与找回，搜索结果里一律脱敏。输入框失焦时就会查重，不用等提交才报错。</p>
+
+<h3>2. 好友搜索：知道对方任意一个账号就能找到</h3>
+<p>好友页新增“找同学”。用户名、邮箱、手机号、昵称、院系都能命中；完全一致的排在包含匹配前面。搜到之后显示 <code>ch***@seu.edu.cn</code> 与 <code>138****0021</code> 这样的脱敏联系方式，直接加好友或发消息。好友列表补了用户名、加入时间、筛选与移除。</p>
+
+<h3>3. AI 归一：从页面撤回到后台</h3>
+<p>之前标签页中间有一块“AI 归一”，要用户点“开始分析”、逐簇“接受合并”。这不是用户该做的决定。现在整块撤掉：页面只有“我的标签”和“匹配用的标准标签”，归一步骤在数据层完成，用户写“高数”还是“微积分”都能落到同一个维度。</p>
+
+<h3>4. 教程与账号菜单</h3>
+<p>新手设置第二步改成“这一版的四个入口”，把标签、偏好、找同学、雷达一次说清；3D 操作引导从六步扩到七步，先交代两个顶栏入口再进雷达。右上角账号菜单按要求只留“退出登录”，其余入口都在各自该在的位置。</p>
+
+<h2 class="pb">三、验证结果</h2>
+
+<table>
+  <tr><th style="width:34%">项目</th><th>结果</th></tr>
+  <tr><td class="k">注册（含重复邮箱）</td><td>重复邮箱提示“这个邮箱已被占用（de***@gravity.edu）”；改为新邮箱后注册成功，自动跳登录并回填用户名</td></tr>
+  <tr><td class="k">登录</td><td>用户名 / 邮箱 / 手机号三种方式均进入实验室，账号名显示正确</td></tr>
+  <tr><td class="k">账号菜单</td><td>仅剩一项“退出登录”</td></tr>
+  <tr><td class="k">好友搜索</td><td>用户名 <code>xuyan</code>、邮箱 <code>xuyan@seu.edu.cn</code>、手机号 <code>13305190087</code> 均命中同一人；无结果时给出空态</td></tr>
+  <tr><td class="k">加好友</td><td>点击后按钮变为“已申请，等对方处理”，不在好友列表重复出现</td></tr>
+  <tr><td class="k">标签页</td><td>页面不含“AI 归一”“开始分析”；5 条原始词归并为 4 个标准标签，1 组发生合并</td></tr>
+  <tr><td class="k">偏好页</td><td><code>/preferences</code> 直开正常，3 个开关可用</td></tr>
+  <tr><td class="k">响应式</td><td>1024 / 768 / 390 三档横向溢出均为 0；手机页头不再换行</td></tr>
+  <tr><td class="k">控制台</td><td>零报错</td></tr>
+</table>
+
+<h2>四、已知限制</h2>
+<ul>
+  <li>账号、标签、好友、聊天全部存在本机 <code>localStorage</code>，换设备即丢；多账号演示只在同一浏览器内成立。</li>
+  <li>归一与匹配是本地词表 + 余弦相似度，不是模型；搜索目录是 7 个固定联系人。</li>
+  <li>聊天没有实时推送、未读数与已读回执；对方回复是写死的三句。</li>
+  <li>蓝牙只做了浏览器侧连接与蜂鸣，尚未接真实 MCU；“靠近”由演示事件触发。</li>
+</ul>
+
+<h2>五、下一步</h2>
+<table>
+  <tr><th style="width:10%">优先级</th><th style="width:30%">事项</th><th>交付物</th></tr>
+  <tr><td class="k">P0</td><td>接账号与会话</td><td>注册 / 登录 / 登出 / <code>/me</code> 四个接口，字段级 409</td></tr>
+  <tr><td class="k">P0</td><td>接标签归一与向量</td><td>服务端归一接口 + 向量接口，前端只显示</td></tr>
+  <tr><td class="k">P1</td><td>接匹配与好友</td><td>匹配列表、用户搜索、申请与同意</td></tr>
+  <tr><td class="k">P1</td><td>私聊实时化</td><td>WebSocket 或轮询 + 未读数</td></tr>
+  <tr><td class="k">P2</td><td>书桌与社区落库</td><td><code>/me/desk</code>、<code>/questions</code></td></tr>
+</table>
+
+<p class="muted">详细接口见同目录《Gravity 前后端对接清单》。运行方式：<code>npm install &amp;&amp; npm run dev</code>；线上地址 <code>https://gravity-lab-18123.app.workbuddy.host/?sharecode=L65IWPI4TR</code>。</p>
+
+</body>
+</html>

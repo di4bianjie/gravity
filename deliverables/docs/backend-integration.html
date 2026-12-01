@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Gravity 后端对接清单</title>
+<style>
+  @page { size: A4; margin: 2.0cm 2.0cm 2.2cm 2.0cm; }
+  body {
+    margin: 0;
+    color: #2B241D;
+    background: #FFFFFF;
+    font-family: "SimSun", "宋体", serif;
+    font-size: 10.5pt;
+    line-height: 1.72;
+  }
+  p { margin: 0 0 6pt 0; text-align: justify; }
+  h1, h2, h3, h4 { font-family: "Microsoft YaHei", "微软雅黑", sans-serif; color: #1E1811; }
+  h2 {
+    margin: 18pt 0 8pt 0;
+    padding: 0 0 0 9pt;
+    border-left: 4pt solid #C08A3E;
+    font-size: 15pt;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  h3 {
+    margin: 12pt 0 5pt 0;
+    font-size: 11.5pt;
+    font-weight: 700;
+    color: #6B4A1F;
+  }
+  h4 { margin: 9pt 0 4pt 0; font-size: 10.5pt; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt 0; }
+  th {
+    padding: 5pt 6pt;
+    border: 0.6pt solid #D9CBB4;
+    background: #F3EADC;
+    color: #4A3A28;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    text-align: left;
+  }
+  td {
+    padding: 5pt 6pt;
+    border: 0.6pt solid #D9CBB4;
+    font-size: 9.5pt;
+    line-height: 1.62;
+    vertical-align: top;
+  }
+  td.k { background: #FBF8F2; font-weight: 700; white-space: nowrap; }
+  code {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 9pt;
+    color: #7A4A12;
+    background: #F7F0E4;
+  }
+  .cover-cell {
+    padding: 34pt 26pt 30pt 26pt;
+    background: #211A13;
+    color: #FFFFFF;
+  }
+  .cover-kicker {
+    margin: 0 0 18pt 0;
+    color: #D8A85E;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 9pt;
+    letter-spacing: 2pt;
+  }
+  .cover-title {
+    margin: 0 0 10pt 0;
+    color: #FFFFFF;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 30pt;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .cover-sub {
+    margin: 0;
+    color: #C9B99F;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 11pt;
+  }
+  .lead {
+    margin: 14pt 0 4pt 0;
+    padding: 10pt 12pt;
+    border-left: 3pt solid #C08A3E;
+    background: #FBF6EC;
+    font-size: 10pt;
+    line-height: 1.75;
+  }
+  .muted { color: #7B6A55; font-size: 9pt; }
+  .tag {
+    display: inline-block;
+    padding: 0 4pt;
+    border: 0.6pt solid #C08A3E;
+    color: #A8732C;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 8.5pt;
+  }
+  ul, ol { margin: 2pt 0 8pt 0; padding-left: 18pt; }
+  li { margin-bottom: 3pt; font-size: 10pt; line-height: 1.7; }
+  .pb { page-break-before: always; }
+  .note { font-size: 9pt; color: #6E5C46; }
+</style>
+</head>
+<body>
+
+<table>
+  <tr>
+    <td class="cover-cell">
+      <p class="cover-kicker">GRAVITY · 学术引力实验室</p>
+      <p class="cover-title">后端对接清单</p>
+      <p class="cover-sub">v1.2 · 账号、画像、匹配、好友与私聊的接口边界（不含硬件）</p>
+    </td>
+  </tr>
+</table>
+
+<p class="lead">
+  这份清单只回答一件事：网页现在有哪些数据是“假”的，接后端时每个位置该换成什么。
+  全部条目按代码里已有的分层整理，接口路径与字段名都来自当前实现，
+  后端照此实现即可，前端不需要重写页面。
+</p>
+
+<table>
+  <tr><td class="k">文档版本</td><td>v1.2（拆分硬件部分，本轮新增三标识注册与好友搜索）</td><td class="k">编写日期</td><td>2026-11-11</td></tr>
+  <tr><td class="k">适用代码</td><td><code>gravity-frontend</code> · React 18 + Vite</td><td class="k">接口前缀</td><td><code>/api/v1</code></td></tr>
+  <tr><td class="k">当前状态</td><td>纯前端 + 本机存储模拟，未接任何真实接口</td><td class="k">接口总数</td><td>约 30 个</td></tr>
+  <tr><td class="k">配套文档</td><td colspan="3">《Gravity 硬件对接清单 v1.0》——蓝牙雷达终端的固件、协议与验收，与本文完全独立</td></tr>
+</table>
+
+<h2>零、先说分工：三条线怎么切</h2>
+
+<p>组里后端与硬件是两条独立的线，所以这份清单<strong>不写固件、不写 GATT、不写蜂鸣器</strong>。三条线的边界如下，任何一条改动都不应该要求另外两条跟着改。</p>
+
+<table>
+  <tr><th style="width:14%">线</th><th style="width:30%">负责什么</th><th style="width:30%">不负责什么</th><th>交付物</th></tr>
+  <tr>
+    <td class="k">前端</td>
+    <td>页面、交互、三维场景；把每个数据位置收敛到一个数据层文件</td>
+    <td>不写业务规则，不重算匹配分，不判断“谁离谁近”</td>
+    <td><code>dist/</code> 静态产物 + 线上链接</td>
+  </tr>
+  <tr>
+    <td class="k">后端</td>
+    <td>本文 30 个接口：账号、标签归一、兴趣向量、匹配、好友、私聊、社区、在场事件</td>
+    <td>不碰蓝牙固件，不解析 <code>BEEP</code> 指令，不知道设备型号</td>
+    <td><code>/api/v1</code> 服务 + 数据库</td>
+  </tr>
+  <tr>
+    <td class="k">硬件</td>
+    <td>ESP32 固件：广播、收指令响铃、可选自主测距；见另一份文档</td>
+    <td>不存用户身份，不解析 JSON，不判断“这个人和我匹不匹配”</td>
+    <td>可烧录固件 + 两台样机</td>
+  </tr>
+</table>
+
+<p><strong>唯一的交叠点是“靠近事件”。</strong>处理方式是：判定归后端，响铃归硬件，中间由前端或设备上报一条瘦消息。三方都不需要知道对方的内部实现，只认下面这张表。</p>
+
+<table>
+  <tr><th style="width:18%">谁</th><th style="width:34%">做什么</th><th>契约</th></tr>
+  <tr><td class="k">前端 / 设备</td><td>发现“附近有一个同伴”，上报一条事件</td><td><code>{ peer_id?, rssi, at, source }</code>，<code>source</code> 取 <code>ble</code> / <code>wifi</code> / <code>manual</code></td></tr>
+  <tr><td class="k">后端</td><td>判断是否值得提醒（匹配度过阈值、未免打扰、冷却未到），推给对应用户</td><td>SSE / WebSocket 推 <code>nearby</code> 事件，带 <code>peer</code> 与 <code>shared_tags</code></td></tr>
+  <tr><td class="k">前端</td><td>收到推送后弹提醒，并向下发的设备写一行 <code>BEEP</code></td><td>ASCII 行协议，见硬件文档</td></tr>
+</table>
+
+<h2>一、结论与对接顺序</h2>
+
+<p>前端已经按“页面 → 数据层 → 接口”三层拆开：页面不认识 <code>fetch</code>，所有网络位置集中在 5 个文件里。因此对接不是改页面，而是按模块替换数据层实现。</p>
+
+<table>
+  <tr><th style="width:16%">顺序</th><th style="width:30%">模块</th><th style="width:30%">替换位置</th><th>为什么先做</th></tr>
+  <tr><td class="k">第 1 步</td><td>账号、会话、用户资料</td><td><code>src/auth/auth.js</code>、<code>src/auth/session.js</code></td><td>没有真实 user_id，后面的标签、好友、聊天都无法落库</td></tr>
+  <tr><td class="k">第 2 步</td><td>标签、后台归一、兴趣向量</td><td><code>src/interest/tags.js</code></td><td>匹配的输入；归一必须先在服务端跑通</td></tr>
+  <tr><td class="k">第 3 步</td><td>匹配列表与雷达节点</td><td><code>src/api/liveApi.js</code>、<code>contract.js</code></td><td>只读接口，最容易先联调出效果</td></tr>
+  <tr><td class="k">第 4 步</td><td>好友搜索、申请、私聊</td><td><code>src/interest/social.js</code></td><td>依赖第 1 步的账号与第 3 步的匹配结果</td></tr>
+  <tr><td class="k">第 5 步</td><td>行为事件、社区、书桌</td><td><code>tags.js</code> / <code>liveApi.js</code></td><td>画像持续更新的输入，可后置</td></tr>
+  <tr><td class="k">第 6 步</td><td>在场事件（与硬件握手）</td><td>新增 <code>src/api/presence.js</code></td><td>等前五步稳定后再接，避免同时排查两条链路</td></tr>
+</table>
+
+<h2>二、账号与会话（本轮改动最大）</h2>
+
+<h3>2.1 注册：三条唯一标识</h3>
+<p>注册时必须同时提交用户名、邮箱、手机号，三者都要在服务端做唯一性校验。用户名是给好友搜索用的公开标识，邮箱与手机号只用于登录与找回，不对外展示。</p>
+
+<table>
+  <tr><th style="width:16%">方法</th><th style="width:31%">路径</th><th>请求体 / 说明</th></tr>
+  <tr>
+    <td class="k">POST</td>
+    <td><code>/api/v1/auth/register</code></td>
+    <td><code>{ username, email, phone, password }</code> → <code>{ token, user }</code>；<code>user</code> 至少含 <code>{ id, username, email, phone }</code></td>
+  </tr>
+  <tr>
+    <td class="k">GET</td>
+    <td><code>/api/v1/users/check</code></td>
+    <td><code>?username=&amp;email=&amp;phone=</code> → <code>{ username: true, email: true, phone: true }</code>，<code>true</code> 表示可用。用于输入框失焦时即时查重</td>
+  </tr>
+</table>
+
+<p><strong>唯一性约束（务必落到数据库唯一索引）：</strong></p>
+<ul>
+  <li>用户名：3–20 位，只允许中文、字母、数字、下划线、连字符；比较时<strong>大小写不敏感</strong>（<code>LinYi</code> 与 <code>linyi</code> 视为同一个）。</li>
+  <li>邮箱：统一转小写后唯一；格式校验用 <code>^[^\s@]+@[^\s@]+\.[^\s@]{2,}$</code>。</li>
+  <li>手机号：去空格与连字符后唯一，当前只接受中国大陆 11 位（<code>^1[3-9]\d{9}$</code>）。</li>
+  <li>冲突返回 <strong>409</strong>，并在响应里带 <code>field</code>（<code>username</code> / <code>email</code> / <code>phone</code>），前端会直接把红字挂在对应输入框下。</li>
+</ul>
+
+<p><strong>查重接口的三个细节，容易被忽略：</strong></p>
+<ul>
+  <li>三个参数都是可选的，只传哪个就只查哪个，返回体也只含传了的键；前端是逐字段调用，不是一次传三个。</li>
+  <li>这是<strong>公开接口</strong>，必须限流（建议按 IP 每分钟 30 次），否则等于开放了账号枚举。</li>
+  <li>返回 <code>true</code> 表示“可用”，不要反过来定义。前端已经按这个语义写死。</li>
+</ul>
+
+<h3>2.2 登录与登出</h3>
+<table>
+  <tr><th style="width:16%">方法</th><th style="width:31%">路径</th><th>请求体 / 说明</th></tr>
+  <tr><td class="k">POST</td><td><code>/api/v1/auth/login</code></td><td><code>{ account, password }</code>；<code>account</code> 可以是用户名、邮箱或手机号，服务端按顺序匹配</td></tr>
+  <tr><td class="k">POST</td><td><code>/api/v1/auth/logout</code></td><td>无请求体；服务端注销 refresh token / 清 Cookie</td></tr>
+  <tr><td class="k">GET</td><td><code>/api/v1/me</code></td><td>返回当前账号 <code>{ id, username, email, phone, nickname, department, public }</code></td></tr>
+</table>
+
+<p><strong>会话方案：</strong>推荐 httpOnly Cookie + CSRF token；若用 Bearer，则前端在 <code>session.js</code> 一处注入请求头即可。前端已经统一在 <code>http.js</code> 里处理 <strong>401</strong>（跳登录并记住原页面），后端只要保证 401 语义稳定。</p>
+
+<p><strong>三种标识登录的匹配顺序建议：</strong>先判断是否含 <code>@</code>（走邮箱）、是否全数字且 11 位（走手机号）、否则走用户名。不要用“先查用户名再查邮箱”的串联查询，那会在用户名与邮箱同形时产生歧义。</p>
+
+<h3>2.3 需要后端确认的三点</h3>
+<ul>
+  <li>注册是否要短信 / 邮箱验证码？现在前端没有验证码输入框，若需要，先加字段再加接口。</li>
+  <li>用户名是否允许中文？当前前端允许；若后端只允许英文，需要同步收紧校验规则（<code>USERNAME_RE</code> 只有一处）。</li>
+  <li>是否允许多端同时在线？私聊的已读状态依赖这个决定。</li>
+</ul>
+
+<h2 class="pb">三、兴趣标签、后台归一与画像</h2>
+
+<h3>3.1 归一步骤不在界面上</h3>
+<p>这一版已经把“AI 归一”从页面撤掉了：用户只写原始词，同义词合并、错写归位由服务端在分析数据时完成，前端不再提供“开始分析”“接受合并”之类的交互。因此后端需要一个<strong>无交互的归一接口</strong>，返回标准标签即可。</p>
+
+<table>
+  <tr><th style="width:16%">方法</th><th style="width:31%">路径</th><th>请求体 / 说明</th></tr>
+  <tr>
+    <td class="k">POST</td>
+    <td><code>/api/v1/ai/tags/normalize</code></td>
+    <td><code>{ rawTags: [{ text, on, createdAt }], searchHistory: [{ query, at }] }</code> → <code>{ groups: [{ id, label, members[], confidence }] }</code></td>
+  </tr>
+  <tr>
+    <td class="k">POST</td>
+    <td><code>/api/v1/ai/interest-vector</code></td>
+    <td><code>{ rawTags, searchHistory, normalized }</code> → <code>{ dims: [{ id, label, value, weight }], method, at }</code>；<code>value</code> 已 L2 归一，0–1</td>
+  </tr>
+  <tr>
+    <td class="k">GET</td>
+    <td><code>/api/v1/taxonomy/tags</code></td>
+    <td>下发 16 维标准词表（现在是前端写死的 <code>VOCAB</code>），含 <code>id/label/en/synonyms[]</code></td>
+  </tr>
+</table>
+
+<p><strong>“在暗处归一”对后端的具体要求：</strong>这个接口不能有中间态。前端只发一次原始词，直接拿到最终分组；不要设计成“先返回候选、再确认合并”的两步流程，那会把已经删掉的交互又推回页面。若模型需要时间，就在服务端排队，接口层面保持同步返回或返回 <code>202 + 任务 id</code> 由前端轮询一次。</p>
+
+<p><strong>权重口径（若后端沿用当前规则，结果可与前端一致）：</strong>手动标签基础 1.0，按 21 天半衰期衰减；未勾选的标签乘 0.25；搜索记录基础 0.8，按 7 天半衰期衰减；求和后做 L2 归一。这套规则现在是 <code>buildVector</code> 的本地实现，接后端后建议整体搬到服务端，前端只显示。</p>
+
+<h3>3.2 标签的增删改</h3>
+<p>当前标签存在 <code>localStorage</code>，刷新还在但换设备会丢。若希望“登录后处处一致”，需要把标签也落库：</p>
+<table>
+  <tr><th style="width:16%">方法</th><th style="width:31%">路径</th><th>说明</th></tr>
+  <tr><td class="k">GET</td><td><code>/api/v1/me/tags</code></td><td>返回 <code>raw[]</code> 与 <code>onboarded</code>、<code>prefs</code></td></tr>
+  <tr><td class="k">PUT</td><td><code>/api/v1/me/tags</code></td><td>整包覆盖 <code>{ raw, prefs }</code>；标签量小，整包比逐条更简单</td></tr>
+  <tr><td class="k">POST</td><td><code>/api/v1/ai/events</code></td><td>行为埋点 <code>{ type: 'search' | 'click' | 'dwell', query, targetId, at }</code>，用于持续更新画像</td></tr>
+</table>
+
+<h2>四、匹配与雷达</h2>
+
+<table>
+  <tr><th style="width:16%">方法</th><th style="width:31%">路径</th><th>请求 / 响应</th></tr>
+  <tr>
+    <td class="k">GET</td>
+    <td><code>/api/v1/ai/match</code></td>
+    <td><code>?threshold=0.6&amp;limit=20</code> → <code>{ users: [{ user_id, nickname, department, tags[], score, reason, method, last_seen }] }</code></td>
+  </tr>
+  <tr>
+    <td class="k">GET</td>
+    <td><code>/api/v1/radar/nodes</code></td>
+    <td>实体雷达节点；字段契约已在前端 <code>contract.js</code> 里做严格校验：<code>score</code> 必须在 0–1、<code>user_id</code> 不得重复、<code>last_seen</code> 必须是数字</td>
+  </tr>
+</table>
+
+<p><strong>字段契约（已冻结的部分）：</strong><code>user_id</code>、<code>nickname</code>、<code>score</code>、<code>reason</code>、<code>method</code>、<code>last_seen</code>、<code>signal</code>、<code>rssi</code>，可选 <code>tags</code>、<code>department</code>、<code>bearing</code>、<code>distance</code>。前端不会重算分数，后端给多少显示多少；越界或缺失会直接进入错误态，不会用 0 分兜底。</p>
+<p><strong>刷新频率：</strong>页面当前按 2 秒轮询；若后端能提供 SSE / WebSocket，把 <code>Radar.jsx</code> 的轮询换成订阅即可，数据结构不变。</p>
+
+<h2>五、好友与私聊（新增搜索）</h2>
+
+<h3>5.1 找同学</h3>
+<p>支持用户名、邮箱、手机号、昵称、院系五种命中方式。后端必须<strong>只返回脱敏后的联系方式</strong>，完整邮箱与手机号不出服务端。</p>
+<table>
+  <tr><th style="width:16%">方法</th><th style="width:31%">路径</th><th>说明</th></tr>
+  <tr>
+    <td class="k">GET</td>
+    <td><code>/api/v1/users/search</code></td>
+    <td><code>?q=</code> → <code>{ users: [{ user_id, username, nickname, department, email_masked, phone_masked, matched_by, relation }] }</code>；<code>relation</code> 取 <code>none | friend | pending_out | pending_in</code></td>
+  </tr>
+</table>
+<p><strong>匹配优先级（建议与前端一致）：</strong>用户名 / 邮箱 / 手机号完全一致 &gt; 三者包含关键字 &gt; 昵称包含 &gt; 院系包含。<code>matched_by</code> 回传命中的字段名，前端要显示“按邮箱找到”这类说明。邮箱脱敏为 <code>ch***@seu.edu.cn</code>，手机号脱敏为 <code>138****0021</code>。</p>
+<p><strong>两条必须做的限制：</strong>搜索接口按用户维度限流（建议每分钟 20 次），关键词长度 ≤ 32 且不能为空；搜索自己时返回空列表，不要返回自己的完整信息。</p>
+
+<h3>5.2 好友关系</h3>
+<table>
+  <tr><th style="width:16%">方法</th><th style="width:31%">路径</th><th>说明</th></tr>
+  <tr><td class="k">GET</td><td><code>/api/v1/friends</code></td><td>好友列表 <code>[{ user_id, username, nickname, department, added_at }]</code></td></tr>
+  <tr><td class="k">GET</td><td><code>/api/v1/friends/requests</code></td><td><code>?direction=in|out</code>；申请含 <code>note</code>、<code>status</code>、<code>created_at</code></td></tr>
+  <tr><td class="k">POST</td><td><code>/api/v1/friends/requests</code></td><td><code>{ userId, note }</code>；需校验：不能加自己、已是好友、已有待处理申请（返回 409 或幂等成功）</td></tr>
+  <tr><td class="k">PATCH</td><td><code>/api/v1/friends/requests/{id}</code></td><td><code>{ accept: true | false }</code>；同意时服务端同时建立双向好友关系</td></tr>
+  <tr><td class="k">DELETE</td><td><code>/api/v1/friends/{userId}</code></td><td>移除好友；建议保留聊天记录，重新加回后可继续</td></tr>
+</table>
+
+<p class="note">双向关系建议存两行（A→B、B→A）或一行 + 规范排序，二选一并在契约里写死。前端只看列表，不关心存法，但“重复申请”和“对方已申请我”这两个状态依赖它。</p>
+
+<h3>5.3 一对一私聊</h3>
+<table>
+  <tr><th style="width:16%">方法</th><th style="width:31%">路径</th><th>说明</th></tr>
+  <tr><td class="k">GET</td><td><code>/api/v1/chat/{userId}/messages</code></td><td><code>?cursor=&amp;limit=30</code>，按时间倒序取一页；返回 <code>{ items[], next_cursor }</code></td></tr>
+  <tr><td class="k">POST</td><td><code>/api/v1/chat/{userId}/messages</code></td><td><code>{ text }</code> → 落库后的完整消息（服务端生成 <code>id</code> 与时间戳）</td></tr>
+  <tr><td class="k">WS</td><td><code>/ws/chat</code>（建议）</td><td>新消息、已读回执；若不做长连接，前端按 5–10 秒轮询也可用</td></tr>
+</table>
+<p class="note">仅好友可发消息：非好友访问聊天页时前端会拦，但后端必须再校验一次，不能只靠前端。</p>
+
+<h2>六、社区、检索与书桌</h2>
+
+<table>
+  <tr><th style="width:16%">方法</th><th style="width:31%">路径</th><th>说明</th></tr>
+  <tr><td class="k">GET</td><td><code>/api/v1/questions</code></td><td><code>?q=</code> → <code>{ items: [{ id, title, body, author, tags, answers, created_at }] }</code></td></tr>
+  <tr><td class="k">POST</td><td><code>/api/v1/questions</code></td><td><code>{ title, body, tags[] }</code></td></tr>
+  <tr><td class="k">GET</td><td><code>/api/v1/questions/{id}/answers</code></td><td>回答列表</td></tr>
+  <tr><td class="k">POST</td><td><code>/api/v1/questions/{id}/answers</code></td><td><code>{ body }</code></td></tr>
+  <tr><td class="k">POST</td><td><code>/api/v1/ai/search</code></td><td><code>{ query }</code> → <code>{ results: [{ title, snippet, source, confidence }] }</code>；建议 SSE 流式返回</td></tr>
+  <tr><td class="k">GET / PUT</td><td><code>/api/v1/me/desk</code></td><td>书桌整包 JSON（分组、清单、错题、资源、复盘）；建议带 <code>updated_at</code> 做冲突检测</td></tr>
+</table>
+
+<p><strong>书桌的数据形态：</strong>目前是 7 个板块的一棵 JSON 树，存在本机。接后端时建议整包读写（<code>PUT</code> 覆盖），比拆成 7 组 CRUD 更快落地；等数据量大了再拆。</p>
+
+<h2 class="pb">七、在场事件：后端要做判定，但不碰蓝牙</h2>
+
+<p>“附近有人”这件事，网页自己判断不了：Web Bluetooth 拿不到其他设备的 RSSI，也扫不到别人的广播。所以判定必须放到后端，硬件只负责“被通知后响一声”。</p>
+
+<h3>7.1 三种事件来源，接口是同一个</h3>
+<table>
+  <tr><th style="width:14%">来源</th><th style="width:30%">谁上报</th><th style="width:26%">适用阶段</th><th>说明</th></tr>
+  <tr><td class="k">ble</td><td>网页（连着自己的设备，读设备测到的 RSSI）</td><td>现在就能做</td><td>要求设备支持上报，见硬件文档第九节</td></tr>
+  <tr><td class="k">wifi</td><td>设备直连后端（MQTT / WebSocket）</td><td>后期联网版</td><td>不依赖网页打开，最稳；需要配网</td></tr>
+  <tr><td class="k">manual</td><td>网页（同一 WiFi、同一教室签到）</td><td>兜底演示</td><td>没有硬件时也能讲清逻辑</td></tr>
+</table>
+
+<h3>7.2 接口</h3>
+<table>
+  <tr><th style="width:16%">方法</th><th style="width:31%">路径</th><th>说明</th></tr>
+  <tr>
+    <td class="k">POST</td>
+    <td><code>/api/v1/presence/nearby</code></td>
+    <td><code>{ peer_id?, rssi, at, source }</code> → <code>{ accepted, reason }</code>；<code>peer_id</code> 未知时可不传，由后端按最近匹配推断</td>
+  </tr>
+  <tr>
+    <td class="k">GET (SSE)</td>
+    <td><code>/api/v1/presence/stream</code></td>
+    <td>推送 <code>nearby</code> 事件：<code>{ peer: { user_id, nickname, department }, shared_tags[], score, at }</code></td>
+  </tr>
+  <tr>
+    <td class="k">GET</td>
+    <td><code>/api/v1/presence/peers</code></td>
+    <td>当前在线且距离达标的节点，用于雷达页的“最近出现”列表</td>
+  </tr>
+</table>
+
+<p><strong>后端判定规则（建议直接照做）：</strong></p>
+<ul>
+  <li>距离阈值按 RSSI 分档：<code>≥ -60</code> 很近、<code>-60 ~ -72</code> 附近、<code>&lt; -72</code> 忽略。具体分档值由硬件实测标定后回填，接口不要写死物理距离。</li>
+  <li>同一个人 30 秒内只推一次；同一对用户 5 分钟内只推一次，避免路过就弹。</li>
+  <li>匹配分低于阈值（默认 0.6）不推；对方关闭“公开兴趣资料”不推。</li>
+  <li>用户偏好里的蓝牙开关关掉后，服务端直接不推，不要推了再让前端丢弃。</li>
+  <li>推送体里直接带 <code>peer</code> 与 <code>shared_tags</code>，前端不再二次请求，减少一次抖动。</li>
+</ul>
+
+<p class="note">后端不需要知道 <code>FFE0</code> / <code>FFE1</code>，不需要解析 <code>BEEP</code>，也不需要知道设备是 ESP32 还是别的。设备对后端而言只是“一个会上报 rssi 的客户端”，<code>device_id</code> 仅用于区分机器。</p>
+
+<h2>八、统一约定（建议冻结）</h2>
+
+<table>
+  <tr><th style="width:22%">项</th><th>约定</th></tr>
+  <tr><td class="k">前缀与版本</td><td>全部走 <code>/api/v1</code>；破坏性改动升 <code>v2</code></td></tr>
+  <tr><td class="k">响应包装</td><td><code>{ data: ... }</code>；错误 <code>{ code, message, field? }</code>，HTTP 状态码同时正确</td></tr>
+  <tr><td class="k">时间</td><td>统一毫秒时间戳（<code>number</code>）；如需 ISO 字符串，请在契约里写死一种</td></tr>
+  <tr><td class="k">分页</td><td><code>cursor</code> + <code>limit</code>，返回 <code>next_cursor</code>；不用 page/size</td></tr>
+  <tr><td class="k">鉴权</td><td>Cookie 或 <code>Authorization: Bearer</code>；401 表示未登录，403 表示无权限</td></tr>
+  <tr><td class="k">错误码</td><td>400 参数、401 未登录、403 禁止、404 不存在、409 冲突（用户名/邮箱/手机号/重复申请）、429 限流</td></tr>
+  <tr><td class="k">CORS</td><td>允许前端域名；Cookie 模式需 <code>credentials: include</code> 与 <code>SameSite=Lax</code></td></tr>
+  <tr><td class="k">幂等</td><td>发好友申请、上报在场事件都要幂等；重复调用返回 200 而不是 409，前端不弹错</td></tr>
+</table>
+
+<h2>九、前端还需要完善的 7 处</h2>
+
+<table>
+  <tr><th style="width:6%">#</th><th style="width:26%">位置</th><th>要做什么</th></tr>
+  <tr><td class="k">1</td><td>注册验证</td><td>如后端要求验证码，注册表单加“获取验证码”与 60 秒倒计时；当前没有这一格</td></tr>
+  <tr><td class="k">2</td><td>找回密码</td><td>登录页缺“忘记密码”，需要邮箱 / 短信重置流程与两个新页面</td></tr>
+  <tr><td class="k">3</td><td>头像</td><td>名片目前只有首字母圆形，没有上传与裁切；需要对象存储与 <code>avatar_url</code></td></tr>
+  <tr><td class="k">4</td><td>消息实时性</td><td>聊天页是请求-响应，没有未读数、已读回执、断线重连</td></tr>
+  <tr><td class="k">5</td><td>加载与空态</td><td>好友搜索、匹配列表在网络慢时只有按钮文字变化，建议加骨架屏</td></tr>
+  <tr><td class="k">6</td><td>移动端键盘</td><td>聊天输入框在 iOS 上会被键盘顶起，需要 <code>visualViewport</code> 适配</td></tr>
+  <tr><td class="k">7</td><td>错误提示</td><td>目前统一 toast；字段级错误只覆盖账号页，好友申请失败应挂到对应行</td></tr>
+</table>
+
+<h2>十、联调排期建议（按周）</h2>
+
+<table>
+  <tr><th style="width:14%">阶段</th><th style="width:30%">目标</th><th>验收标准</th></tr>
+  <tr><td class="k">第 1 周</td><td>账号打通</td><td>注册（三条唯一标识）、登录（三种账号）、登出、<code>/me</code> 全部可用；409 字段级错误能显示到输入框</td></tr>
+  <tr><td class="k">第 2 周</td><td>标签与归一</td><td>保存 5 条原始词，服务端归一出标准标签；向量与前端本地结果误差 &lt; 0.02</td></tr>
+  <tr><td class="k">第 3 周</td><td>匹配与雷达</td><td>匹配列表按分数降序；契约校验零报错；2 秒轮询稳定</td></tr>
+  <tr><td class="k">第 4 周</td><td>好友与私聊</td><td>搜索（三种标识）→ 申请 → 同意 → 私聊全链路通；重复申请有明确提示</td></tr>
+  <tr><td class="k">第 5 周</td><td>在场事件</td><td>手动上报一条事件，另一端 2 秒内收到推送；免打扰开启后不再收到</td></tr>
+</table>
+
+<h2>十一、安全与隐私清单</h2>
+
+<ul>
+  <li>密码用 Argon2id 或 bcrypt（cost ≥ 10）哈希，绝不存明文；登录失败不区分“账号不存在”与“密码错误”的对外文案（前端目前区分，联调时可统一）。</li>
+  <li>注册、登录、搜索、发申请、查重五个接口都要限流；搜索与查重按 IP + 用户双维度限流，防止枚举手机号。</li>
+  <li>手机号与邮箱在列表、搜索结果、日志里全部脱敏；只有本人能在 <code>/me</code> 看到完整值。</li>
+  <li>“公开兴趣资料”开关为关闭时，匹配结果与好友搜索都不能返回该用户的标签与昵称。</li>
+  <li>聊天记录只对会话双方可见；管理端如需审计，单独走审批与脱敏。</li>
+  <li>所有写接口校验归属：<code>userId</code> 一律从会话取，不接受前端传入的“我是谁”。</li>
+  <li>在场事件带位置含义，日志里只留 <code>peer_id</code> 与时间，不留精确坐标与原始 RSSI 序列。</li>
+</ul>
+
+<p class="muted">附：前端预留位置——<code>src/auth/auth.js</code>（账号）、<code>src/auth/session.js</code>（会话）、<code>src/interest/tags.js</code>（标签与画像）、<code>src/interest/social.js</code>（好友与私聊）、<code>src/api/liveApi.js</code>（雷达 / 社区 / 资料）、<code>src/api/http.js</code>（401 与令牌注入）、新增 <code>src/api/presence.js</code>（在场事件）。</p>
+
+</body>
+</html>

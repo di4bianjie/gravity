@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Gravity 后端交接需求</title>
+<style>
+  @page { size: A4; margin: 2.0cm 2.0cm 2.2cm 2.0cm; }
+  body {
+    margin: 0;
+    color: #2B241D;
+    background: #FFFFFF;
+    font-family: "SimSun", "宋体", serif;
+    font-size: 10.5pt;
+    line-height: 1.72;
+  }
+  p { margin: 0 0 6pt 0; text-align: justify; }
+  h1, h2, h3, h4 { font-family: "Microsoft YaHei", "微软雅黑", sans-serif; color: #1E1811; }
+  h2 {
+    margin: 18pt 0 8pt 0;
+    padding: 0 0 0 9pt;
+    border-left: 4pt solid #C08A3E;
+    font-size: 15pt;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  h3 {
+    margin: 12pt 0 5pt 0;
+    font-size: 11.5pt;
+    font-weight: 700;
+    color: #6B4A1F;
+  }
+  h4 { margin: 9pt 0 4pt 0; font-size: 10.5pt; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt 0; }
+  th {
+    padding: 5pt 6pt;
+    border: 0.6pt solid #D9CBB4;
+    background: #F3EADC;
+    color: #4A3A28;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    text-align: left;
+  }
+  td {
+    padding: 5pt 6pt;
+    border: 0.6pt solid #D9CBB4;
+    font-size: 9.5pt;
+    line-height: 1.62;
+    vertical-align: top;
+  }
+  td.k { background: #FBF8F2; font-weight: 700; white-space: nowrap; }
+  td.ok { color: #2F6B3A; }
+  td.no { color: #9A3B2E; }
+  code {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 9pt;
+    color: #7A4A12;
+    background: #F7F0E4;
+  }
+  pre {
+    margin: 0;
+    padding: 6pt 8pt;
+    border: 0.6pt solid #E2D6C2;
+    background: #FCF9F3;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 7.8pt;
+    line-height: 1.38;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+  .cover-cell {
+    padding: 34pt 26pt 30pt 26pt;
+    background: #211A13;
+    color: #FFFFFF;
+  }
+  .cover-kicker {
+    margin: 0 0 18pt 0;
+    color: #D8A85E;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 9pt;
+    letter-spacing: 2pt;
+  }
+  .cover-title {
+    margin: 0 0 10pt 0;
+    color: #FFFFFF;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 30pt;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .cover-sub {
+    margin: 0;
+    color: #C9B99F;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 11pt;
+  }
+  .lead {
+    margin: 14pt 0 4pt 0;
+    padding: 10pt 12pt;
+    border-left: 3pt solid #C08A3E;
+    background: #FBF6EC;
+    font-size: 10pt;
+    line-height: 1.75;
+  }
+  .warn {
+    margin: 6pt 0 10pt 0;
+    padding: 8pt 10pt;
+    border-left: 3pt solid #B23B2E;
+    background: #FBEEEB;
+    font-size: 9.5pt;
+    line-height: 1.7;
+  }
+  .muted { color: #7B6A55; font-size: 9pt; }
+  ul, ol { margin: 2pt 0 8pt 0; padding-left: 18pt; }
+  li { margin-bottom: 3pt; font-size: 10pt; line-height: 1.7; }
+  .pb { page-break-before: always; }
+  .note { font-size: 9pt; color: #6E5C46; }
+  .codecap { margin: 8pt 0 2pt 0; font-size: 9pt; color: #6B4A1F; font-family: "Microsoft YaHei", "微软雅黑", sans-serif; }
+  .tagm { font-family: "Consolas", "Courier New", monospace; font-size: 8.5pt; color: #6B4A1F; }
+</style>
+</head>
+<body>
+
+<table>
+  <tr>
+    <td class="cover-cell">
+      <p class="cover-kicker">GRAVITY · 学术引力实验室</p>
+      <p class="cover-title">后端交接需求</p>
+      <p class="cover-sub">v1.0 · 账号三标识、标签落库与雷达可见性</p>
+    </td>
+  </tr>
+</table>
+
+<p class="lead">
+  这份文档写给后端 B 组。先说一句公道话：<strong>你们交付的 13 个接口是完整可跑的</strong>，
+  签名、错误码、批处理幂等、可见性判定都做得比预期细。但也正因为做得细，
+  <strong>跟前端当前这版之间存在十条口径差异</strong>——其中<strong>六条是我方改</strong>，
+  <strong>四条要请你们动</strong>。文档按「核对 → 差异 → 待办 → 契约 → 验收」组织，
+  每条都标了责任方，避免来回试探。
+</p>
+
+<table>
+  <tr><td class="k">文档版本</td><td>v1.0</td><td class="k">编写日期</td><td>2026-11-11</td></tr>
+  <tr><td class="k">核对对象</td><td><code>后端B_8000_2026-11-11</code>（v0.2.0，FastAPI + SQLite）</td><td class="k">对接方</td><td>前端 C · 硬件 A</td></tr>
+  <tr><td class="k">当前形态</td><td>13 个接口、进程内用例通过、未接真实前端</td><td class="k">本轮目标</td><td>账号三标识 + 标签落库 + 无硬件可演示</td></tr>
+</table>
+
+<h2>零、先定四件事，避免再讨论</h2>
+
+<p>这四条是产品口径，已经定稿，不再是选项。后面的所有要求都建立在它们之上。</p>
+
+<table>
+  <tr><th style="width:22%">已定</th><th>说明</th></tr>
+  <tr>
+    <td class="k">账号三标识</td>
+    <td><code>login</code> 仍是唯一登录名；另加 <code>email</code>、<code>phone</code> 两个可空唯一字段。
+        注册时可只填 <code>login</code>，也可同时填邮箱或手机号；登录时三种标识任选其一，由后端自动判别。</td>
+  </tr>
+  <tr>
+    <td class="k">认证走 Bearer，不走 Cookie</td>
+    <td>你们现在就是 Bearer + <code>allow_credentials=False</code>，这个方向我方接受，
+        <strong>由我方改前端</strong>去适配，你们不用改成 Cookie。</td>
+  </tr>
+  <tr>
+    <td class="k">标签必须落库到 <code>users.tags</code></td>
+    <td>雷达的相似度只能由后端算。前端把归一后的标准标签通过 <code>PUT /api/v1/me</code> 上传，
+        后端用同一套标签口径算 Jaccard。这一条不做，雷达永远是空的。</td>
+  </tr>
+  <tr>
+    <td class="k">没有硬件也要能演示</td>
+    <td>后端提供一个演示开关，在没有 A 板上报时返回 3–5 个种子节点，并在节点上标 <code>demo: true</code>。
+        答辩现场不一定有两块板，但雷达页必须能讲。</td>
+  </tr>
+</table>
+
+<p>换句话说：<strong>前端只管「把标签和开关传上去、把节点画出来」，设备只管「广播和上报」，
+匹配、可见性、演示兜底全部在后端。</strong>这个分工我方认可，不需要再改架构。</p>
+
+<h2>一、你们交付了什么（我方核对结果）</h2>
+
+<h3>1.1 十三个接口，逐个核过</h3>
+
+<table>
+  <tr><th style="width:30%">接口</th><th style="width:16%">用途</th><th style="width:34%">我方核对结论</th><th>状态</th></tr>
+  <tr><td><code>GET /api/v1/health</code></td><td>健康检查</td><td>有，未带版本号。建议返回体加 <code>version</code>，便于前端判断后端是不是最新包</td><td class="ok">可用</td></tr>
+  <tr><td><code>POST /api/v1/auth/register</code></td><td>注册</td><td><strong>字段不够</strong>：只收 <code>login</code> + <code>password</code>，且模型 <code>extra="forbid"</code></td><td class="no">要改</td></tr>
+  <tr><td><code>POST /api/v1/auth/login</code></td><td>登录</td><td><strong>只认 <code>login</code></strong>，不认邮箱手机号；返回 <code>access_token</code> 结构正确</td><td class="no">要改</td></tr>
+  <tr><td><code>POST /api/v1/auth/logout</code></td><td>登出</td><td>有，撤销当前 token，语义清楚</td><td class="ok">可用</td></tr>
+  <tr><td><code>GET /api/v1/me</code></td><td>读资料</td><td>只返回 <code>nickname / tags / public / discover</code>，缺 <code>login / email / phone</code></td><td class="no">要补</td></tr>
+  <tr><td><code>PUT /api/v1/me</code></td><td>存资料</td><td>能写 <code>tags</code>，但 <code>max_length=16</code>，且不校验是否属于标准词表</td><td class="no">要扩</td></tr>
+  <tr><td><code>PUT /api/v1/consent</code></td><td>靠近开关</td><td>写 <code>discover</code>。语义正确，但前端有两个开关，需要明确映射</td><td class="ok">可用</td></tr>
+  <tr><td><code>POST /api/v1/devices</code></td><td>建设备</td><td><code>kind=host</code> 时返回 <code>device_token</code>，<strong>仅此一次</strong></td><td class="ok">可用</td></tr>
+  <tr><td><code>GET /api/v1/devices</code></td><td>列设备</td><td>有；<code>device_token</code> 不回显（正确做法）</td><td class="ok">可用</td></tr>
+  <tr><td><code>DELETE /api/v1/devices/{did}</code></td><td>删设备</td><td>有；会级联删除该 host 的 <code>observed</code> 记录</td><td class="ok">可用</td></tr>
+  <tr><td><code>POST /api/v1/devices/{did}/session</code></td><td>签发信标 Token</td><td>1800 秒，32 位 hex，A 组可直接用</td><td class="ok">可用</td></tr>
+  <tr><td><code>POST /api/v1/device/events</code></td><td>硬件上报</td><td>事件指纹去重、批上限 32、<code>X-Device-Token</code> 鉴权，都正确</td><td class="ok">可用</td></tr>
+  <tr><td><code>GET /api/v1/radar</code></td><td>雷达节点</td><td>返回 <code>{nodes, ttl_seconds}</code>，字段齐；<strong>但没有设备时恒空</strong></td><td class="no">要补</td></tr>
+</table>
+
+<h3>1.2 做得好的地方，先说清楚</h3>
+
+<ul>
+  <li><strong>可见性判定是双向的</strong>：<code>visible()</code> 先查自己 <code>discover</code>，再要求对方
+      <code>discover=1 AND public=1</code>。这比「我公开就能看别人」严谨，正是我们要的。</li>
+  <li><strong>节点字段带 <code>method</code></strong>（<code>jaccard-v1</code>）。前端会把算法标识显示在卡片上，
+      答辩被问「怎么算的」时有据可查，不用背。</li>
+  <li><strong><code>ttl_seconds</code> 是「最早一条失效前的剩余秒数」</strong>，不是固定 60。这个设计让前端不必猜缓存该留多久。</li>
+  <li><strong>事件指纹幂等</strong>：A 板重传不会把 <code>match_count</code> 刷高，硬件那边断网重试也就安全了。</li>
+  <li><strong>错误体统一</strong> <code>{"error":{"code","message"}}</code>，401 还带 <code>WWW-Authenticate</code>。
+      只有 422 没走这条路（见 3.5）。</li>
+</ul>
+
+<h2 class="pb">二、十条硬差异</h2>
+
+<p>下面每一条都会真实导致联调失败或被判为「没接通」。<strong>「谁改」一列是我方主动认领的结果</strong>——
+能我们改的就没让你们动。</p>
+
+<table>
+  <tr><th style="width:4%">#</th><th style="width:20%">差异</th><th style="width:26%">现状</th><th style="width:26%">后果</th><th>谁改</th></tr>
+  <tr>
+    <td>1</td><td>注册请求体字段</td>
+    <td><code>Account{login,password}</code>，<code>extra="forbid"</code></td>
+    <td>前端提交 <code>{username,email,phone,password}</code> 直接被 422 拒绝，注册走不通</td>
+    <td class="no">后端改模型</td>
+  </tr>
+  <tr>
+    <td>2</td><td>密码长度下限</td>
+    <td>后端 <code>8–128</code>，前端 <code>6</code> 位起</td>
+    <td>6–7 位密码前端放行、后端点不动，报错还是英文的 pydantic 文本</td>
+    <td class="no">后端放宽到 6</td>
+  </tr>
+  <tr>
+    <td>3</td><td>登录标识</td>
+    <td>只按 <code>login</code> 精确匹配（区分大小写、不 trim）</td>
+    <td>用邮箱或手机号登录必然 401</td>
+    <td class="no">后端加判别</td>
+  </tr>
+  <tr>
+    <td>4</td><td>查重接口</td>
+    <td>没有 <code>/users/check</code></td>
+    <td>注册要等提交才知道重名，前端「失焦即提示可用」做不出来</td>
+    <td class="no">后端新增</td>
+  </tr>
+  <tr>
+    <td>5</td><td>标签是否上传</td>
+    <td><code>PUT /me</code> 能写 <code>tags</code>，但前端这版只存 localStorage，从没调过</td>
+    <td>后端 <code>tags</code> 为空 → Jaccard 恒 0 → 雷达永远「附近没有可见节点」</td>
+    <td class="no">双方（我方上传）</td>
+  </tr>
+  <tr>
+    <td>6</td><td>标签归一口径</td>
+    <td>后端 <code>normalize()</code> 只有一条别名 <code>ml → 机器学习</code>；前端是 16 维标准词表</td>
+    <td>「机器学习」不在前端词表里；「高数」与「微积分」两边归一不到一起，交集算不出来</td>
+    <td class="no">后端对齐词表</td>
+  </tr>
+  <tr>
+    <td>7</td><td>雷达路径</td>
+    <td>后端 <code>/api/v1/radar</code>，前端请求 <code>/api/v1/radar/nodes</code></td>
+    <td>404，雷达页进 error 态</td>
+    <td class="ok">我方改</td>
+  </tr>
+  <tr>
+    <td>8</td><td><code>last_seen</code> 单位</td>
+    <td>后端秒级 Unix，前端常量写的是 <code>'ms'</code></td>
+    <td>秒被当毫秒渲染，时间显示成 1970 年</td>
+    <td class="ok">我方改</td>
+  </tr>
+  <tr>
+    <td>9</td><td><code>user_id</code> 类型</td>
+    <td>后端 <code>int</code>；前端契约要求<strong>非空字符串</strong>，不符即抛 <code>ContractError</code></td>
+    <td>整页报错（不是显示空），一个 int 就把雷达打挂</td>
+    <td class="ok">我方改<br><span class="muted">请勿改成字符串</span></td>
+  </tr>
+  <tr>
+    <td>10</td><td>跨域来源</td>
+    <td>默认只允许 <code>localhost:5173</code> / <code>127.0.0.1:5173</code></td>
+    <td>前端 dev 跑在 <strong>5180</strong>，预检直接失败</td>
+    <td class="no">后端加一行</td>
+  </tr>
+</table>
+
+<div class="warn">
+  <strong>关于第 9 条要特别说明：</strong>请<strong>不要</strong>为了迁就前端把 <code>user_id</code> 改成字符串。
+  你们库里 <code>users.id</code> 是自增主键，<code>observed</code>、<code>devices</code> 全按 int 关联，
+  改成字符串会牵动三张表。前端在适配层做一次 <code>String(node.user_id)</code> 就够了，这是我们的活。
+</div>
+
+<h3>2.1 还有一条不属于接口，但会让联调当场失败</h3>
+
+<p><strong>混合内容（Mixed Content）。</strong>前端线上版是 HTTPS
+（<code>https://gravity-lab-18123.app.workbuddy.host</code>），而后端是局域网 HTTP
+（<code>http://192.168.x.x:8000</code>）。浏览器会<strong>直接拦截</strong> HTTPS 页面发起的 HTTP 请求，
+控制台报 <code>Mixed Content: blocked</code>，表现是「接口全红、但 curl 能通」。</p>
+
+<table>
+  <tr><th style="width:34%">场景</th><th>做法</th></tr>
+  <tr><td class="k">日常联调（推荐）</td><td>前端跑本地 <code>npm run dev</code>（<code>http://localhost:5180</code>），
+      页面与后端同为 HTTP，不触发拦截。CORS 加上 5180 即可。</td></tr>
+  <tr><td class="k">答辩演示</td><td>同样用本地前端，投屏浏览器。不要用线上 HTTPS 页面连局域网后端，一定失败。</td></tr>
+  <tr><td class="k">确实要线上连</td><td>需要给后端套 HTTPS（隧道或自签证书），属于 P2，本期不做。</td></tr>
+</table>
+
+<h2 class="pb">三、P0：不做就联调不了</h2>
+
+<h3>3.1 账号三标识（后端改）</h3>
+
+<p>目标：一次提交就能注册，登录时三种标识任选其一。字段规则必须和前端校验<strong>逐条对齐</strong>，
+否则会出现「前端说格式不对、后端说没这字段」的扯皮。</p>
+
+<table>
+  <tr><th style="width:16%">字段</th><th style="width:12%">必填</th><th style="width:30%">规则</th><th>说明</th></tr>
+  <tr><td class="k"><code>username</code></td><td>是</td>
+      <td><code>^[\u4e00-\u9fa5A-Za-z0-9_-]{3,20}$</code></td>
+      <td>唯一登录名。允许中文、字母、数字、下划线、连字符。存原样，比较时区分大小写</td></tr>
+  <tr><td class="k"><code>email</code></td><td>否</td>
+      <td><code>^[^\s@]+@[^\s@]+\.[^\s@]{2,}$</code></td>
+      <td>可空；非空时唯一。<strong>入库前统一转小写</strong>，比较时不再区分大小写</td></tr>
+  <tr><td class="k"><code>phone</code></td><td>否</td>
+      <td><code>^1[3-9]\d{9}$</code></td>
+      <td>可空；非空时唯一。中国大陆 11 位，不做国际号</td></tr>
+  <tr><td class="k"><code>password</code></td><td>是</td>
+      <td><code>6–128</code> 位</td>
+      <td>下限从 8 放宽到 6，与前端一致。上限保留 128</td></tr>
+</table>
+
+<p><strong>字段名要改。</strong>你们现在叫 <code>login</code>，前端表单字段一直叫 <code>username</code>。
+两个选择：后端把入参改名为 <code>username</code>（推荐，语义更准），或前端改叫 <code>login</code>。
+<strong>请回一句你们选哪个</strong>，两边同时改，不要各改各的。</p>
+
+<p class="codecap">注册请求（改后）</p>
+<pre>POST /api/v1/auth/register
+Content-Type: application/json
+
+{
+  "username": "xuyan",
+  "email": "xuyan@seu.edu.cn",
+  "phone": "13800000001",
+  "password": "gravity"
+}
+
+201 Created
+{
+  "id": 12,
+  "username": "xuyan",
+  "nickname": "xuyan",
+  "email": "xuyan@seu.edu.cn",
+  "phone": "13800000001",
+  "created_at": 1762848000
+}</pre>
+
+<p class="codecap">登录请求（<code>account</code> 一字段，后端自动判别）</p>
+<pre>POST /api/v1/auth/login
+{ "account": "xuyan@seu.edu.cn", "password": "gravity" }
+
+200 OK
+{ "access_token": "...", "token_type": "bearer", "expires_in": 3600 }
+
+判别顺序（建议实现顺序，避免歧义）：
+  1) account 含 "@"          → 按 email 查（转小写）
+  2) 纯数字且长度 11、首位 1  → 按 phone 查
+  3) 其余                     → 按 username 查
+  三条都没命中，一律 401 USER_UNAUTHORIZED，不要区分「用户不存在」与「密码错误」</pre>
+
+<p class="codecap">查重接口（新增）</p>
+<pre>GET /api/v1/users/check?username=xuyan&amp;email=xuyan@seu.edu.cn&amp;phone=13800000001
+不需要鉴权（注册前就要用），三个参数都可选，传几个查几个。
+
+200 OK
+{ "username": true, "email": false, "phone": true }
+   true = 可用，false = 已被占用
+
+要求：
+  · 只返回布尔，绝不回显别人的昵称、id、注册时间
+  · 单 IP 限流 60 次/分钟即可，不必更严（答辩时会被连点）</pre>
+
+<p><strong>数据库迁移。</strong>SQLite 加列 + 部分唯一索引，注意空值不能算重复：</p>
+
+<pre>ALTER TABLE users ADD COLUMN email TEXT;
+ALTER TABLE users ADD COLUMN phone TEXT;
+CREATE UNIQUE INDEX ux_users_email ON users(email) WHERE email IS NOT NULL;
+CREATE UNIQUE INDEX ux_users_phone ON users(phone) WHERE phone IS NOT NULL;
+-- 已有演示账号补数据，避免三标识测试时全撞空
+UPDATE users SET email = username || '@gravity.edu' WHERE email IS NULL;</pre>
+
+<p class="note">部分索引（<code>WHERE ... IS NOT NULL</code>）是关键：不加的话，第二个不填邮箱的用户会撞唯一约束，
+而 SQLite 把多个 NULL 视为互不相等，但普通唯一索引在这里行为容易记错——写清楚比记清楚可靠。</p>
+
+<h3>3.2 标签必须能从网页传到后端（前端上传 + 后端收）</h3>
+
+<p>这是<strong>整条链路上最容易漏的一环</strong>，也是雷达空白的真正原因。现在的状况是：
+前端有 16 维标准标签、有归一算法，但归一结果只写进了 localStorage；
+后端 <code>users.tags</code> 一直是空的。<code>visible()</code> 算出 Jaccard = 0，
+小于阈值 0.20，于是永远返回 <code>[]</code>。</p>
+
+<table>
+  <tr><th style="width:24%">环节</th><th style="width:12%">责任</th><th>动作</th></tr>
+  <tr><td class="k">归一后上传</td><td class="ok">前端</td>
+      <td>标签页保存时调 <code>PUT /api/v1/me</code>，<code>tags</code> 传<strong>归一后的标准标签</strong>
+          （如「微积分」而不是「高数」），最多 8 条</td></tr>
+  <tr><td class="k">开关同步</td><td class="ok">前端</td>
+      <td>「蓝牙靠近匹配」→ <code>PUT /api/v1/consent {enabled}</code>；
+          「公开兴趣资料」→ <code>PUT /api/v1/me {public}</code>。开关一变就发，不等保存按钮</td></tr>
+  <tr><td class="k">容量放宽</td><td class="no">后端</td>
+      <td><code>Profile.tags</code> 的 <code>max_length</code> 从 16 放到 <code>32</code>
+          （预留原始词），并允许空数组</td></tr>
+  <tr><td class="k">别名表对齐</td><td class="no">后端</td>
+      <td>把下面 16 条标准标签写进 <code>normalize()</code>，替换掉现在那条 <code>ml → 机器学习</code></td></tr>
+</table>
+
+<p class="codecap">双方共用的 16 维标准词表（以此为准，任一方新增都要通知另一边）</p>
+<pre>calculus 微积分          linear-algebra 线性代数      probability 概率统计
+optimization 最优化      deep-learning 深度学习       computer-vision 计算机视觉
+nlp 自然语言处理          rag 检索增强生成             knowledge-graph 知识图谱
+hci 人机交互             haptics 触觉反馈             embedded 嵌入式系统
+signal 信号处理           viz 科学可视化               threejs 三维图形
+design 设计研究</pre>
+
+<div class="warn">
+  <strong>注意：</strong>你们现在的别名表是 <code>{"ml": "机器学习"}</code>，
+  但 <code>机器学习</code> <strong>不在这 16 条里</strong>。结果是「一个用 ML 的人」和「一个用深度学习的人」
+  在你们库里永远匹配不上。请把 <code>ml</code> 映射到 <code>深度学习</code>，或直接从词表里去掉这条别名。
+</div>
+
+<h3>3.3 无硬件时的演示节点（后端新增）</h3>
+
+<p>没有 A 板上报时，<code>/api/v1/radar</code> 必然返回空。答辩现场不一定有两块板，
+雷达页不能只有一句「附近暂时没有可见节点」。</p>
+
+<table>
+  <tr><th style="width:22%">项</th><th>要求</th></tr>
+  <tr><td class="k">开关方式</td>
+      <td>环境变量 <code>GRAVITY_RADAR_DEMO=1</code> 启动即生效，<strong>不要做成接口参数</strong>——
+          免得线上被误开。另可加 <code>GET /api/v1/radar?demo=1</code> 供单次调试</td></tr>
+  <tr><td class="k">触发条件</td>
+      <td>仅当<strong>本人未绑定任何 host 设备</strong>，或<strong>最近 120 秒内无 observed 记录</strong>时返回种子节点。
+          有真实数据就<strong>不混入</strong>演示节点</td></tr>
+  <tr><td class="k">数量与分布</td>
+      <td>3–5 个，<code>score</code> 落在 0.34–0.82 之间且<strong>互不相同</strong>，
+          <code>reason</code> 用真实共同标签拼（如「微积分、深度学习」），不要写「示例用户」</td></tr>
+  <tr><td class="k">标记</td>
+      <td>每个节点加 <code>"demo": true</code>；<code>response</code> 顶层加 <code>"demo": true</code>。
+          前端据此在页面右上角继续显示「模拟数据」角标，绝不假装是真实观测</td></tr>
+  <tr><td class="k">时间戳</td>
+      <td><code>last_seen</code> 用<strong>当前时间往前推 5–50 秒</strong>，
+          不要写死常量——写死会让前端「刚刚」变成「三天前」</td></tr>
+</table>
+
+<p class="codecap"><code>/api/v1/radar</code> 演示态响应</p>
+<pre>{
+  "demo": true,
+  "ttl_seconds": 30,
+  "nodes": [
+    { "user_id": 9001, "nickname": "许砚", "score": 0.72,
+      "reason": "微积分、深度学习", "method": "jaccard-v1",
+      "last_seen": 1762847972, "signal": "observed", "rssi": -58,
+      "demo": true },
+    { "user_id": 9002, "nickname": "陈屿", "score": 0.55,
+      "reason": "计算机视觉", "method": "jaccard-v1",
+      "last_seen": 1762847951, "signal": "observed", "rssi": -66,
+      "demo": true }
+  ]
+}</pre>
+
+<h3>3.4 跨域加一行（后端改）</h3>
+
+<pre># 现状
+GRAVITY_ALLOWED_ORIGINS = "http://localhost:5173,http://127.0.0.1:5173"
+# 改成（前端 dev 端口是 5180）
+GRAVITY_ALLOWED_ORIGINS = "http://localhost:5173,http://127.0.0.1:5173,http://localhost:5180,http://127.0.0.1:5180"
+
+allow_credentials=False 保持不变 —— 既然走 Bearer，就不需要带 Cookie，
+                             这个设置是对的，请不要为了「方便」改成 True。</pre>
+
+<h3>3.5 422 也要走统一错误体（后端改）</h3>
+
+<p>你们对 <code>ApiError</code> 和 <code>HTTPException</code> 都做了包装，但 pydantic 的
+<code>RequestValidationError</code> 漏了，返回的是 FastAPI 默认结构：</p>
+
+<pre>// 现状（前端解析不出 code / message）
+{ "detail": [ { "type": "extra_forbidden", "loc": ["body","username"], "msg": "Extra inputs are not permitted" } ] }
+
+// 期望
+{ "error": { "code": "USER_INVALID_FIELD", "message": "字段 username 不被接受" } }   // 422</pre>
+
+<p>前端只认 <code>error.code</code> 与 <code>error.message</code>，拿不到就统一显示「请求格式有误」，
+<strong>看不出是哪个字段</strong>。你们已经在 <code>responses</code> 里声明了 422 用 <code>ErrorResponse</code>，
+只差一个 <code>@application.exception_handler(RequestValidationError)</code>，把这层补齐。</p>
+
+<h2 class="pb">四、P1：影响演示质量</h2>
+
+<h3>4.1 阈值与 <code>reason</code> 要能讲</h3>
+
+<p><code>MATCH_THRESHOLD = 0.20</code> 写死在 <code>discovery.py</code> 里。0.20 对 Jaccard 来说偏低——
+两个只有 1 个共同标签、各 5 个标签的人，相似度正好 0.11，不达标；但各 3 个标签、1 个共同就有 0.20。
+建议改成环境变量 <code>GRAVITY_MATCH_THRESHOLD</code>，默认仍 0.20，
+答辩时按现场人数调（人少就降到 0.12，保证雷达上有东西）。</p>
+
+<p><code>reason="、".join(common)</code> 只会拼共同标签，建议再加一句判断依据，例如
+<code>"微积分、深度学习（共同 2 / 并集 7）"</code>。<strong>前端会原样显示这句话</strong>，
+被老师追问「为什么他排第一」时，这张卡片自己会答。</p>
+
+<h3>4.2 单向可见要说清楚</h3>
+
+<p>你们的规则是「A 扫到 B 的广播，A 的雷达里出现 B」。反过来 B 没有扫到 A，<strong>B 的雷达里就没有 A</strong>。
+这是物理事实，不是 bug，但演示时会出现「我这有他、他那没我」的尴尬。</p>
+
+<p>建议在 <code>/api/v1/radar</code> 响应里加一个 <code>observed_by_peer: bool</code>（可选，本期可不做），
+或者在文档里明确写死这个语义，<strong>前端会据此在空态文案里写「对方未观察到你的广播」</strong>，
+而不是含糊地说「附近没有节点」。</p>
+
+<h3>4.3 轮询成本</h3>
+
+<p>前端固定 2 秒轮询一次 <code>/api/v1/radar</code>。一台设备演示没问题，
+但如果开 4 个浏览器窗口做对照，就是每秒 2 次全表 JOIN。建议：</p>
+
+<ul>
+  <li>响应加 <code>ETag</code>（可用 <code>max(last_seen) + count</code> 生成），未变化返回 <code>304</code>；</li>
+  <li>或前端按 <code>ttl_seconds</code> 自适应：<code>ttl=0</code> 时降到 5 秒，<code>ttl&gt;20</code> 时正常 2 秒。
+      <span class="muted">（这条我方也能做，但需要你们保证 <code>ttl_seconds</code> 语义稳定）</span></li>
+</ul>
+
+<h3>4.4 <code>/me</code> 缺的字段</h3>
+
+<p>前端个人空间与好友列表要用到 <code>email</code>、<code>phone</code>（脱敏显示）、
+<code>department</code>（院系）、<code>avatar</code>（可空）。
+前两个随三标识自然就有了；后两个建议加进 <code>Profile</code>，可空，不加也行——前端会用自己的占位。</p>
+
+<h2>五、P2：本期明确不做</h2>
+
+<table>
+  <tr><th style="width:26%">能力</th><th>现状</th><th style="width:34%">本期处理</th></tr>
+  <tr><td class="k">好友与好友申请</td><td>后端无</td><td>前端继续用本地存储，界面标注「本地演示」。<strong>不要求后端本期实现</strong></td></tr>
+  <tr><td class="k">一对一私聊</td><td>后端无</td><td>同上。答辩时明确说「消息通道未接后端」，比假装通了好</td></tr>
+  <tr><td class="k">标签 AI 归一</td><td>后端无，前端 mock</td><td>前端已实现同义词 + 二元组相似度，够演示。后端接模型属下一阶段</td></tr>
+  <tr><td class="k">社区问答</td><td>后端无</td><td>不在本期范围。前端 live 适配层留了位置，接口没实现就不切</td></tr>
+  <tr><td class="k">SSE / WebSocket 推送</td><td>后端无</td><td>2 秒轮询够用。推送只在「人很多 + 要求实时」时才有必要</td></tr>
+  <tr><td class="k">HTTPS / 公网</td><td>仅局域网 HTTP</td><td>本期靠本地前端规避混合内容，见 2.1</td></tr>
+  <tr><td class="k">登录限流</td><td>无</td><td>仅答辩环境，风险可接受。若加，按 IP 10 次/分钟</td></tr>
+</table>
+
+<h2 class="pb">六、数据契约（冻结版）</h2>
+
+<p>下面这张表是三方共用的唯一口径。前端 <code>src/api/contract.js</code> 会逐字段校验，
+<strong>少一个字段、类型不对、分数越界、<code>user_id</code> 重复，整页进 error 态</strong>——不是降级显示，是报错。
+这是故意的：宁可当场看见错，也不要拿默认 0 分糊过去。</p>
+
+<table>
+  <tr><th style="width:16%">字段</th><th style="width:14%">类型</th><th style="width:34%">约束</th><th>前端怎么用</th></tr>
+  <tr><td class="k"><code>user_id</code></td><td>int（后端）<br>string（前端）</td>
+      <td>必填，不可重复</td><td>适配层转字符串。作为列表 key 与详情页路由参数</td></tr>
+  <tr><td class="k"><code>nickname</code></td><td>string</td><td>非空</td><td>节点标签与卡片标题</td></tr>
+  <tr><td class="k"><code>score</code></td><td>float</td><td><code>0 ≤ score ≤ 1</code></td>
+      <td>只显示不重算；前端按它降序排序</td></tr>
+  <tr><td class="k"><code>reason</code></td><td>string</td><td>可空</td><td>卡片第二行解释文案</td></tr>
+  <tr><td class="k"><code>method</code></td><td>string</td><td>必填，现为 <code>jaccard-v1</code></td>
+      <td>显示在卡片角标，答辩时可查</td></tr>
+  <tr><td class="k"><code>last_seen</code></td><td>int</td><td>秒级 Unix 时间戳</td>
+      <td>适配层 <code>×1000</code> 后显示「N 秒前」</td></tr>
+  <tr><td class="k"><code>signal</code></td><td>string</td><td>现固定 <code>observed</code></td><td>区分「实测」与「推断」，本期只有实测</td></tr>
+  <tr><td class="k"><code>rssi</code></td><td>int</td><td><code>-127 ≤ rssi ≤ 0</code></td>
+      <td>雷达图上决定点的大小；越靠近 0 越大</td></tr>
+  <tr><td class="k"><code>demo</code></td><td>bool</td><td>可选，默认 false</td><td>为 true 时页面保留「模拟数据」角标</td></tr>
+</table>
+
+<p class="codecap">前端实际发出的雷达请求（改后）</p>
+<pre>GET /api/v1/radar
+Authorization: Bearer &lt;access_token&gt;
+Accept: application/json
+
+前端适配层做三件事（都在 src/api/liveApi.js 一个文件里）：
+  TIME_UNIT = 's'                    // 秒，跟着后端
+  user_id: String(node.user_id)      // int → 非空字符串
+  路径 '/radar'                       // 去掉多余的 /nodes</pre>
+
+<h2>七、验收标准</h2>
+
+<p>下面每一条都可以<strong>直接用 curl 跑</strong>，跑通就是过，不用开会确认。前端会在联调时逐条回归。</p>
+
+<table>
+  <tr><th style="width:5%">#</th><th style="width:38%">操作</th><th>期望结果</th></tr>
+  <tr><td>1</td><td><code>POST /auth/register</code> 带 username + email + phone + 6 位密码</td>
+      <td>201，返回体含三个标识；库中 email 为小写</td></tr>
+  <tr><td>2</td><td>同 email 再注册一次（换 username）</td>
+      <td>409，<code>error.code</code> 能指明是 email 冲突</td></tr>
+  <tr><td>3</td><td>注册只带 username + password，不填邮箱手机号</td>
+      <td>201，不因空值撞唯一索引</td></tr>
+  <tr><td>4</td><td>三个账号分别用 username / email / phone 登录</td>
+      <td>都 200，且拿到同一个 <code>access_token</code> 结构</td></tr>
+  <tr><td>5</td><td>密码错、账号不存在，各试一次</td>
+      <td>都是 401 <code>USER_UNAUTHORIZED</code>，文案不泄漏账号是否存在</td></tr>
+  <tr><td>6</td><td><code>GET /users/check?username=xuyan</code></td>
+      <td>200，<code>{"username": false}</code>；不返回任何他人信息</td></tr>
+  <tr><td>7</td><td>两个账号各 <code>PUT /me</code> 上传 3 个共同标签，都开 <code>consent</code>，
+      再各自 <code>POST /devices{kind:host}</code> 后取 <code>/radar</code></td>
+      <td>两人雷达都能看到对方，<code>score ≈ 0.43</code>，<code>reason</code> 列出 3 个共同标签</td></tr>
+  <tr><td>8</td><td>把其中一人 <code>public=false</code>（或 <code>consent=false</code>）</td>
+      <td>另一人的雷达里，该节点<strong>立即消失</strong>（≤ 2 秒内）</td></tr>
+  <tr><td>9</td><td><code>GRAVITY_RADAR_DEMO=1</code> 启动，账号不绑任何设备，请求 <code>/radar</code></td>
+      <td>返回 3–5 个节点，顶层与节点都有 <code>demo:true</code>，<code>score</code> 互不相同</td></tr>
+  <tr><td>10</td><td>不设 <code>GRAVITY_RADAR_DEMO</code>，未绑设备请求 <code>/radar</code></td>
+      <td><code>{"nodes": [], "ttl_seconds": 0}</code>，<strong>不能</strong>偷偷返回演示数据</td></tr>
+  <tr><td>11</td><td>从 <code>http://localhost:5180</code> 发一个带 <code>Authorization</code> 的预检</td>
+      <td>204，<code>Access-Control-Allow-Origin</code> 回显 5180</td></tr>
+  <tr><td>12</td><td>注册时多传一个 <code>avatar</code> 字段（触发 extra）</td>
+      <td>422，但响应体是 <code>{"error":{"code","message"}}</code>，不是 <code>detail[]</code></td></tr>
+</table>
+
+<h2>八、排期建议</h2>
+
+<table>
+  <tr><th style="width:12%">阶段</th><th style="width:26%">后端要做</th><th style="width:26%">前端要做</th><th>可验证的结果</th></tr>
+  <tr><td class="k">第一步<br>1 天</td>
+      <td>三标识字段 + 迁移 + 查重接口 + 登录判别</td>
+      <td>字段名对齐、Bearer 改到位、注册页接真接口</td>
+      <td>能注册、能三种方式登录，验收 1–6 过</td></tr>
+  <tr><td class="k">第二步<br>1 天</td>
+      <td>CORS 加 5180、422 统一错误体、<code>tags</code> 容量放宽、别名表对齐</td>
+      <td>标签保存时上传、开关实时同步、路径与单位三处常量</td>
+      <td>验收 7–8、11–12 过，雷达不再是空的</td></tr>
+  <tr><td class="k">第三步<br>半天</td>
+      <td>演示节点 + <code>demo</code> 标记</td>
+      <td>页面角标联动 <code>demo</code></td>
+      <td>验收 9–10 过，拔掉硬件也能演示</td></tr>
+</table>
+
+<p><strong>顺序不能颠倒。</strong>第一步不通，第二步的标签上传没有账号可挂；
+第二步不通，第三步的演示节点会被真实空数据盖住，看不出效果。</p>
+
+<h2>九、责任边界</h2>
+
+<p>写这一节不是为了分锅，是因为上一条<strong>「灯该谁定义、标签该谁归一」</strong>这类问题最容易在联调当天变成互相等待。
+下面直接写死。</p>
+
+<table>
+  <tr><th style="width:22%">事项</th><th style="width:16%">归属</th><th>边界</th></tr>
+  <tr><td class="k">相似度算法</td><td class="no">后端</td>
+      <td>Jaccard 怎么算、阈值多少、<code>score</code> 精确到几位，全由后端定。
+          前端<strong>只显示不重算</strong>，也不用 mock 的分数去校准</td></tr>
+  <tr><td class="k">标签归一</td><td class="no">后端（本期前端兜底）</td>
+      <td>标准词表是双方共用的常量，任何一方要加词必须通知另一方。
+          本期归一在前端做，后端只负责按同一张表比较——<strong>但表必须是同一张</strong></td></tr>
+  <tr><td class="k">可见性</td><td class="no">后端</td>
+      <td>谁能看见谁，只由 <code>discover</code> / <code>public</code> 决定。
+          前端不做二次过滤，也不在本地缓存里「顺便」保留已经不可见的节点</td></tr>
+  <tr><td class="k">演示节点</td><td class="no">后端</td>
+      <td>种子数据由后端出，且必须打 <code>demo</code> 标记。
+          <strong>前端不得在 live 模式下自己造假节点</strong>——那样界面会骗人</td></tr>
+  <tr><td class="k">LED 语义</td><td class="ok">前端定口径，后端定字段</td>
+      <td>「什么情况算值得提醒」由前端按网页提醒的口径定；
+          后端把它落成 <code>feedback.led</code>，闪多久由 <code>ttl_seconds</code> 决定。
+          后端不碰 GPIO，硬件不判断匹配</td></tr>
+  <tr><td class="k">设备 Token 保管</td><td class="ok">硬件</td>
+      <td><code>device_token</code> 只在建设备时返回一次。丢了就删设备重建，
+          后端<strong>不支持</strong>再取一次（这是对的，别为方便开口子）</td></tr>
+  <tr><td class="k">错误文案</td><td class="ok">后端给 <code>code</code>，前端给中文</td>
+      <td>后端只保证 <code>code</code> 稳定可枚举；具体中文提示由前端写，
+          这样改文案不用发后端</td></tr>
+</table>
+
+<div class="warn">
+  <strong>唯一需要你们拍板的一件事：</strong>注册字段叫 <code>username</code> 还是继续叫 <code>login</code>。
+  这个不定，两边的字段名会各改各的，联调时表现为「接口 200 但用户建不出来」。
+  <strong>请在收到文档后回复一句选哪个</strong>，其余条目我方按本文档默认值推进。
+</div>
+
+<p class="muted">本文档与《Gravity 硬件交接需求 v1.0》配套使用。两份文档唯一的交叉点是
+<code>POST /api/v1/device/events</code> 的返回体 <code>feedback.led</code>：
+后端负责判定，硬件负责点灯，网页不参与这一段。</p>
+
+</body>
+</html>

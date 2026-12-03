@@ -1,0 +1,36 @@
+{
+  "checks": [
+    "real TCP: 100 authorized observed candidates scored",
+    "real TCP: all three entrypoints agree, notifications generated",
+    "real TCP: device acknowledgement",
+    "real TCP: demo and JS assets served",
+    "real TCP: 10 concurrent reads, no errors",
+    "real TCP: privacy withdrawal clears results"
+  ],
+  "python": "3.12.14",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "fixture": {
+    "candidates": 100,
+    "needs_per_user": 10,
+    "questions_per_candidate": 10,
+    "roles_per_candidate": 5
+  },
+  "sequential": {
+    "requests": 20,
+    "p50_ms": 27.4,
+    "p95_ms": 66.24
+  },
+  "concurrent": {
+    "requests": 10,
+    "workers": 10,
+    "max_ms": 723.28,
+    "errors": 0
+  },
+  "service": {
+    "status": "ok",
+    "service": "gravity-account-api",
+    "version": "0.5.0",
+    "matching_version": "rules"
+  },
+  "temporary_server_stopped": true
+}

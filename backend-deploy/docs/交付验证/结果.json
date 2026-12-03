@@ -1,0 +1,111 @@
+{
+  "results": [
+    {
+      "name": "javascript-tests",
+      "command": [
+        "node",
+        "--test",
+        "tests/auth-client.test.mjs",
+        "tests/study-client.test.mjs",
+        "tests/matching-client.test.mjs"
+      ],
+      "started_at_beijing": "2026-11-15T22:02:51.613986+08:00",
+      "exit_code": 0,
+      "log": "javascript-tests.log"
+    },
+    {
+      "name": "study-http",
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "study_http_check.py"
+      ],
+      "started_at_beijing": "2026-11-15T22:02:56.295033+08:00",
+      "exit_code": 0,
+      "log": "study-http.log"
+    },
+    {
+      "name": "smoke-http",
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "smoke_test.py"
+      ],
+      "started_at_beijing": "2026-11-15T22:02:59.764846+08:00",
+      "exit_code": 0,
+      "log": "smoke-http.log"
+    },
+    {
+      "name": "pip-check",
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "started_at_beijing": "2026-11-15T22:03:03.702983+08:00",
+      "exit_code": 0,
+      "log": "pip-check.log"
+    },
+    {
+      "name": "python-tests",
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "started_at_beijing": "2026-11-15T22:04:12.567675+08:00",
+      "exit_code": 0,
+      "timeout_seconds": 900,
+      "log": "python-tests.log",
+      "previous_attempt": {
+        "name": "python-tests",
+        "command": [
+          ".venv/Scripts/python.exe",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "started_at_beijing": "2026-11-15T21:58:51.590647+08:00",
+        "exit_code": 124,
+        "log": "python-tests-previous-exit-124.log"
+      }
+    },
+    {
+      "name": "matching-http",
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "matching_http_check.py"
+      ],
+      "started_at_beijing": "2026-11-15T22:09:17.144924+08:00",
+      "exit_code": 0,
+      "timeout_seconds": 240,
+      "log": "matching-http.log",
+      "previous_attempt": {
+        "name": "matching-http",
+        "command": [
+          ".venv/Scripts/python.exe",
+          "-B",
+          "matching_http_check.py"
+        ],
+        "started_at_beijing": "2026-11-15T22:02:51.856066+08:00",
+        "exit_code": 0,
+        "log": "matching-http-previous-exit-0.log"
+      }
+    }
+  ],
+  "all_passed": true,
+  "deployment_changed": false,
+  "existing_database_migrated": false
+}

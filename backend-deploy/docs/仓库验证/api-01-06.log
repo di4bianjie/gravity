@@ -1,0 +1,127 @@
+rules API-01 PASS invalid host: HTTP 401, DEVICE_UNAUTHORIZED, no receipt committed
+rules API-02 PASS two events persist, scores 1 and 1/3 rank, upload/radar nodes agree
+rules API-03 PASS retry adds no receipt and does not refresh observation timestamp/RSSI
+rules API-04 PASS withdrawal clears existing observation and late old identifier is ignored
+rules API-05 PASS after 62 seconds nodes expire; still-valid session accepts a new event
+rules API-06 PASS expired beacon session accepts zero events and yields no radar nodes
+rules CONSENT-01 PASS scanned identifier is rejected after withdrawal before upload
+rules CONSENT-02 PASS withdrawal after persistence removes node and rejects old identifier
+rules CONSENT-03 PASS new session replaces old; only the new identifier is accepted
+legacy API-01 PASS invalid host: HTTP 401, DEVICE_UNAUTHORIZED, no receipt committed
+legacy API-02 PASS two events persist, scores 1 and 1/3 rank, upload/radar nodes agree
+legacy API-03 PASS retry adds no receipt and does not refresh observation timestamp/RSSI
+legacy API-04 PASS withdrawal clears existing observation and late old identifier is ignored
+legacy API-05 PASS after 62 seconds nodes expire; still-valid session accepts a new event
+legacy API-06 PASS expired beacon session accepts zero events and yields no radar nodes
+legacy CONSENT-01 PASS scanned identifier is rejected after withdrawal before upload
+legacy CONSENT-02 PASS withdrawal after persistence removes node and rejects old identifier
+legacy CONSENT-03 PASS new session replaces old; only the new identifier is accepted
+{
+  "status": "passed",
+  "results": [
+    {
+      "mode": "rules",
+      "cases": [
+        {
+          "code": "API-01",
+          "status": "passed",
+          "detail": "invalid host: HTTP 401, DEVICE_UNAUTHORIZED, no receipt committed"
+        },
+        {
+          "code": "API-02",
+          "status": "passed",
+          "detail": "two events persist, scores 1 and 1/3 rank, upload/radar nodes agree"
+        },
+        {
+          "code": "API-03",
+          "status": "passed",
+          "detail": "retry adds no receipt and does not refresh observation timestamp/RSSI"
+        },
+        {
+          "code": "API-04",
+          "status": "passed",
+          "detail": "withdrawal clears existing observation and late old identifier is ignored"
+        },
+        {
+          "code": "API-05",
+          "status": "passed",
+          "detail": "after 62 seconds nodes expire; still-valid session accepts a new event"
+        },
+        {
+          "code": "API-06",
+          "status": "passed",
+          "detail": "expired beacon session accepts zero events and yields no radar nodes"
+        },
+        {
+          "code": "CONSENT-01",
+          "status": "passed",
+          "detail": "scanned identifier is rejected after withdrawal before upload"
+        },
+        {
+          "code": "CONSENT-02",
+          "status": "passed",
+          "detail": "withdrawal after persistence removes node and rejects old identifier"
+        },
+        {
+          "code": "CONSENT-03",
+          "status": "passed",
+          "detail": "new session replaces old; only the new identifier is accepted"
+        }
+      ],
+      "temporary_database_removed": true,
+      "transport": "TestClient / ASGI; no TCP or BLE"
+    },
+    {
+      "mode": "legacy",
+      "cases": [
+        {
+          "code": "API-01",
+          "status": "passed",
+          "detail": "invalid host: HTTP 401, DEVICE_UNAUTHORIZED, no receipt committed"
+        },
+        {
+          "code": "API-02",
+          "status": "passed",
+          "detail": "two events persist, scores 1 and 1/3 rank, upload/radar nodes agree"
+        },
+        {
+          "code": "API-03",
+          "status": "passed",
+          "detail": "retry adds no receipt and does not refresh observation timestamp/RSSI"
+        },
+        {
+          "code": "API-04",
+          "status": "passed",
+          "detail": "withdrawal clears existing observation and late old identifier is ignored"
+        },
+        {
+          "code": "API-05",
+          "status": "passed",
+          "detail": "after 62 seconds nodes expire; still-valid session accepts a new event"
+        },
+        {
+          "code": "API-06",
+          "status": "passed",
+          "detail": "expired beacon session accepts zero events and yields no radar nodes"
+        },
+        {
+          "code": "CONSENT-01",
+          "status": "passed",
+          "detail": "scanned identifier is rejected after withdrawal before upload"
+        },
+        {
+          "code": "CONSENT-02",
+          "status": "passed",
+          "detail": "withdrawal after persistence removes node and rejects old identifier"
+        },
+        {
+          "code": "CONSENT-03",
+          "status": "passed",
+          "detail": "new session replaces old; only the new identifier is accepted"
+        }
+      ],
+      "temporary_database_removed": true,
+      "transport": "TestClient / ASGI; no TCP or BLE"
+    }
+  ]
+}

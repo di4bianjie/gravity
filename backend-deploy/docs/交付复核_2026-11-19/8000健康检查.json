@@ -1,0 +1,16 @@
+{
+  "checked_on": "2026-11-19 Asia/Shanghai",
+  "port": 8000,
+  "port_available_before": true,
+  "status": "passed",
+  "http_status": 200,
+  "response": {
+    "status": "ok",
+    "service": "gravity-account-api",
+    "version": "0.5.0",
+    "matching_version": "rules"
+  },
+  "temporary_service_stopped": true,
+  "temporary_database_removed": true,
+  "existing_user_data_used": false
+}

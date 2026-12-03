@@ -91,7 +91,9 @@ export default function Friends({ onBack, onToast, onGotoChat, onGotoRadar, me, 
       }
       setSearching(true);
       try {
-        const result = await searchUsers({ keyword: q, me });
+        const result = isLive
+          ? await api.searchUsers(q)
+          : await searchUsers({ keyword: q, me });
         setResults(result.users);
         setSearched(true);
       } catch (error) {
@@ -100,23 +102,31 @@ export default function Friends({ onBack, onToast, onGotoChat, onGotoRadar, me, 
         setSearching(false);
       }
     },
-    [me, onToast]
+    [me, onToast, isLive, api]
   );
 
   async function addFriend(person) {
     setBusy(person.userId);
     try {
-      const result = await sendFriendRequest({
-        userId: person.userId,
-        username: person.username,
-        nickname: person.nickname,
-        department: person.department,
-        note: ''
-      });
-      onToast?.(result.message);
-      setData(socialSummary());
+      if (isLive) {
+        await api.createContact({ user_id: person.uid || person.userId }, '想加个好友，一起交流。');
+        onToast?.(`已向「${person.nickname}」发出申请。`);
+        await loadData();
+      } else {
+        const result = await sendFriendRequest({
+          userId: person.userId,
+          username: person.username,
+          nickname: person.nickname,
+          department: person.department,
+          note: ''
+        });
+        onToast?.(result.message);
+        setData(socialSummary());
+      }
       // 重跑一次搜索，把「加好友」换成「已申请」
       if (query.trim()) await runSearch(query);
+    } catch (error) {
+      onToast?.(error?.message || '发送申请失败，请稍后重试。');
     } finally {
       setBusy('');
     }

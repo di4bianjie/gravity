@@ -344,6 +344,17 @@ export function createAuthClient({
       return request(`/users/${encodeURIComponent(uid)}`, { authenticated: true, signal });
     },
 
+    /** 找同学：按用户名 / 邮箱 / 手机号 / 昵称搜索，联系方式由后端脱敏 */
+    async searchUsers(q, by = 'username', { offset = 0, limit = 20, signal } = {}) {
+      const text = String(q || '').trim();
+      if (!text) return [];
+      const params = new URLSearchParams({
+        q: text, by, offset: String(offset), limit: String(limit)
+      });
+      const data = await request(`/users/search?${params}`, { authenticated: true, signal });
+      return Array.isArray(data) ? data : data?.items || [];
+    },
+
     /** 发起好友/交流申请。recipient_uid 是后端的数字 uid。 */
     async createContact({ recipientUid, recipient_uid = recipientUid, message = '' } = {}) {
       if (!Number.isFinite(Number(recipient_uid)) || Number(recipient_uid) < 1) {

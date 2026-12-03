@@ -378,6 +378,40 @@ export function createBackend({ baseUrl = API_BASE, onExpired = () => {} } = {})
       }
     },
 
+    /** 找同学：返回页面搜索结果同款结构，联系方式已由后端脱敏 */
+    async searchUsers(keyword, { by = 'username', signal } = {}) {
+      const text = String(keyword || '').trim();
+      if (!text) return { users: [], method: 'server' };
+      const digits = text.replace(/[\s-]/g, '');
+      const inferredBy = by === 'username' && digits.length >= 7 && /^\d[\d\s-]+$/.test(text)
+        ? 'phone'
+        : by === 'username' && text.includes('@') ? 'email' : by;
+      try {
+        const items = await client.searchUsers(text, inferredBy, { signal });
+        const users = items.map((item) => ({
+          userId: String(item.uid ?? item.userId),
+          uid: Number(item.uid ?? item.userId),
+          username: item.username || '',
+          nickname: item.nickname || item.username || '',
+          department: item.department || '',
+          note: item.note || '',
+          emailMasked: item.maskedEmail || '',
+          phoneMasked: item.maskedPhone || '',
+          matchedBy: inferredBy === 'phone' ? '手机号匹配'
+            : inferredBy === 'email' ? '邮箱匹配'
+              : inferredBy === 'nickname' ? '昵称匹配' : '用户名匹配',
+          score: 3,
+          friend: false,
+          pending: false,
+          incoming: false
+        }));
+        return { users, method: 'server' };
+      } catch (error) {
+        if (error instanceof AuthError) return guard(error);
+        throw error;
+      }
+    },
+
     /** 保存名片：只提交页面真正改过的字段，其余留给后端保持原值 */
     async saveProfile(patch = {}) {
       const body = {};

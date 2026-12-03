@@ -27,6 +27,7 @@ export default function Lab({
   onLogout,
   onGotoTags,
   onGotoPrefs,
+  onGotoFriends,
   onGotoRadar
 }) {
   const [hover, setHover] = useState(null);
@@ -204,6 +205,19 @@ export default function Lab({
               <span className="chip__label">偏好开关</span>
             </button>
           ) : null}
+          {/* 好友入口：原先进好友页要从引导浮层里绕，直接放顶栏常驻 */}
+          {user ? (
+            <button
+              type="button"
+              className="chip chip--tags"
+              onClick={onGotoFriends}
+              aria-label="打开好友页"
+              data-guide="topbar-friends"
+            >
+              <span aria-hidden="true">♧</span>
+              <span className="chip__label">好友</span>
+            </button>
+          ) : null}
           <span className="chip chip--plain chip--geo">南京 · 32.06°N 118.79°E</span>
               <span className={`chip ${mode === 'live' ? 'chip--moss' : 'chip--accent'} chip--mode`}>
             <i className="dot dot--live" aria-hidden="true" />
@@ -351,6 +365,13 @@ export default function Lab({
                 onClick={() => enter('community')}
               >
                 翻一翻书架
+              </button>
+              <button
+                className="btn btn--ghost"
+                type="button"
+                onClick={onGotoFriends}
+              >
+                好友与私聊
               </button>
             </div>
             <p className="hero__hint">

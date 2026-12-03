@@ -739,6 +739,8 @@ export default function App({ mode }) {
             onBack={toFriends}
             onToast={showToast}
             onGotoFriends={toFriends}
+            api={api}
+            mode={mode}
           />
         ) : null}
 
@@ -784,6 +786,7 @@ export default function App({ mode }) {
           onLogout={logout}
           onGotoTags={() => goPage('tag-setting')}
           onGotoPrefs={() => goPage('preferences')}
+          onGotoFriends={() => goPage('friends')}
           onGotoRadar={() => goPage('radar')}
         />
       ) : null}

@@ -15,41 +15,59 @@ function timeText(at) {
   return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 }
 
-export default function Chat({ userId, onBack, onToast, onGotoFriends }) {
+export default function Chat({ userId, onBack, onToast, onGotoFriends, api = null, mode = 'mock' }) {
+  const isLive = mode === 'live' && Boolean(api);
   const [messages, setMessages] = useState([]);
   const [draft, setDraft] = useState('');
   const [busy, setBusy] = useState(false);
   const [peer, setPeer] = useState(null);
+  const [friend, setFriend] = useState(null);
+  const [checking, setChecking] = useState(isLive);
   const [phase, setPhase] = useState('loading');
   const bottom = useRef(null);
 
-  const social = loadSocial();
-  const friend = social.friends.find((f) => f.userId === userId);
-
-  // 昵称与院系：好友表里有就用，没有就去匹配池里捞（刚加完好友还没刷新时）
+  // 好友关系：正式模式读后端 contact_requests（accepted），演示模式读本机
   useEffect(() => {
     let alive = true;
-    async function resolvePeer() {
-      if (friend) {
-        setPeer({ nickname: friend.nickname, department: friend.department });
+    async function resolveFriend() {
+      if (!isLive) {
+        const local = loadSocial().friends.find((f) => f.userId === userId);
+        if (!alive) return;
+        setFriend(local || null);
+        setPeer(
+          local
+            ? { nickname: local.nickname, department: local.department }
+            : { nickname: userId, department: '未知院系' }
+        );
+        setChecking(false);
         return;
       }
-      const state = loadState();
-      const vector = buildVector({ rawTags: state.raw, searchHistory: loadSearchHistory() });
-      const result = await fetchMatches({ vector });
-      if (!alive) return;
-      const found = result.users.find((u) => u.user_id === userId);
-      setPeer(
-        found
-          ? { nickname: found.nickname, department: found.department }
-          : { nickname: userId, department: '未知院系' }
-      );
+      try {
+        const [incoming, outgoing] = await Promise.all([
+          api.contacts('incoming'),
+          api.contacts('outgoing')
+        ]);
+        const hit = [...incoming, ...outgoing].find(
+          (item) => item.status === 'accepted' && String(item.otherUid) === String(userId)
+        );
+        if (!alive) return;
+        setFriend(hit || null);
+        setPeer(
+          hit
+            ? { nickname: hit.nickname, department: '' }
+            : { nickname: userId, department: '未知院系' }
+        );
+      } catch (error) {
+        if (alive) onToast?.(error?.message || '读取好友关系失败。');
+      } finally {
+        if (alive) setChecking(false);
+      }
     }
-    resolvePeer();
+    resolveFriend();
     return () => {
       alive = false;
     };
-  }, [userId, friend]);
+  }, [isLive, api, userId, onToast]);
 
   useEffect(() => {
     let alive = true;
@@ -92,10 +110,21 @@ export default function Chat({ userId, onBack, onToast, onGotoFriends }) {
     [draft, busy, userId, onToast]
   );
 
+  if (checking) {
+    return (
+      <div className="page">
+        <PageHead crumb={['实验室', '好友', '聊天']} onBack={onBack} aside={<ModeChip mode={mode} />} />
+        <main className="page__body chat__body">
+          <div className="tagempty"><p>正在确认好友关系…</p></div>
+        </main>
+      </div>
+    );
+  }
+
   if (!friend) {
     return (
       <div className="page">
-        <PageHead crumb={['实验室', '好友', '聊天']} onBack={onBack} aside={<ModeChip mode="mock" />} />
+        <PageHead crumb={['实验室', '好友', '聊天']} onBack={onBack} aside={<ModeChip mode={mode} />} />
         <main className="page__body chat__body">
           <div className="tagempty">
             <p>你们还不是好友。</p>
@@ -116,7 +145,7 @@ export default function Chat({ userId, onBack, onToast, onGotoFriends }) {
       <PageHead
         crumb={['实验室', '好友', peer?.nickname || '聊天']}
         onBack={onBack}
-        aside={<ModeChip mode="mock" />}
+        aside={<ModeChip mode={mode} />}
       />
 
       <main className="page__body chat__body">

@@ -14,9 +14,17 @@ Ctrl+C 停止。停止后约 60 秒，节点会自动消失（观测窗口到期
 
 import json
 import ssl
+import sys
 import time
 import urllib.error
 import urllib.request
+
+# Windows 控制台默认 GBK，打印中文会乱码或崩；强制 utf-8（配合 bat 的 chcp 65001）
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding='utf-8', errors='replace')
+    except Exception:
+        pass
 
 BASE = 'https://gravity-backend.app.workbuddy.host'
 SHARECODE = 'QZ3NFC2EWD'

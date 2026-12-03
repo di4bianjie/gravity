@@ -20,6 +20,14 @@ import threading
 import time
 import urllib.request
 
+# Windows 控制台默认 GBK，直接打印中文会 UnicodeEncodeError 或乱码。
+# 强制 utf-8 输出，配合 bat 里的 chcp 65001 使用；真出错也不让程序崩。
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding='utf-8', errors='replace')
+    except Exception:
+        pass
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 BRIDGE = os.path.join(HERE, 'firmware', 'firmware-bridge.py')
 DEMO = os.path.join(HERE, 'web', 'demo-radar.py')
@@ -103,7 +111,6 @@ def main():
         print('  ⚠ 后端连不上。中继和演示都会失败，先解决网络再试。')
         print('    如果电脑开着代理软件，请关闭后再运行。')
         print()
-        input('  按回车退出…')
         return
 
     print('  启动服务…')

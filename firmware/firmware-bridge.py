@@ -32,6 +32,13 @@ import urllib.error
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+# Windows 控制台默认 GBK，打印中文会乱码或崩；强制 utf-8（配合 bat 的 chcp 65001）
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding='utf-8', errors='replace')
+    except Exception:
+        pass
+
 UPSTREAM = 'https://gravity-backend.app.workbuddy.host'
 SHARECODE = 'QZ3NFC2EWD'
 PORT = 9000

@@ -1,16 +1,25 @@
 @echo off
+REM Gravity firmware bridge - forwards board requests to the public backend
+REM Keep this file PURE ASCII (see start-all.bat note about cmd GBK mangling).
 chcp 65001 >nul
-title Gravity 固件中继（板子 → 公网后端）
-echo.
-echo  这个窗口负责把板子的请求转到公网后端。
-echo  保持它开着，关掉板子就断线了。
-echo.
+setlocal
 cd /d "%~dp0"
-python firmware-bridge.py
-if errorlevel 1 (
+set PYTHONIOENCODING=utf-8
+set PYTHONUTF8=1
+
+set "PYEXE=%USERPROFILE%\.workbuddy\binaries\python\versions\3.13.12\python.exe"
+if not exist "%PYEXE%" set "PYEXE=python"
+
+echo Starting firmware bridge on port 9000...
+echo Keep this window open while the board is running.
+echo.
+"%PYEXE%" -u firmware-bridge.py
+set RC=%ERRORLEVEL%
+if not "%RC%"=="0" (
   echo.
-  echo  没找到 python 命令。可用完整路径运行：
-  echo  "C:\Users\练晓莹\.workbuddy\binaries\python\versions\3.13.12\python.exe" firmware-bridge.py
+  echo [ERROR] exit code %RC%
+  echo Python not found or script failed. Edit PYEXE in this file if needed.
 )
 echo.
-pause
+echo Press any key to close...
+pause >nul

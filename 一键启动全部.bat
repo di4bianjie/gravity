@@ -1,12 +1,25 @@
 @echo off
+REM Gravity Lab - start all local services
+REM Keep this file PURE ASCII: Chinese chars in .bat get mangled by cmd.exe
+REM GBK code page and break command parsing (e.g. errors like "'\u8def' is not recognized").
 chcp 65001 >nul
-title Gravity 实验室 · 一键启动
+setlocal
 cd /d "%~dp0"
-python start-all.py
-if errorlevel 1 (
+set PYTHONIOENCODING=utf-8
+set PYTHONUTF8=1
+
+set "PYEXE=%USERPROFILE%\.workbuddy\binaries\python\versions\3.13.12\python.exe"
+if not exist "%PYEXE%" set "PYEXE=python"
+
+echo Starting Gravity Lab local services...
+echo.
+"%PYEXE%" -u start-all.py
+set RC=%ERRORLEVEL%
+if not "%RC%"=="0" (
   echo.
-  echo  没找到 python 命令。可用完整路径运行：
-  echo  "C:\Users\练晓莹\.workbuddy\binaries\python\versions\3.13.12\python.exe" start-all.py
+  echo [ERROR] exit code %RC%
+  echo Python not found or script failed. Edit PYEXE in this file if needed.
 )
 echo.
-pause
+echo Press any key to close...
+pause >nul

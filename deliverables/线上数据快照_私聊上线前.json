@@ -1,0 +1,87 @@
+{
+  "exported_at": "2026-12-03 14:57:22",
+  "accounts": [
+    {
+      "username": "demo_me",
+      "uid": 18,
+      "nickname": "demo_me",
+      "tags": [
+        "微积分",
+        "深度学习"
+      ],
+      "public": true,
+      "discover": true,
+      "incoming": [],
+      "outgoing": [
+        {
+          "id": 2,
+          "sender_uid": 18,
+          "recipient_uid": 19,
+          "message": "雷达上看到你，加个好友",
+          "status": "accepted",
+          "handled_at": 1796279489,
+          "created_at": 1796279489,
+          "updated_at": 1796279489,
+          "revision": 2,
+          "sender_nickname": "demo_me",
+          "recipient_nickname": "demo_peer"
+        },
+        {
+          "id": 1,
+          "sender_uid": 18,
+          "recipient_uid": 19,
+          "message": "雷达上看到你，想加个好友",
+          "status": "rejected",
+          "handled_at": 1796279489,
+          "created_at": 1796279048,
+          "updated_at": 1796279489,
+          "revision": 2,
+          "sender_nickname": "demo_me",
+          "recipient_nickname": "demo_peer"
+        }
+      ]
+    },
+    {
+      "username": "demo_peer",
+      "uid": 19,
+      "nickname": "demo_peer",
+      "tags": [
+        "人机交互",
+        "概率统计",
+        "微积分",
+        "线性代数"
+      ],
+      "public": true,
+      "discover": true,
+      "incoming": [
+        {
+          "id": 2,
+          "sender_uid": 18,
+          "recipient_uid": 19,
+          "message": "雷达上看到你，加个好友",
+          "status": "accepted",
+          "handled_at": 1796279489,
+          "created_at": 1796279489,
+          "updated_at": 1796279489,
+          "revision": 2,
+          "sender_nickname": "demo_me",
+          "recipient_nickname": "demo_peer"
+        },
+        {
+          "id": 1,
+          "sender_uid": 18,
+          "recipient_uid": 19,
+          "message": "雷达上看到你，想加个好友",
+          "status": "rejected",
+          "handled_at": 1796279489,
+          "created_at": 1796279048,
+          "updated_at": 1796279489,
+          "revision": 2,
+          "sender_nickname": "demo_me",
+          "recipient_nickname": "demo_peer"
+        }
+      ],
+      "outgoing": []
+    }
+  ]
+}

@@ -7,7 +7,7 @@ import { fetchMatches, loadState, buildVector, loadSearchHistory } from '../inte
  * 一对一私聊 /chat/:userId
  *
  * 消息只在好友之间允许；不是好友时给一个明确的出口，不是空白页。
- * 刷新还在（本地存储），但没有实时推送 —— 页面上写明这一点。
+ * 正式模式消息存后端（跨设备可见）；演示模式存本机（换设备会丢）。
  */
 
 function timeText(at) {
@@ -71,15 +71,29 @@ export default function Chat({ userId, onBack, onToast, onGotoFriends, api = nul
 
   useEffect(() => {
     let alive = true;
-    loadThread(userId).then((list) => {
-      if (!alive) return;
-      setMessages(list);
-      setPhase('ready');
-    });
+    async function loadMessages() {
+      try {
+        if (isLive) {
+          const list = await api.messages(userId);
+          if (!alive) return;
+          setMessages(list);
+          await api.markRead(userId).catch(() => {});
+        } else {
+          const list = await loadThread(userId);
+          if (!alive) return;
+          setMessages(list);
+        }
+      } catch (error) {
+        if (alive) onToast?.(error?.message || '消息读取失败。');
+      } finally {
+        if (alive) setPhase('ready');
+      }
+    }
+    loadMessages();
     return () => {
       alive = false;
     };
-  }, [userId]);
+  }, [isLive, api, userId, onToast]);
 
   useEffect(() => {
     bottom.current?.scrollIntoView({ block: 'end' });
@@ -92,22 +106,28 @@ export default function Chat({ userId, onBack, onToast, onGotoFriends, api = nul
       if (!text || busy) return;
       setBusy(true);
       setDraft('');
-      // 先上屏再等回执：本机消息没有延迟，等网络会让输入框卡住
-      setMessages((prev) => [
-        ...prev,
-        { id: `tmp_${Date.now()}`, from: 'me', text, at: Date.now() }
-      ]);
       try {
-        const result = await sendMessage({ userId, text });
-        if (!result.ok) onToast?.(result.message);
-        else setMessages((prev) => prev.concat(result.reply ? [result.reply] : []));
+        if (isLive) {
+          // 正式模式：以服务器回执为准，避免失败时显示一条不存在的消息
+          const sent = await api.sendMessage(userId, text);
+          setMessages((prev) => prev.concat(sent));
+        } else {
+          // 演示模式：先上屏，本机消息没有延迟
+          setMessages((prev) => [
+            ...prev,
+            { id: `tmp_${Date.now()}`, from: 'me', text, at: Date.now() }
+          ]);
+          const result = await sendMessage({ userId, text });
+          if (!result.ok) onToast?.(result.message);
+          else setMessages((prev) => prev.concat(result.reply ? [result.reply] : []));
+        }
       } catch (error) {
         onToast?.(error?.message || '发送失败。');
       } finally {
         setBusy(false);
       }
     },
-    [draft, busy, userId, onToast]
+    [draft, busy, userId, onToast, isLive, api]
   );
 
   if (checking) {
@@ -199,9 +219,15 @@ export default function Chat({ userId, onBack, onToast, onGotoFriends, api = nul
         </form>
 
         <p className="xcard__note">
-          消息只存在本机，刷新还在，但没有实时推送。
-          <strong>【等待后端接口对接】</strong>
-          <code>GET/POST /api/v1/chat/{'{userId}'}/messages</code>
+          {isLive ? (
+            <>会话保存在服务器，换设备登录同一账号仍能看到。新消息需要刷新或重进会话才会出现。</>
+          ) : (
+            <>
+              消息只存在本机，刷新还在，但换设备会丢。
+              <strong>【演示模式】</strong>
+              <code>POST /api/v1/messages</code>
+            </>
+          )}
         </p>
       </main>
     </div>

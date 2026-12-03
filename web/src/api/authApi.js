@@ -376,6 +376,38 @@ export function createAuthClient({
       });
     },
 
+    /** 好友私聊：读取与某人的会话（后端按时间正序返回） */
+    async messages(peerUid, { offset = 0, limit = 100, signal } = {}) {
+      const params = new URLSearchParams({ offset: String(offset), limit: String(limit) });
+      const data = await request(`/messages/${encodeURIComponent(peerUid)}?${params}`, {
+        authenticated: true,
+        signal
+      });
+      return Array.isArray(data) ? data : data?.items || [];
+    },
+
+    /** 发消息：只有好友能发，后端返回 201 */
+    async sendMessage({ recipientUid, recipient_uid = recipientUid, body }) {
+      if (!Number.isFinite(Number(recipient_uid)) || Number(recipient_uid) < 1) {
+        throw new AuthError('对方的用户编号无效。', 'INVALID_RECIPIENT');
+      }
+      const text = String(body || '').trim();
+      if (!text) throw new AuthError('消息不能为空。', 'EMPTY_MESSAGE');
+      return request('/messages', {
+        method: 'POST',
+        body: { recipient_uid: Number(recipient_uid), body: text },
+        authenticated: true
+      });
+    },
+
+    /** 把对方发来的消息标为已读 */
+    async markRead(peerUid) {
+      return request(`/messages/read/${encodeURIComponent(peerUid)}`, {
+        method: 'PUT',
+        authenticated: true
+      });
+    },
+
     async restore() {
       const saved = readSession();
       if (!saved) return null;

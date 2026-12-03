@@ -327,6 +327,46 @@ export function createBackend({ baseUrl = API_BASE, onExpired = () => {} } = {})
       }
     },
 
+    /** 私聊：后端消息 → 页面消息结构 */
+    async messages(peerUid, signal) {
+      try {
+        const items = await client.messages(peerUid, { signal });
+        return (Array.isArray(items) ? items : []).map((item) => ({
+          id: item.id,
+          from: item.mine ? 'me' : 'peer',
+          text: item.body || '',
+          at: Number(item.created_at) * 1000 || Date.now()
+        }));
+      } catch (error) {
+        if (error instanceof AuthError) return guard(error);
+        throw error;
+      }
+    },
+
+    async sendMessage(peerUid, text) {
+      try {
+        const data = await client.sendMessage({ recipient_uid: peerUid, body: text });
+        return {
+          id: data?.id,
+          from: 'me',
+          text: data?.body ?? text,
+          at: Number(data?.created_at) * 1000 || Date.now()
+        };
+      } catch (error) {
+        if (error instanceof AuthError) return guard(error);
+        throw error;
+      }
+    },
+
+    async markRead(peerUid) {
+      try {
+        await client.markRead(peerUid);
+      } catch (error) {
+        if (error instanceof AuthError) return guard(error);
+        throw error;
+      }
+    },
+
     async publicProfile(uid, signal) {
       const id = Number(uid);
       if (!Number.isFinite(id) || id < 1) throw new Error('用户编号无效。');

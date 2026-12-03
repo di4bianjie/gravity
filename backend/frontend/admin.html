@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravity · 账号管理后台</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--line:#e3e6ea;--ink:#1c2430;--mut:#68738a;--accent:#3a6df0;--danger:#d93b3b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:24px;margin:0 0 6px}h2{font-size:16px;margin:0 0 14px}
+.sub{color:var(--mut);margin:0 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input,select{padding:9px 11px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+input:focus{outline:2px solid #c9d8ff;border-color:var(--accent)}
+button{padding:9px 15px;border:0;border-radius:8px;background:var(--accent);color:#fff;font:inherit;cursor:pointer}
+button:hover{filter:brightness(.94)}button.ghost{background:#eef2f9;color:var(--ink)}
+button.danger{background:var(--danger)}button:disabled{opacity:.5;cursor:not-allowed}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--mut);font-weight:600;white-space:nowrap}tr:hover td{background:#fafbfd}
+.tag{display:inline-block;background:#eef2f9;border-radius:20px;padding:2px 9px;margin:1px 3px 1px 0;font-size:12px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.kpi div{background:#f9fafc;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font-size:22px}.kpi span{color:var(--mut);font-size:12px}
+.msg{padding:10px 12px;border-radius:8px;margin:10px 0;display:none}
+.msg.ok{display:block;background:#eaf7ef;color:#1d7a40}.msg.err{display:block;background:#fdecec;color:#b32626}
+.hint{color:var(--mut);font-size:12px;margin-top:8px}
+code{background:#f2f4f7;padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Gravity · 账号管理后台</h1>
+  <p class="sub">查看所有注册用户、重置密码、修改资料、删除账号、导出数据。</p>
+
+  <div class="card">
+    <h2>管理员登录</h2>
+    <div class="row">
+      <input id="secret" type="password" placeholder="输入管理员口令" style="min-width:260px">
+      <button id="btn-login">解锁后台</button>
+      <span class="hint">口令由部署时设置（GRAVITY_ADMIN_SECRET）</span>
+    </div>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div id="panel" style="display:none">
+    <div class="card">
+      <h2>数据概览</h2>
+      <div class="kpi" id="kpis"></div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <h2 style="margin:0">注册用户 <span id="total" class="hint"></span></h2>
+        <div class="row">
+          <input id="filter" placeholder="按用户名/昵称筛选" style="min-width:200px">
+          <button class="ghost" id="btn-refresh">刷新</button>
+          <button class="ghost" id="btn-export">导出 JSON</button>
+        </div>
+      </div>
+      <table>
+        <thead><tr><th>ID</th><th>用户名</th><th>昵称</th><th>标签</th><th>公开</th><th>注册时间</th><th>操作</th></tr></thead>
+        <tbody id="users"></tbody>
+      </table>
+      <p class="hint">密码以加盐哈希存储，无法查看原文；可用「重置密码」设置新密码。</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const BASE = location.origin;
+let SECRET = sessionStorage.getItem('gravity_admin_secret') || '';
+const $ = (id) => document.getElementById(id);
+function say(text, ok) { const m=$('msg'); m.textContent=text; m.className='msg '+(ok?'ok':'err'); }
+async function api(path, method='GET', body) {
+  const r = await fetch(BASE+'/api/v1/admin'+path, {
+    method, headers:{'Content-Type':'application/json','X-Admin-Secret':SECRET},
+    body: body===undefined?undefined:JSON.stringify(body), cache:'no-store'
+  });
+  const d = await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(d.error?.message||('HTTP '+r.status));
+  return d;
+}
+function fmt(ts){return ts?new Date(ts*1000).toLocaleString('zh-CN'):'—'}
+function render(users){
+  const kw=$('filter').value.trim().toLowerCase();
+  const rows=users.filter(u=>!kw||u.username.toLowerCase().includes(kw)||(u.nickname||'').toLowerCase().includes(kw));
+  $('total').textContent='共 '+users.length+' 人';
+  $('users').innerHTML=rows.length?rows.map(u=>`<tr>
+    <td>${u.uid}</td><td>${esc(u.username)}</td><td>${esc(u.nickname||'')}</td>
+    <td>${(u.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</td>
+    <td>${u.public?'<span class="tag">公开</span>':'<span class="tag">私密</span>'}</td>
+    <td>${fmt(u.created_at)}</td>
+    <td class="row">
+      <button class="ghost" onclick="resetPwd(${u.uid})">重置密码</button>
+      <button class="danger" onclick="delUser(${u.uid},'${esc(u.username)}')">删除</button>
+    </td></tr>`).join(''):'<tr><td colspan="7">没有匹配的用户</td></tr>';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function load(){
+  try{
+    const [stats,users]=await Promise.all([api('/stats'),api('/users')]);
+    $('kpis').innerHTML=Object.entries(stats).map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join('');
+    window._users=users.users; render(window._users);
+    say('已加载 '+users.total+' 个账号',true);
+  }catch(e){say('加载失败：'+e.message,false)}
+}
+async function resetPwd(uid){
+  const p=prompt('输入新密码（至少 6 位）：'); if(!p)return;
+  try{await api('/users/'+uid+'/password','PUT',{password:p});say('已重置 uid='+uid+' 的密码',true)}
+  catch(e){say(e.message,false)}
+}
+async function delUser(uid,name){
+  if(!confirm('确定删除账号「'+name+'」（uid='+uid+'）？此操作不可恢复。'))return;
+  try{await api('/users/'+uid,'DELETE');say('已删除 '+name,true);load()}
+  catch(e){say(e.message,false)}
+}
+async function exportAll(){
+  try{
+    const d=await api('/export');
+    const blob=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download='gravity-accounts-'+new Date().toISOString().slice(0,10)+'.json';a.click();
+    say('已导出',true);
+  }catch(e){say(e.message,false)}
+}
+$('btn-login').onclick=async()=>{
+  SECRET=$('secret').value.trim(); if(!SECRET){say('请输入管理员口令',false);return}
+  try{await api('/stats');sessionStorage.setItem('gravity_admin_secret',SECRET);
+    $('panel').style.display='block';load()}
+  catch(e){say('验证失败：'+e.message,false)}
+};
+$('btn-refresh').onclick=load;
+$('btn-export').onclick=exportAll;
+$('filter').oninput=()=>window._users&&render(window._users);
+if(SECRET){$('panel').style.display='block';load()}
+</script>
+</body>
+</html>

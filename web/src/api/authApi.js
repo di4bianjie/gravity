@@ -160,7 +160,7 @@ export function createAuthClient({
     return null;
   }
 
-  async function request(path, { method = 'GET', body, authenticated = false, signal, keepSessionOn401 = false } = {}) {
+  async function request(path, { method = 'GET', body, authenticated = false, signal, keepSessionOn401 = false, noShareCode = false } = {}) {
     const headers = {};
     let usedToken = null;
     if (body !== undefined) headers['Content-Type'] = 'application/json';
@@ -184,7 +184,7 @@ export function createAuthClient({
     }
 
     try {
-      const url = withShareCode(`${base}/api/v1${path}`);
+      const url = noShareCode ? `${base}/api/v1${path}` : withShareCode(`${base}/api/v1${path}`);
       const finalUrl = usedToken ? url + (url.includes('?') ? '&' : '?') + 'token=' + encodeURIComponent(usedToken) : url;
       const response = await fetchImpl(finalUrl, {
         method,
@@ -253,7 +253,9 @@ export function createAuthClient({
       const query = new URLSearchParams(
         Object.entries(fields).filter(([, value]) => value !== null && value !== undefined)
       );
-      return request(`/users/check?${query}`);
+      // 后端查重接口严格校验 query 只能有 username/email/phone，
+      // 带上 sharecode 会被 422 拒绝。这里跳过自动注入。
+      return request(`/users/check?${query}`, { noShareCode: true });
     },
 
     async login(account, password, { legacy = false } = {}) {

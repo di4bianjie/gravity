@@ -280,6 +280,64 @@ export function createBackend({ baseUrl = API_BASE, onExpired = () => {} } = {})
       }
     },
 
+    /* ---------------- 好友 / 交流申请 ---------------- */
+
+    /** 雷达节点 → 后端 contact-requests 的数字 uid */
+    async createContact(person, message = '') {
+      const uid = Number(person?.recipient_uid ?? person?.user_id ?? person?.uid);
+      if (!Number.isFinite(uid) || uid < 1) {
+        throw new Error('对方的用户编号无效，不能发送申请。');
+      }
+      try {
+        return await client.createContact({ recipient_uid: uid, message });
+      } catch (error) {
+        if (error instanceof AuthError) return guard(error);
+        throw error;
+      }
+    },
+
+    async contacts(direction = 'incoming', signal) {
+      try {
+        const items = await client.contacts(direction, { signal });
+        return (Array.isArray(items) ? items : []).map((item) => ({
+          id: item.id,
+          userId: String(item.sender_uid || item.recipient_uid || ''),
+          otherUid: Number(
+            direction === 'incoming' ? item.sender_uid : item.recipient_uid
+          ),
+          nickname: (direction === 'incoming' ? item.sender_nickname : item.recipient_nickname) || '同学',
+          message: item.message || '',
+          status: item.status,
+          revision: Number(item.revision) || 1,
+          createdAt: (Number(item.created_at) || 0) * 1000,
+          direction
+        }));
+      } catch (error) {
+        if (error instanceof AuthError) return guard(error);
+        throw error;
+      }
+    },
+
+    async updateContact(itemId, action, revision) {
+      try {
+        return await client.updateContact(itemId, action, revision);
+      } catch (error) {
+        if (error instanceof AuthError) return guard(error);
+        throw error;
+      }
+    },
+
+    async publicProfile(uid, signal) {
+      const id = Number(uid);
+      if (!Number.isFinite(id) || id < 1) throw new Error('用户编号无效。');
+      try {
+        return await client.publicProfile(id, signal);
+      } catch (error) {
+        if (error instanceof AuthError) return guard(error);
+        throw error;
+      }
+    },
+
     /** 保存名片：只提交页面真正改过的字段，其余留给后端保持原值 */
     async saveProfile(patch = {}) {
       const body = {};

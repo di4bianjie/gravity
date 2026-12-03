@@ -727,6 +727,8 @@ export default function App({ mode }) {
             onGotoChat={toChat}
             onGotoRadar={toRadar}
             me={session?.user?.username || ''}
+            api={api}
+            mode={mode}
           />
         ) : null}
 

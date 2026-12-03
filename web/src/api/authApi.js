@@ -339,6 +339,43 @@ export function createAuthClient({
       });
     },
 
+    /** 公开资料：只含对方主动公开的字段，未公开的用户返回 404 */
+    async publicProfile(uid, signal) {
+      return request(`/users/${encodeURIComponent(uid)}`, { authenticated: true, signal });
+    },
+
+    /** 发起好友/交流申请。recipient_uid 是后端的数字 uid。 */
+    async createContact({ recipientUid, recipient_uid = recipientUid, message = '' } = {}) {
+      if (!Number.isFinite(Number(recipient_uid)) || Number(recipient_uid) < 1) {
+        throw new AuthError('对方的用户编号无效，无法发送申请。', 'INVALID_RECIPIENT');
+      }
+      return request('/contact-requests', {
+        method: 'POST',
+        body: { recipient_uid: Number(recipient_uid), message: String(message).slice(0, 500) },
+        authenticated: true
+      });
+    },
+
+    /** direction: incoming（找我） | outgoing（我发的） */
+    async contacts(direction = 'incoming', { offset = 0, limit = 50, signal } = {}) {
+      const params = new URLSearchParams({
+        direction: direction === 'outgoing' ? 'outgoing' : 'incoming',
+        offset: String(offset),
+        limit: String(limit)
+      });
+      const data = await request(`/contact-requests?${params}`, { authenticated: true, signal });
+      return Array.isArray(data) ? data : data?.items || [];
+    },
+
+    /** action: accept | reject | cancel；revision 来自列表项，防并发覆盖 */
+    async updateContact(itemId, action, revision) {
+      return request(`/contact-requests/${encodeURIComponent(itemId)}`, {
+        method: 'PUT',
+        body: { action, revision: Number(revision) },
+        authenticated: true
+      });
+    },
+
     async restore() {
       const saved = readSession();
       if (!saved) return null;

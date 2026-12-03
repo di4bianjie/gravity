@@ -25,7 +25,8 @@ function since(at) {
  * 四段：找同学（搜索）、待处理申请、我的好友、我发出的申请。
  * 搜索支持用户名、邮箱、手机号、昵称与院系，结果里的联系方式一律脱敏。
  */
-export default function Friends({ onBack, onToast, onGotoChat, onGotoRadar, me }) {
+export default function Friends({ onBack, onToast, onGotoChat, onGotoRadar, me, api = null, mode = 'mock' }) {
+  const isLive = mode === 'live' && Boolean(api);
   const [data, setData] = useState(() => socialSummary());
   const [busy, setBusy] = useState('');
   const [query, setQuery] = useState('');
@@ -37,10 +38,48 @@ export default function Friends({ onBack, onToast, onGotoChat, onGotoRadar, me }
   const kickTimer = useRef(0);
   const searchRef = useRef(null);
 
+  /** 正式模式：申请和好友关系都来自后端 contact_requests；mock 模式仍用本机目录 */
+  const loadData = useCallback(async () => {
+    if (!isLive) {
+      setData(socialSummary());
+      return;
+    }
+    try {
+      const [incomingRaw, outgoingRaw] = await Promise.all([
+        api.contacts('incoming'),
+        api.contacts('outgoing')
+      ]);
+      const asReq = (item) => ({
+        id: item.id,
+        userId: item.userId,
+        nickname: item.nickname,
+        department: '',
+        note: item.message || '',
+        username: '',
+        revision: item.revision
+      });
+      const accepted = [...incomingRaw, ...outgoingRaw]
+        .filter((item) => item.status === 'accepted')
+        .map((item) => ({
+          userId: String(item.otherUid),
+          nickname: item.nickname,
+          department: '',
+          addedAt: item.createdAt
+        }));
+      setData({
+        friends: accepted,
+        incoming: incomingRaw.filter((i) => i.status === 'pending').map(asReq),
+        outgoing: outgoingRaw.filter((i) => i.status === 'pending').map(asReq)
+      });
+    } catch (error) {
+      onToast?.(error?.message || '读取好友申请失败。');
+    }
+  }, [isLive, api, onToast]);
+
   useEffect(() => {
-    setData(socialSummary());
+    loadData();
     return () => window.clearTimeout(kickTimer.current);
-  }, []);
+  }, [loadData]);
 
   const runSearch = useCallback(
     async (keyword) => {
@@ -86,10 +125,18 @@ export default function Friends({ onBack, onToast, onGotoChat, onGotoRadar, me }
   async function respond(req, accept) {
     setBusy(req.id);
     try {
+      if (isLive) {
+        await api.updateContact(req.id, accept ? 'accept' : 'reject', req.revision);
+        onToast?.(accept ? '已同意，好友关系已更新。' : '已拒绝这条申请。');
+        await loadData();
+        return;
+      }
       const result = await respondRequest({ requestId: req.id, accept });
       onToast?.(result.message);
       setData(socialSummary());
       if (query.trim()) await runSearch(query);
+    } catch (error) {
+      onToast?.(error?.message || '处理申请失败，请稍后重试。');
     } finally {
       setBusy('');
     }
@@ -137,7 +184,7 @@ export default function Friends({ onBack, onToast, onGotoChat, onGotoRadar, me }
             <button className="btn btn--ghost btn--sm" type="button" onClick={onGotoRadar}>
               去雷达找同频的人
             </button>
-            <ModeChip mode="mock" />
+            <ModeChip mode={mode} />
           </>
         }
       />
@@ -424,20 +471,29 @@ export default function Friends({ onBack, onToast, onGotoChat, onGotoRadar, me }
         ) : null}
 
         <p className="xcard__note">
-          搜索目录与好友关系目前保存在本机，换设备会丢。
-          <strong>【等待后端接口对接】</strong>
-          <code>GET /api/v1/users/search</code> · <code>POST /api/v1/friends/requests</code>
-          <button
-            type="button"
-            className="linkbtn"
-            onClick={() => {
-              seedIncomingRequest();
-              setData(socialSummary());
-              onToast?.('已生成一条待处理的好友申请。');
-            }}
-          >
-            演示：模拟收到一条申请
-          </button>
+          {isLive ? (
+            <>
+              好友申请与好友关系保存在服务器，换设备不会丢。雷达上发出申请后，对方在这里点「同意」即可成为好友。
+              <button type="button" className="linkbtn" onClick={loadData}>刷新列表</button>
+            </>
+          ) : (
+            <>
+              搜索目录与好友关系目前保存在本机，换设备会丢。
+              <strong>【演示模式】</strong>
+              <code>GET /api/v1/users/search</code> · <code>POST /api/v1/friends/requests</code>
+              <button
+                type="button"
+                className="linkbtn"
+                onClick={() => {
+                  seedIncomingRequest();
+                  setData(socialSummary());
+                  onToast?.('已生成一条待处理的好友申请。');
+                }}
+              >
+                演示：模拟收到一条申请
+              </button>
+            </>
+          )}
         </p>
       </main>
     </div>

@@ -338,6 +338,30 @@ export default function Lab({
             </div>
           </header>
 
+          {/* 手机专用紧凑操作条：≤640px 才显示，桌面端完全隐藏。
+              顶栏在这个断点被收掉，登录/账号/标签/偏好/好友/台灯需要一条留在手边的路。
+              所有按钮复用顶栏同一批回调，功能不增不减。 */}
+          <div className="mobile-bar" aria-label="手机快捷操作">
+            {user ? (
+              <>
+                <button type="button" onClick={onGotoTags}>兴趣标签</button>
+                <button type="button" onClick={onGotoPrefs}>偏好</button>
+                <button type="button" onClick={onGotoFriends}>好友</button>
+                <button
+                  type="button"
+                  className={lampOn ? 'is-on' : ''}
+                  aria-pressed={lampOn}
+                  onClick={toggleLamp}
+                >
+                  台灯{lampOn ? '开' : '关'}
+                </button>
+                <button type="button" onClick={onLogout}>退出</button>
+              </>
+            ) : (
+              <button type="button" onClick={onAuth}>登录 / 注册</button>
+            )}
+          </div>
+
           <section className="hero" aria-label="实验室导语">
             <p className="hero__eyebrow">东南大学 · 校园学术交流平台</p>
             <h1 className="hero__title">

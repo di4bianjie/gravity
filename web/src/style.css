@@ -330,9 +330,69 @@ canvas {
    原来 meta 一行 8 枚 chip 在 390 宽下宽到 509，把整个页面撑出横向滚动条。
    入口没有丢：兴趣标签 / 偏好开关 / 好友 / 雷达都在 01–04 里的书桌和雷达上，
    而且偏好设置页页头自己也有「兴趣标签 / 好友 / 去看雷达」。 */
+/* 手机快捷条：桌面端一律隐藏，只有窄屏才出现 */
+.mobile-bar {
+  display: none;
+}
+
 @media (max-width: 640px) {
   .topbar {
     display: none;
+  }
+
+  .mobile-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 46;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    background: rgba(18, 15, 12, 0.82);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    scrollbar-width: none;
+  }
+
+  .mobile-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mobile-bar button {
+    flex: 0 0 auto;
+    min-height: 36px;
+    padding: 7px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #f4efe6;
+    font-size: 13px;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .mobile-bar button.is-on {
+    border-color: #e0a054;
+    color: #ffd9a0;
+  }
+
+  .mobile-bar button:active {
+    background: rgba(224, 160, 84, 0.28);
+  }
+
+  /* 给顶部快捷条让出空间，避免 3D 场景顶端被盖住而无法点击 */
+  .home__canvas {
+    top: 52px;
+  }
+
+  /* 触控目标放大：手机上正文与按钮都更好点 */
+  .dock__item {
+    min-height: 56px;
   }
 }
 

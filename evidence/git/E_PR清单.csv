@@ -3,4 +3,4 @@
 #2,feat/assets-gravity-lab-pack,D,官文婧(davidggg314),2026-11-19 00:15已合并(b054139),E刘慧(zhiyuanqing) APPROVED,主库CI:修复cp1252中文输出后 Actions run 44451931013 全绿(success),https://github.com/di4bianjie/gravity/pull/2
 #3,feat(backend): 交付后端源码、接口答复与验收材料,B,刘昊昱(haoyuliu109),2026-11-19 22:03已合并(b349c0c),E刘慧(zhiyuanqing) APPROVED+复核评论,合并后主库CI: Actions run 10 success(docs push run 9 亦绿),https://github.com/di4bianjie/gravity/pull/3
 #4,Feat/a sprint 3 6 acceptance,A,朱墨涵(zhumohan632-rgb),2026-11-25 已合并(408a1f87),E刘慧(zhiyuanqing) APPROVED,合并后主库CI run 15(success,待确认),https://github.com/di4bianjie/gravity/pull/4
-#5,前端修复+后端补充升级(混PR),C(含后端部署补充),练晓莹/2641215315-hub,2026-12-06 已Close未merged(有效内容由E收敛进main f3696a2),E刘慧(zhiyuanqing) 收敛说明评论7451957076,收敛后build:live通过77模块+端到端接口全200,https://github.com/di4bianjie/gravity/pull/5
+#5,前端修复+后端补充升级(混PR),C(含后端部署补充),练晓莹/2641215315-hub,2026-12-06 仍open(处置权归C;有效内容由E归位进main f3696a2),E刘慧(zhiyuanqing) 中立告知评论7451957076,归位后build:live通过77模块+端到端接口全200;贡献归属见E_贡献归属声明_2026-12-06.md,https://github.com/di4bianjie/gravity/pull/5

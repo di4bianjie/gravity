@@ -27,6 +27,7 @@ export default function Lab({
   onLogout,
   onGotoTags,
   onGotoPrefs,
+  onGotoFriends,
   onGotoRadar
 }) {
   const [hover, setHover] = useState(null);
@@ -204,15 +205,28 @@ export default function Lab({
               <span className="chip__label">偏好开关</span>
             </button>
           ) : null}
+          {/* 好友入口：原先进好友页要从引导浮层里绕，直接放顶栏常驻 */}
+          {user ? (
+            <button
+              type="button"
+              className="chip chip--tags"
+              onClick={onGotoFriends}
+              aria-label="打开好友页"
+              data-guide="topbar-friends"
+            >
+              <span aria-hidden="true">♧</span>
+              <span className="chip__label">好友</span>
+            </button>
+          ) : null}
           <span className="chip chip--plain chip--geo">南京 · 32.06°N 118.79°E</span>
               <span className={`chip ${mode === 'live' ? 'chip--moss' : 'chip--accent'} chip--mode`}>
             <i className="dot dot--live" aria-hidden="true" />
-            {mode === 'live' ? '正式接口' : '模拟数据'}
+            {mode === 'live' ? '已连接' : '演示模式'}
           </span>
           {/* 网页不与硬件配对：LED 由 A 板收后端的 feedback 自己闪，前端只读 /radar。
               写「未连接」会让人以为还差一次配对，联调时最容易被误判。 */}
           <span className="chip chip--plain chip--rig">
-            {mode === 'live' ? 'LED 反馈 · 硬件独立' : '实体雷达 · 未接入'}
+            {mode === 'live' ? '设备反馈 · 实时同步' : '设备反馈 · 演示中'}
           </span>
 
               <button
@@ -324,6 +338,30 @@ export default function Lab({
             </div>
           </header>
 
+          {/* 手机专用紧凑操作条：≤640px 才显示，桌面端完全隐藏。
+              顶栏在这个断点被收掉，登录/账号/标签/偏好/好友/台灯需要一条留在手边的路。
+              所有按钮复用顶栏同一批回调，功能不增不减。 */}
+          <div className="mobile-bar" aria-label="手机快捷操作">
+            {user ? (
+              <>
+                <button type="button" onClick={onGotoTags}>兴趣标签</button>
+                <button type="button" onClick={onGotoPrefs}>偏好</button>
+                <button type="button" onClick={onGotoFriends}>好友</button>
+                <button
+                  type="button"
+                  className={lampOn ? 'is-on' : ''}
+                  aria-pressed={lampOn}
+                  onClick={toggleLamp}
+                >
+                  台灯{lampOn ? '开' : '关'}
+                </button>
+                <button type="button" onClick={onLogout}>退出</button>
+              </>
+            ) : (
+              <button type="button" onClick={onAuth}>登录 / 注册</button>
+            )}
+          </div>
+
           <section className="hero" aria-label="实验室导语">
             <p className="hero__eyebrow">东南大学 · 校园学术交流平台</p>
             <h1 className="hero__title">
@@ -351,6 +389,13 @@ export default function Lab({
                 onClick={() => enter('community')}
               >
                 翻一翻书架
+              </button>
+              <button
+                className="btn btn--ghost"
+                type="button"
+                onClick={onGotoFriends}
+              >
+                好友与私聊
               </button>
             </div>
             <p className="hero__hint">

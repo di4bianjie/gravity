@@ -7,8 +7,16 @@
  *   2. token() / expire() —— 页面层需要知道「当前是否已登录」与主动清场
  *   3. saveTags 等业务封装放在 backend.js，本文件只管 HTTP 与契约
  *
- * 约定：baseUrl 是后端 origin，不带 /api/v1；令牌存 sessionStorage，1 小时有效。
+ * 约定：baseUrl 是后端 origin，不带 /api/v1；令牌优先存 localStorage（跨关闭网页仍保留），
+ * 隐私模式下退回 sessionStorage，1 小时有效。
  */
+
+/** 公网发布地址需要分享码，前端每次请求自动带上，用户无感 */
+const SHARE_CODE = (import.meta.env.VITE_API_SHARECODE || '').trim();
+function withShareCode(url) {
+  if (!SHARE_CODE) return url;
+  return url + (url.includes('?') ? '&' : '?') + 'sharecode=' + encodeURIComponent(SHARE_CODE);
+}
 
 export class AuthError extends Error {
   constructor(message, code, status = 0) {
@@ -76,9 +84,30 @@ export function radarPollDelay(result) {
   return result.ttl_seconds === 0 ? 5000 : 2000;
 }
 
+/**
+ * 令牌要能跨「关掉网页再打开」存活，所以优先用 localStorage。
+ * sessionStorage 只在关闭标签页时清空，会让人每次重开都得重新登录。
+ * 隐私模式可能禁掉 localStorage，这时退回 sessionStorage，至少本页内可用。
+ */
+function pickStorage() {
+  try {
+    const ls = globalThis.localStorage;
+    const probe = '__gravity_probe__';
+    ls.setItem(probe, '1');
+    ls.removeItem(probe);
+    return ls;
+  } catch {
+    try {
+      return globalThis.sessionStorage;
+    } catch {
+      return { getItem: () => null, setItem: () => {}, removeItem: () => {} };
+    }
+  }
+}
+
 export function createAuthClient({
   baseUrl = '',
-  storage = globalThis.sessionStorage,
+  storage = pickStorage(),
   fetchImpl = globalThis.fetch,
   now = () => Date.now(),
   timeoutMs = 10000
@@ -100,11 +129,20 @@ export function createAuthClient({
   const key = `gravity.account.v1:${base || 'same-origin'}`;
 
   function clearSession() {
-    storage.removeItem(key);
+    try {
+      storage.removeItem(key);
+    } catch {
+      /* 清不掉也不该让页面崩 */
+    }
   }
 
   function readSession() {
-    const raw = storage.getItem(key);
+    let raw = null;
+    try {
+      raw = storage.getItem(key);
+    } catch {
+      return null;
+    }
     if (!raw) return null;
     try {
       const value = JSON.parse(raw);
@@ -122,7 +160,7 @@ export function createAuthClient({
     return null;
   }
 
-  async function request(path, { method = 'GET', body, authenticated = false, signal } = {}) {
+  async function request(path, { method = 'GET', body, authenticated = false, signal, keepSessionOn401 = false, noShareCode = false } = {}) {
     const headers = {};
     let usedToken = null;
     if (body !== undefined) headers['Content-Type'] = 'application/json';
@@ -146,7 +184,9 @@ export function createAuthClient({
     }
 
     try {
-      const response = await fetchImpl(`${base}/api/v1${path}`, {
+      const url = noShareCode ? `${base}/api/v1${path}` : withShareCode(`${base}/api/v1${path}`);
+      const finalUrl = usedToken ? url + (url.includes('?') ? '&' : '?') + 'token=' + encodeURIComponent(usedToken) : url;
+      const response = await fetchImpl(finalUrl, {
         method,
         headers,
         body: body === undefined ? undefined : JSON.stringify(body),
@@ -154,8 +194,10 @@ export function createAuthClient({
         credentials: 'omit',
         cache: 'no-store'
       });
-      if (response.status === 401 && authenticated && readSession()?.access_token === usedToken) {
-        clearSession();
+      if (response.status === 401 && authenticated && !keepSessionOn401) {
+        // 公网多实例偶发 401：只有本地令牌确实过期才清，别把用户误踢出去
+        const saved = readSession();
+        if (saved?.access_token === usedToken && saved.expires_at <= now()) clearSession();
       }
       let data;
       // 本地改动 3：204 无正文也要当成功。退出接口在部分实现里回 204，
@@ -211,7 +253,9 @@ export function createAuthClient({
       const query = new URLSearchParams(
         Object.entries(fields).filter(([, value]) => value !== null && value !== undefined)
       );
-      return request(`/users/check?${query}`);
+      // 后端查重接口严格校验 query 只能有 username/email/phone，
+      // 带上 sharecode 会被 422 拒绝。这里跳过自动注入。
+      return request(`/users/check?${query}`, { noShareCode: true });
     },
 
     async login(account, password, { legacy = false } = {}) {
@@ -226,13 +270,17 @@ export function createAuthClient({
       ) {
         throw new AuthError('登录响应格式不正确。', 'INVALID_RESPONSE');
       }
-      storage.setItem(
-        key,
-        JSON.stringify({
-          access_token: result.access_token,
-          expires_at: now() + result.expires_in * 1000
-        })
-      );
+      try {
+        storage.setItem(
+          key,
+          JSON.stringify({
+            access_token: result.access_token,
+            expires_at: now() + result.expires_in * 1000
+          })
+        );
+      } catch {
+        /* 存储被禁用或已满：本次仍算登录成功，只是关页后要重新登录 */
+      }
       return result;
     },
 
@@ -252,8 +300,137 @@ export function createAuthClient({
       return adaptRadar(await request('/radar', { authenticated: true, signal }));
     },
 
+    /**
+     * 学术问答（书架讨论区）：后端 GET /questions 只接受分页参数，
+     * 关键词在本地过滤，避免把不存在的 q 参数发给后端。
+     */
+    async questions({ q = '', offset = 0, limit = 50 } = {}, signal) {
+      const params = new URLSearchParams({ offset: String(offset), limit: String(limit) });
+      const data = await request(`/questions?${params}`, { authenticated: true, signal });
+      const items = Array.isArray(data) ? data : data?.items || [];
+      const kw = String(q || '').trim().toLowerCase();
+      if (!kw) return items;
+      return items.filter((item) =>
+        `${item.title || ''} ${item.body || ''} ${item.author_nickname || ''}`
+          .toLowerCase()
+          .includes(kw)
+      );
+    },
+
+    async ask({ title, body, sourceMistakeId = null } = {}) {
+      const payload = { title, body };
+      if (sourceMistakeId !== null && sourceMistakeId !== undefined) {
+        payload.source_mistake_id = sourceMistakeId;
+      }
+      return request('/questions', { method: 'POST', body: payload, authenticated: true });
+    },
+
+    async answers(qid, signal) {
+      const data = await request(`/questions/${encodeURIComponent(qid)}/answers`, {
+        authenticated: true,
+        signal
+      });
+      return Array.isArray(data) ? data : data?.items || [];
+    },
+
+    async answer(qid, body) {
+      return request(`/questions/${encodeURIComponent(qid)}/answers`, {
+        method: 'POST',
+        body: { body },
+        authenticated: true
+      });
+    },
+
+    /** 公开资料：只含对方主动公开的字段，未公开的用户返回 404 */
+    async publicProfile(uid, signal) {
+      return request(`/users/${encodeURIComponent(uid)}`, { authenticated: true, signal });
+    },
+
+    /** 找同学：按用户名 / 邮箱 / 手机号 / 昵称搜索，联系方式由后端脱敏 */
+    async searchUsers(q, by = 'username', { offset = 0, limit = 20, signal } = {}) {
+      const text = String(q || '').trim();
+      if (!text) return [];
+      const params = new URLSearchParams({
+        q: text, by, offset: String(offset), limit: String(limit)
+      });
+      const data = await request(`/users/search?${params}`, { authenticated: true, signal });
+      return Array.isArray(data) ? data : data?.items || [];
+    },
+
+    /** 发起好友/交流申请。recipient_uid 是后端的数字 uid。 */
+    async createContact({ recipientUid, recipient_uid = recipientUid, message = '' } = {}) {
+      if (!Number.isFinite(Number(recipient_uid)) || Number(recipient_uid) < 1) {
+        throw new AuthError('对方的用户编号无效，无法发送申请。', 'INVALID_RECIPIENT');
+      }
+      return request('/contact-requests', {
+        method: 'POST',
+        body: { recipient_uid: Number(recipient_uid), message: String(message).slice(0, 500) },
+        authenticated: true
+      });
+    },
+
+    /** direction: incoming（找我） | outgoing（我发的） */
+    async contacts(direction = 'incoming', { offset = 0, limit = 50, signal } = {}) {
+      const params = new URLSearchParams({
+        direction: direction === 'outgoing' ? 'outgoing' : 'incoming',
+        offset: String(offset),
+        limit: String(limit)
+      });
+      const data = await request(`/contact-requests?${params}`, { authenticated: true, signal });
+      return Array.isArray(data) ? data : data?.items || [];
+    },
+
+    /** action: accept | reject | cancel；revision 来自列表项，防并发覆盖 */
+    async updateContact(itemId, action, revision) {
+      return request(`/contact-requests/${encodeURIComponent(itemId)}`, {
+        method: 'PUT',
+        body: { action, revision: Number(revision) },
+        authenticated: true
+      });
+    },
+
+    /** 好友私聊：读取与某人的会话（后端按时间正序返回） */
+    async messages(peerUid, { offset = 0, limit = 100, signal } = {}) {
+      const params = new URLSearchParams({ offset: String(offset), limit: String(limit) });
+      const data = await request(`/messages/${encodeURIComponent(peerUid)}?${params}`, {
+        authenticated: true,
+        signal
+      });
+      return Array.isArray(data) ? data : data?.items || [];
+    },
+
+    /** 发消息：只有好友能发，后端返回 201 */
+    async sendMessage({ recipientUid, recipient_uid = recipientUid, body }) {
+      if (!Number.isFinite(Number(recipient_uid)) || Number(recipient_uid) < 1) {
+        throw new AuthError('对方的用户编号无效。', 'INVALID_RECIPIENT');
+      }
+      const text = String(body || '').trim();
+      if (!text) throw new AuthError('消息不能为空。', 'EMPTY_MESSAGE');
+      return request('/messages', {
+        method: 'POST',
+        body: { recipient_uid: Number(recipient_uid), body: text },
+        authenticated: true
+      });
+    },
+
+    /** 把对方发来的消息标为已读 */
+    async markRead(peerUid) {
+      return request(`/messages/read/${encodeURIComponent(peerUid)}`, {
+        method: 'PUT',
+        authenticated: true
+      });
+    },
+
     async restore() {
-      return readSession() ? request('/me', { authenticated: true }) : null;
+      const saved = readSession();
+      if (!saved) return null;
+      try {
+        return await request('/me', { authenticated: true, keepSessionOn401: true });
+      } catch (error) {
+        // 公网多实例偶发 401：本地令牌还有效，先用本地会话兜底，不把人踢出去
+        if (error?.status === 401 && saved.user) return { token: saved.access_token, user: saved.user };
+        throw error;
+      }
     },
 
     async logout() {

@@ -79,8 +79,8 @@ export default function NearAlert({ peer, dims, onClose, onOpen, onMute }) {
         </footer>
 
         <p className="nealr__note">
-          匹配由后端判定，网页只读 <code>/api/v1/radar</code>，不做距离计算。
-          设备灯与网页是两条独立链路，先后不一致属于正常现象。
+          匹配结果由系统综合判断，页面只展示结果，不估算距离。
+          设备指示灯与页面更新有先后，属于正常现象。
         </p>
       </section>
     </div>

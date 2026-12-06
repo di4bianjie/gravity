@@ -24,6 +24,20 @@ def save_fields(db, uid, fields):
                (*fields.values(), uid))
 
 
+def mask_email(value):
+    if not value or "@" not in value:
+        return ""
+    name, domain = value.rsplit("@", 1)
+    head = name[:2] if len(name) > 2 else name[:1]
+    return head + "***@" + domain
+
+
+def mask_phone(value):
+    if not value or len(value) < 7:
+        return ""
+    return value[:3] + "****" + value[-4:]
+
+
 class ContactCreate(Input):
     recipient_uid: int = Field(ge=1)
     message: str = Field(default="", max_length=500)
@@ -51,6 +65,45 @@ def contact_dump(db, row):
 
 def build_social_router(path, clock, user_token):
     router = APIRouter(prefix="/api/v1", tags=["公开资料与交流"])
+
+    @router.get("/users/search")
+    def search_users(
+        q: str = Query(..., min_length=1, max_length=64),
+        by: Literal["username", "email", "phone", "nickname"] = "username",
+        offset: int = Query(0, ge=0), limit: int = Query(20, ge=1, le=50),
+        token=Depends(user_token),
+    ):
+        """
+        找同学：按用户名 / 邮箱 / 手机号 / 昵称模糊匹配。
+        联系方式一律脱敏；不返回 salt、登录名以外的登录凭据。
+        """
+        with transaction(path, writing=False) as db:
+            viewer = user(db, token, int(clock()))["id"]
+            fields = {"username": "login", "email": "email", "phone": "phone", "nickname": "nickname"}
+            column = fields[by]
+            kw = q.strip()
+            if not kw:
+                return {"items": [], "total": 0, "offset": offset, "limit": limit}
+            pattern = "%" + kw.replace("%", "").replace("_", "") + "%"
+            total = db.execute(
+                f"SELECT count(*) FROM users WHERE {column} LIKE ? AND id<>?", (pattern, viewer)
+            ).fetchone()[0]
+            rows = db.execute(
+                f"SELECT id,login,nickname,email,phone,public FROM users "
+                f"WHERE {column} LIKE ? AND id<>? ORDER BY id LIMIT ? OFFSET ?",
+                (pattern, viewer, limit, offset),
+            ).fetchall()
+            items = [{
+                "userId": str(row["id"]),
+                "uid": row["id"],
+                "username": row["login"],
+                "nickname": row["nickname"],
+                "maskedEmail": mask_email(row["email"]),
+                "maskedPhone": mask_phone(row["phone"]),
+                "department": "",
+                "public": bool(row["public"]),
+            } for row in rows]
+            return {"items": items, "total": total, "offset": offset, "limit": limit}
 
     @router.get("/users/{uid}")
     def public_profile(uid: int, token=Depends(user_token)):

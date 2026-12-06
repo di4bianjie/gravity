@@ -115,7 +115,7 @@ export default function Loading({ ready, failed, mode, onDone }) {
 
       <div className="loader__foot">
         <span>东南大学 · 校园学术交流平台</span>
-        <span>{mode === 'live' ? 'LIVE · /api/v1' : 'MOCK · 模拟数据'}</span>
+        <span>{mode === 'live' ? '已连接校园服务' : '演示模式'}</span>
       </div>
     </div>
   );

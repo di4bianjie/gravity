@@ -76,6 +76,12 @@ const ALERT_MIN_SCORE = 0.5;
 const ALERT_COOLDOWN = 10 * 60 * 1000;
 const ALERT_GAP = 90 * 1000;
 
+/**
+ * 本地会话的有效期，必须与后端令牌一致（后端 security.py 的 LOGIN_SECONDS）。
+ * 后端默认 30 天；这里同口径，避免「令牌还没过期、本地却先判失效」把人踢回登录页。
+ */
+const SESSION_TTL = 30 * 24 * 3600 * 1000;
+
 const KEY_INTRO = 'gravity.intro.v1';
 const KEY_GUIDE = 'gravity.guide.v1';
 
@@ -294,7 +300,7 @@ export default function App({ mode }) {
       .catch((error) => {
         if (!alive) return;
         // 后端暂时不可达：不动本地会话，只提示，雷达会自己重试
-        showToast(error?.message || '后端暂时连不上，雷达可能为空。');
+        showToast(error?.message || '服务暂时连不上，稍后会自动重试。');
       })
       .finally(() => {
         if (alive) setRestoring(false);
@@ -307,13 +313,20 @@ export default function App({ mode }) {
   // 401 的统一出口：令牌过期或被撤销 → 清会话、回登录页
   useEffect(() => {
     expiredRef.current = () => {
+      const saved = getSession();
+      // session.js 存的是 at（毫秒），不是 expires_at；本地还在 1 小时有效期内就别踢人
+      const stillValid = saved?.user && (!saved.at || saved.at + SESSION_TTL > Date.now());
+      if (stillValid) {
+        showToast('服务暂时没认出登录，已为你保留登录状态。');
+        return;
+      }
       clearSession();
       setSessionState(null);
       setRoute(null);
       setOnboard(false);
       goAuth('login', '登录已过期，请重新登录。');
     };
-  }, [goAuth]);
+  }, [goAuth, showToast]);
 
   // 登录成功：写下会话，地址栏还原成 /，回到首页储物柜
   const handleAuthSuccess = useCallback((result) => {
@@ -522,8 +535,8 @@ export default function App({ mode }) {
         timer = window.setTimeout(tick, delay);
       } catch (error) {
         if (stopped || error?.name === 'AbortError') return;
-        // 401 由 onExpired 统一处理，这里停下，别和它抢着回登录页
-        if (error?.status === 401) return;
+        // 偶发 401 / 网络波动都只是本轮没读到数据，继续重试；
+        // 本地登录态是否有效由 App 统一判断，这里不因为一轮失败就停下提醒。
         timer = window.setTimeout(tick, 8000);
       }
     }
@@ -601,12 +614,10 @@ export default function App({ mode }) {
       <div className="page">
         <main className="page__body">
           <h1 className="tagpage__title">
-            没有配置后端<span>地址</span>
+            服务暂时<span>不可用</span>
           </h1>
           <p className="tagpage__desc">
-            live 模式需要 <code>VITE_API_BASE</code>，只填后端 origin，例如{' '}
-            <code>http://192.168.1.10:8000</code>，不要带 <code>/api/v1</code>。
-            改完 <code>.env.local</code> 后重启 <code>npm run dev</code>。
+            配置还没有完成，请联系管理员，或者稍后再试。
           </p>
         </main>
       </div>
@@ -716,6 +727,8 @@ export default function App({ mode }) {
             onGotoChat={toChat}
             onGotoRadar={toRadar}
             me={session?.user?.username || ''}
+            api={api}
+            mode={mode}
           />
         ) : null}
 
@@ -726,6 +739,8 @@ export default function App({ mode }) {
             onBack={toFriends}
             onToast={showToast}
             onGotoFriends={toFriends}
+            api={api}
+            mode={mode}
           />
         ) : null}
 
@@ -771,6 +786,7 @@ export default function App({ mode }) {
           onLogout={logout}
           onGotoTags={() => goPage('tag-setting')}
           onGotoPrefs={() => goPage('preferences')}
+          onGotoFriends={() => goPage('friends')}
           onGotoRadar={() => goPage('radar')}
         />
       ) : null}
@@ -844,7 +860,7 @@ export default function App({ mode }) {
             // 只改本机不够：discover 在后端，不同步的话下次登录会被服务端改回开启
             if (mode === 'live' && typeof api?.saveDiscover === 'function') {
               api.saveDiscover(false).catch((error) => {
-                showToast(error?.message || '没能同步到后端，下次登录可能又开了。');
+                showToast(error?.message || '设置没能保存，下次登录可能恢复原来的状态。');
               });
             }
             showToast('已关闭靠近提醒。可在偏好设置里重新打开。');

@@ -237,7 +237,7 @@ export function createMockApi() {
         throw new ApiError('模拟：与扫描服务的连接中断', 0, 'network');
       }
       if (scenario === 'expired') {
-        throw new ApiError('模拟：本次会话已失效（401）', 401, 'http');
+        throw new ApiError('模拟：连接出现波动', 401, 'http');
       }
       if (scenario === 'empty') return [];
 

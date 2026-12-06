@@ -761,6 +761,9 @@ export async function mountScene({
   function onPointerDown(event) {
     dragging = true;
     downPos = { x: event.clientX, y: event.clientY };
+    // 触屏没有 pointermove，指针坐标可能停留在上一次的位置；
+    // 按下时就同步到落点，保证后续拾取用的是真实触点。
+    setPointer(event);
     renderer.domElement.classList.add('is-dragging');
   }
 
@@ -779,6 +782,11 @@ export async function mountScene({
       onInteract({ type: 'drag' });
       return;
     }
+    // 触屏轻点只有 pointerdown→pointerup，不会触发 pointermove，
+    // 因此 hovered 仍是旧值或 null。这里按抬起位置重新拾取一次：
+    // 桌面端鼠标 hover 已指向同一物体，结果一致，视觉与行为不变。
+    setPointer(event);
+    hovered = pickHot();
     if (hovered) {
       // pushIn 会在推近前清掉 hovered，先把命中的物件存下来
       const hot = hovered;

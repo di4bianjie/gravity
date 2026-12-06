@@ -162,13 +162,10 @@ export default function InterestRadar({
         timer = window.setTimeout(tick, api.pollDelay({ ttl_seconds: result.ttl }));
       } catch (error) {
         if (stopped || error?.name === 'AbortError') return;
-        if (error?.status === 401) {
-          // App 的 onExpired 会清会话并回登录页，这里只停下轮询
-          setPhase('expired');
-          return;
-        }
+        // 401 与普通网络错误都只是"这一轮没读到新数据"：保留已有结果，
+        // 显示温和提示后继续轮询，不停止扫描、也不踢用户下线。
         setPhase('error');
-        setHint(error?.message || '雷达读取失败。');
+        setHint('暂时没读到最新结果，正在自动重试，请稍等。');
         timer = window.setTimeout(tick, 5000);
       }
     };
@@ -208,6 +205,15 @@ export default function InterestRadar({
   async function ask(user) {
     setBusyId(user.user_id);
     try {
+      if (isLive) {
+        // 正式模式：写进后端的 contact_requests，而不是本机 localStorage
+        await api.createContact(
+          { user_id: user.user_id, recipient_uid: user.user_id },
+          `在兴趣雷达上看到我们都在关注「${user.tags?.[0] || '相关方向'}」。`
+        );
+        onToast?.('好友申请已发出，对方在「好友」页可以看到。');
+        return;
+      }
       const result = await sendFriendRequest({
         userId: user.user_id,
         nickname: user.nickname,
@@ -216,8 +222,29 @@ export default function InterestRadar({
       });
       onToast?.(result.message);
       if (result.ok) setSocial(loadSocial());
+    } catch (error) {
+      onToast?.(error?.message || '申请发送失败，请稍后重试。');
     } finally {
       setBusyId('');
+    }
+  }
+
+  /** 正式模式读后端公开资料（只含对方主动公开的字段） */
+  async function showProfile(user) {
+    if (!isLive) {
+      onToast?.('演示模式下没有后端公开资料。');
+      return;
+    }
+    try {
+      const data = await api.publicProfile(user.user_id);
+      const parts = [data.nickname];
+      if (data.school) parts.push(data.school);
+      if (data.department) parts.push(data.department);
+      if (data.learning_intro) parts.push(data.learning_intro);
+      if (data.discussion_intro) parts.push(data.discussion_intro);
+      onToast?.(parts.join(' · '));
+    } catch (error) {
+      onToast?.(error?.message || '公开资料读取失败。');
     }
   }
 
@@ -266,8 +293,8 @@ export default function InterestRadar({
               兴趣<span>雷达</span>
             </h1>
             <p className="radarx__desc">
-              左边是你的标签分布，右边是同频的人。相似度由服务端算，
-              页面只按它排序，不改分数。
+              左边是你的兴趣分布，右边是和你同频的人。匹配度由系统综合计算，
+              页面只负责展示，不会改动结果。
             </p>
           </div>
           <div className="radarx__status">
@@ -280,18 +307,18 @@ export default function InterestRadar({
             {isLive && demo ? (
               <span className="chip chip--amber">
                 <i className="dot" aria-hidden="true" />
-                模拟数据 · 后端演示节点
+                演示数据 · 暂无真实设备
               </span>
             ) : null}
             {!isLive ? (
               <span className="chip chip--amber">
                 <i className="dot" aria-hidden="true" />
-                模拟匹配 · 未接入 AI
+                演示匹配 · 体验模式
               </span>
             ) : null}
             {/* 正式模式下可见性由后端 0.20 判定，本机阈值不参与，就别挂个会误导人的数字 */}
             <span className="chip chip--plain">
-              {isLive ? '后端判定 ≥ 0.20' : `阈值 ${state.prefs.threshold.toFixed(2)}`}
+              {isLive ? '匹配度达标' : `匹配度 ≥ ${(state.prefs.threshold * 100).toFixed(0)}%`}
             </span>
           </div>
         </div>
@@ -303,14 +330,8 @@ export default function InterestRadar({
         ) : null}
 
         {isLive && phase === 'error' ? (
-          <div className="radarx__notice" role="alert">
-            <p>{hint || '雷达读取失败，稍后会自动重试。'}</p>
-          </div>
-        ) : null}
-
-        {isLive && phase === 'expired' ? (
-          <div className="radarx__notice" role="alert">
-            <p>登录已过期，请重新登录后再看雷达。</p>
+          <div className="radarx__notice" role="status">
+            <p>{hint || '暂时没读到最新结果，正在自动重试，请稍等。'}</p>
           </div>
         ) : null}
 
@@ -377,7 +398,13 @@ export default function InterestRadar({
                   模拟收到申请
                 </button>
               ) : (
-                <span className="tcard__hint">好友接口后端未实现</span>
+                <button
+                  type="button"
+                  className="linkbtn"
+                  onClick={() => onGotoFriends?.()}
+                >
+                  查看好友申请
+                </button>
               )}
             </header>
 
@@ -539,11 +566,7 @@ export default function InterestRadar({
                 </dl>
 
                 <div className="xprofile__acts">
-                  {isLive ? (
-                    <button className="btn btn--primary btn--sm" type="button" disabled>
-                      好友接口待后端
-                    </button>
-                  ) : friendIds.has(selected.user_id) ? (
+                  {!isLive && friendIds.has(selected.user_id) ? (
                     <button
                       className="btn btn--primary btn--sm"
                       type="button"
@@ -567,7 +590,7 @@ export default function InterestRadar({
                   <button
                     className="btn btn--quiet btn--sm"
                     type="button"
-                    onClick={() => onToast?.('公开资料读取需要 /users/{uid} 的授权规则，待后端确认。')}
+                    onClick={() => showProfile(selected)}
                   >
                     完整资料
                   </button>

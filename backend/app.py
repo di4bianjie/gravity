@@ -9,6 +9,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from fastapi import Depends, FastAPI, Request
+from fastapi import Query
 from pydantic import ValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.exceptions import RequestValidationError
@@ -25,6 +26,8 @@ from security import ApiError, digest, host, owner, register, sign_in, user
 from study_api import build_router
 from request_limits import RequestLimits
 from social_api import build_social_router, public_fields, save_fields, PUBLIC_FIELDS
+from chat_api import build_chat_router
+from admin_api import build_admin_router
 from community_api import build_community_router
 from matching_api import build_matching_router
 from matching_service import nearby, device_notifications
@@ -34,7 +37,11 @@ user_scheme = HTTPBearer(auto_error=False, scheme_name="UserBearer")
 device_scheme = APIKeyHeader(name="X-Device-Token", auto_error=False, scheme_name="DeviceToken")
 
 
-def user_token(credentials: HTTPAuthorizationCredentials | None = Depends(user_scheme)):
+def user_token(credentials: HTTPAuthorizationCredentials | None = Depends(user_scheme), token: str | None = Query(default=None)):
+    # 公网网关会用自带 JWT 覆盖 Authorization 头（386 字符的 eyJhb...），那不是本服务的令牌。
+    # 因此显式 query token 优先；没有 query token 时才退回 header（本地直连场景）。
+    if token:
+        return token
     return credentials.credentials if credentials else ""
 
 
@@ -59,8 +66,12 @@ def create_app(path=None, clock=time.time, allowed_origins=None, *, radar_demo=N
     if isinstance(match_threshold, bool) or not math.isfinite(match_threshold) or not 0 <= match_threshold <= 1:
         raise ValueError("GRAVITY_MATCH_THRESHOLD 必须为 0 到 1 之间的有限数")
     if allowed_origins is None:
+        # 默认在本地开发地址之外，一并放行已发布的前端站点，
+        # 这样即使部署时忘了传 GRAVITY_ALLOWED_ORIGINS，浏览器也不会被 CORS 拦成"网络错误"。
         allowed_origins = [item.strip() for item in os.environ.get(
-            "GRAVITY_ALLOWED_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173,http://localhost:5180,http://127.0.0.1:5180"
+            "GRAVITY_ALLOWED_ORIGINS",
+            "http://localhost:5173,http://127.0.0.1:5173,http://localhost:5180,http://127.0.0.1:5180,"
+            "https://gravity-lab-18123.app.workbuddy.host"
         ).split(",") if item.strip()]
     # This demo uses an explicit Bearer header, not cross-origin cookies.
     for origin in allowed_origins:
@@ -82,10 +93,16 @@ def create_app(path=None, clock=time.time, allowed_origins=None, *, radar_demo=N
         responses={code: {"model": ErrorResponse} for code in (401, 403, 404, 409, 413, 415, 422, 429, 500, 503)},
     )
     application.add_middleware(RequestLimits)
+    # IF.Link / Poteto 的预览域名是随机 ID 前缀，无法逐个写进白名单；
+    # 用严格正则只放行该平台下的 https 预览站，不放行任意来源。
+    allow_origin_regex = os.environ.get(
+        "GRAVITY_ALLOWED_ORIGIN_REGEX", r"^https://[a-z0-9-]+\.page\.iflink\.tech$"
+    )
     application.add_middleware(
         CORSMiddleware, allow_origins=list(allowed_origins), allow_credentials=False,
         allow_methods=["GET", "POST", "PUT", "DELETE"],
         allow_headers=["Authorization", "Content-Type", "X-Device-Token"],
+        allow_origin_regex=allow_origin_regex,
     )
 
     def error_response(status, code, message):
@@ -156,7 +173,10 @@ def create_app(path=None, clock=time.time, allowed_origins=None, *, radar_demo=N
         try:
             supplied = {key: value for key, value in (("username", username), ("email", email), ("phone", phone))
                         if value is not None}
-            if set(request.query_params) - {"username", "email", "phone"}:
+            # 前端会为所有请求自动追加 sharecode / token；这两个是传输层参数，
+            # 不属于查重字段，不应让接口把它们当成非法字段而 422。
+            allowed_query = {"username", "email", "phone", "sharecode", "token"}
+            if set(request.query_params) - allowed_query:
                 raise ValueError("查重仅接受 username、email、phone")
             fields = Availability.model_validate(supplied).model_dump(exclude_none=True)
         except (ValidationError, ValueError):
@@ -264,6 +284,8 @@ def create_app(path=None, clock=time.time, allowed_origins=None, *, radar_demo=N
 
     application.include_router(build_router(path, clock, user_token))
     application.include_router(build_social_router(path, clock, user_token))
+    application.include_router(build_chat_router(path, clock, user_token))
+    application.include_router(build_admin_router(path, clock))
     application.include_router(build_community_router(path, clock, user_token))
     application.include_router(build_matching_router(path, clock, user_token, device_token, match_threshold, matching_version))
     application.mount("/account-demo", StaticFiles(directory=ROOT / "frontend", html=True), name="account-demo")

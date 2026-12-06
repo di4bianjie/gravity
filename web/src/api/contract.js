@@ -61,7 +61,7 @@ export function readNode(raw, index = 0) {
     score,
     reason: typeof raw.reason === 'string' ? raw.reason : '',
     method: typeof raw.method === 'string' ? raw.method : '未标注',
-    last_seen: pickNumber(raw, 'last_seen', '最近观察时刻'),
+    last_seen: pickNumber(raw, 'last_seen', '最近在线时间'),
     signal: typeof raw.signal === 'string' ? raw.signal : '',
     rssi: isFiniteNumber(raw.rssi) ? raw.rssi : null
   };

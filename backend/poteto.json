@@ -1,0 +1,10 @@
+{
+  "runtime": "dockerfile",
+  "dockerfile": "Dockerfile",
+  "port": 3000,
+  "health_check": "/api/v1/health",
+  "sleep": false,
+  "memory_mb": 256,
+  "cpus": 0.1,
+  "volume_id": "54f1d6af604e3df4a7f9b364"
+}

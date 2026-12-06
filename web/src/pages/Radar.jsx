@@ -8,8 +8,8 @@ import { setScenario } from '../api/mockApi.js';
 const SCENARIOS = [
   ['normal', '有节点'],
   ['empty', '空结果'],
-  ['error', '断网'],
-  ['expired', '401 失效']
+  ['error', '连接中断'],
+  ['expired', '登录波动']
 ];
 
 export default function Radar({ api, mode, onBack, onNodeSelect }) {
@@ -72,22 +72,18 @@ export default function Radar({ api, mode, onBack, onNodeSelect }) {
       ? `LOCKED · ${radar.nodes.length}`
       : radar.phase === 'empty'
         ? 'CLEAR'
-        : radar.phase === 'error'
-          ? 'LOST'
-          : radar.phase === 'expired'
-            ? 'EXPIRED'
-            : 'SCANNING';
+        : radar.phase === 'retrying' || radar.phase === 'error' || radar.phase === 'expired'
+          ? 'RETRYING'
+          : 'SCANNING';
 
   const listHint =
     radar.phase === 'ready'
       ? '按匹配分排序'
       : radar.phase === 'empty'
         ? '空结果 · 不是故障'
-        : radar.phase === 'error'
-          ? '本轮无数据'
-          : radar.phase === 'expired'
-            ? '扫描已停止'
-            : '正在扫描';
+        : radar.phase === 'retrying' || radar.phase === 'error' || radar.phase === 'expired'
+          ? '连接波动 · 自动重试中'
+          : '正在扫描';
 
   return (
     <div className="page">
@@ -199,14 +195,16 @@ export default function Radar({ api, mode, onBack, onNodeSelect }) {
               </>
             ) : null}
 
-            {(radar.phase === 'error' || radar.phase === 'expired') && (
+            {(radar.phase === 'error' ||
+              radar.phase === 'expired' ||
+              radar.phase === 'retrying') && (
               <LoadState phase={radar.phase} message={radar.message} onRetry={radar.rescan} />
             )}
 
             {radar.phase === 'empty' ? (
               <EmptyState
-                title="没有可见节点"
-                desc="服务成功返回了空数组。页面不会用上一帧的结果冒充当前附近，也不会自动填充假节点。"
+                title="附近暂时没有人"
+                desc="这一轮没有找到愿意公开匹配的人。名单会随时间更新，稍后再来看看。"
                 action={
                   <button className="btn btn--ghost" type="button" onClick={radar.rescan}>
                     再扫一次
@@ -275,9 +273,9 @@ export default function Radar({ api, mode, onBack, onNodeSelect }) {
                 <dt>method</dt>
                 <dd>计算方法标识，前端不重算</dd>
                 <dt>last_seen</dt>
-                <dd>服务选用的最近观察时刻</dd>
+                <dd>最近一次发现对方的时间</dd>
                 <dt>signal / rssi</dt>
-                <dd>信号来源与强度，不换算距离</dd>
+                <dd>设备信号的来源和强弱</dd>
               </dl>
             </div>
           </div>
@@ -297,7 +295,7 @@ export default function Radar({ api, mode, onBack, onNodeSelect }) {
               </button>
             ))}
             <span style={{ marginLeft: 'auto', fontSize: 11, color: 'var(--muted-2)' }}>
-              用于走通「有节点 / 空结果 / 断网 / 401」四条分支，切换后立即重新扫描
+              用于体验「有节点 / 空结果 / 连接中断 / 登录波动」四种情况，切换后立即重新扫描
             </span>
           </div>
         ) : null}
@@ -358,7 +356,7 @@ function NodeDetail({ node, notice, onNotify }) {
         <button
           className="btn btn--primary"
           type="button"
-          onClick={() => onNotify('交流申请接口在阶段 5 接入，本次点击没有创建任何记录。')}
+          onClick={() => onNotify('功能即将开放，敬请期待。')}
         >
           发起交流
           <span className="arrow" aria-hidden="true">
@@ -368,7 +366,7 @@ function NodeDetail({ node, notice, onNotify }) {
         <button
           className="btn btn--ghost"
           type="button"
-          onClick={() => onNotify('公开资料读取需要 /users/{uid} 的授权规则，待 B/E 确认。')}
+          onClick={() => onNotify('对方公开的信息会显示在这里，完整资料即将开放。')}
         >
           查看公开资料
         </button>
@@ -381,8 +379,7 @@ function NodeDetail({ node, notice, onNotify }) {
       ) : null}
 
       <p className="detail__note">
-        方位与半径用于展示排布；「附近」指最近 60 秒的观察窗口，由服务决定。
-        设备与匹配算法的真实链路由 A / B 提供，前端不参与计算。
+        方位与半径用于展示排布；「附近」指最近 60 秒的观察窗口。匹配结果由系统统一计算。
       </p>
     </article>
   );

@@ -59,7 +59,22 @@ export function startPolling({
       // 本地登录态是否过期由 App 层按时间判断，轮询层不再负责踢人。
       failures += 1;
       const shown = lastGood || { nodes: [], meta: {}, checkedAt: null };
-      onState({ phase: 'retrying', ...shown, message: '' });
+      // 后端约定节点 TTL 60 秒：连续轮询失败时，上一轮读到的节点
+      // 超过 TTL 就当作过期清掉，不能一直挂在雷达上冒充「附近有人」。
+      // 401 也应清：登录态失效后旧节点没有意义，重登录后下一轮会重新拉取。
+      const ttlMs = Number(shown.meta?.ttl_seconds ?? shown.meta?.ttl) * 1000;
+      const staleMs = ttlMs > 0 ? ttlMs : 60000;
+      const age = shown.checkedAt ? now() - shown.checkedAt : Infinity;
+      const expired = age > staleMs;
+      const nodes = expired ? [] : (Array.isArray(shown.nodes) ? shown.nodes : []);
+      onState({
+        phase: expired ? 'empty' : 'retrying',
+        nodes,
+        meta: shown.meta || {},
+        checkedAt: expired ? null : shown.checkedAt,
+        message: expired ? '扫描已中断，等待重新连接' : ''
+      });
+      if (expired) lastGood = null;
       const backoff = Math.min(interval * 2 ** Math.min(failures, 2), 8000);
       schedule(backoff);
     } finally {

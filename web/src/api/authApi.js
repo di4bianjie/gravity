@@ -11,7 +11,11 @@
  * 隐私模式下退回 sessionStorage，1 小时有效。
  */
 
-/** 公网发布地址需要分享码，前端每次请求自动带上，用户无感 */
+/**
+ * 分享码：仅 Poteto 预览网关需要，独立公网后端不需要。
+ * 新后端上线后把 VITE_API_SHARECODE 留空即可，代码无需改动。
+ * 硬件 A 板走独立 HTTPS 设备 API，永远不带 sharecode。
+ */
 const SHARE_CODE = (import.meta.env.VITE_API_SHARECODE || '').trim();
 function withShareCode(url) {
   if (!SHARE_CODE) return url;
@@ -69,11 +73,25 @@ export function adaptRadar(result) {
       invalid();
     }
     ids.add(node.user_id);
+    // 后端 v2 返回 primary_channel（question/project/skill/interest），
+    // 页面四类展示读的是 match_type。字段值域不同，必须在这里显式映射，
+    // 不能让页面读到 undefined 后一律显示「同好」。
+    // 只映射后端真实返回的字段；页面若自带 match_type（mock）则不覆盖。
+    const channel = node.primary_channel;
+    const CHANNEL_TO_TYPE = {
+      question: 'question',
+      project: 'team',
+      skill: 'complement',
+      interest: 'same'
+    };
+    const matchType = node.match_type || CHANNEL_TO_TYPE[channel];
     return {
       ...node,
       user_id: String(node.user_id),
       last_seen: node.last_seen * 1000,
-      demo: node.demo ?? false
+      demo: node.demo ?? false,
+      match_type: matchType,
+      primary_channel: channel
     };
   });
   return { ...result, demo: result.demo ?? false, nodes };

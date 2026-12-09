@@ -12,8 +12,8 @@
  *   node tools/device-sim.mjs --device xxx --beacon yyy --once
  *
  * 对公网后端用（发布后的链接必须带分享码，否则网关直接 403）：
- *   node tools/device-sim.mjs --base https://preview-9cb183b158b82716cbd37195.page.iflink.tech \
- *     --device xxx --beacon yyy --once
+ *   node tools/device-sim.mjs --base https://gravity-backend.app.workbuddy.host \
+ *     --sharecode QZ3NFC2EWD --device xxx --beacon yyy --once
  *
  * 令牌从桩服务的启动日志里抄，或者 GET /api/v1/me 里也有。
  */

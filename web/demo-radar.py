@@ -26,8 +26,7 @@ for _stream in (sys.stdout, sys.stderr):
     except Exception:
         pass
 
-# 已部署后端（preview 域名，CORS 放行 *.page.iflink.tech；sharecode 为兼容旧网关保留，新后端忽略）
-BASE = 'https://preview-9cb183b158b82716cbd37195.page.iflink.tech'
+BASE = 'https://gravity-backend.app.workbuddy.host'
 SHARECODE = 'QZ3NFC2EWD'
 ME = 'demo_me'
 PEER = 'demo_peer'

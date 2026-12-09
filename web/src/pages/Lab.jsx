@@ -20,7 +20,6 @@ export default function Lab({
   introPlaying,
   sceneReady,
   onIntroDone,
-  onStartGuide,
   onReplayIntro,
   user,
   onAuth,
@@ -303,7 +302,7 @@ export default function Lab({
                   className="ask"
                   type="button"
                   aria-expanded={menu}
-                  aria-label="介绍与操作引导"
+                  aria-label="介绍与帮助"
                   onClick={() => setMenu((v) => !v)}
                 >
                   ?
@@ -320,17 +319,6 @@ export default function Lab({
                     >
                       重播 3D 介绍
                       <span>六站，镜头依次停留</span>
-                    </button>
-                    <button
-                      type="button"
-                      role="menuitem"
-                      onClick={() => {
-                        setMenu(false);
-                        onStartGuide();
-                      }}
-                    >
-                      操作引导
-                      <span>六步，约 40 秒</span>
                     </button>
                   </div>
                 ) : null}

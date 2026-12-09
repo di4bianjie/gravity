@@ -188,7 +188,9 @@ export function createAuthClient({
         clearSession();
         throw new AuthError('登录已过期，请重新登录。', 'USER_UNAUTHORIZED', 401);
       }
-      headers.Authorization = `Bearer ${saved.access_token}`;
+      // 后端 v0.4.0 起认证头改为 X-Gravity-User-Token，值就是 access_token，
+      // 不加 Bearer 前缀；旧版用 Authorization: Bearer，这里按后端新约定发送。
+      headers['X-Gravity-User-Token'] = saved.access_token;
       usedToken = saved.access_token;
     }
 

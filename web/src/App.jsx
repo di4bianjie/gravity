@@ -7,8 +7,6 @@ import Profile from './pages/Profile.jsx';
 import { createMockApi } from './api/mockApi.js';
 import { createBackend } from './api/backend.js';
 import Loading from './onboarding/Loading.jsx';
-import Guide from './onboarding/Guide.jsx';
-import Offer from './onboarding/Offer.jsx';
 import Auth from './auth/Auth.jsx';
 import { createAuth, readRoute, gotoRoute, leaveRoute } from './auth/auth.js';
 import { getSession, setSession, clearSession } from './auth/session.js';
@@ -83,7 +81,6 @@ const ALERT_GAP = 90 * 1000;
 const SESSION_TTL = 30 * 24 * 3600 * 1000;
 
 const KEY_INTRO = 'gravity.intro.v1';
-const KEY_GUIDE = 'gravity.guide.v1';
 
 function readFlag(key) {
   try {
@@ -102,9 +99,7 @@ function writeFlag(key) {
 }
 
 const params = new URLSearchParams(window.location.search);
-/** ?intro=1 强制看介绍，?guide=1 直接进教程——给演示和截图用 */
 const FORCE_INTRO = params.get('intro') === '1';
-const FORCE_GUIDE = params.get('guide') === '1';
 
 export default function App({ mode }) {
   // 会话过期 / 令牌失效的统一出口。goAuth 定义在下面，先用 ref 占位，
@@ -142,12 +137,8 @@ export default function App({ mode }) {
   const [sceneReady, setSceneReady] = useState(false);
   const [sceneFailed, setSceneFailed] = useState(false);
   const [booting, setBooting] = useState(true);
-  const [introPlaying, setIntroPlaying] = useState(
-    () => FORCE_INTRO || (!FORCE_GUIDE && !readFlag(KEY_INTRO))
-  );
-  const [asking, setAsking] = useState(false);
-  const [guideOn, setGuideOn] = useState(false);
-  const [toast, setToast] = useState('');
+  const [introPlaying, setIntroPlaying] = useState(() => FORCE_INTRO || !readFlag(KEY_INTRO));
+      const [toast, setToast] = useState('');
   const [veil, setVeil] = useState(false);
   const [onboard, setOnboard] = useState(false);
   const [nearPeer, setNearPeer] = useState(null);
@@ -160,8 +151,7 @@ export default function App({ mode }) {
   nearPeerRef.current = nearPeer;
 
   const sceneRef = useRef(null);
-  const askedRef = useRef(FORCE_GUIDE);
-  const pendingRoute = useRef(null);
+    const pendingRoute = useRef(null);
   const toastTimer = useRef(0);
   const enterTimer = useRef(0);
   const veilRef = useRef(false);
@@ -219,45 +209,14 @@ export default function App({ mode }) {
     toastTimer.current = window.setTimeout(() => setToast(''), 4200);
   }, []);
 
-  const askLater = useCallback(() => {
-    if (askedRef.current || readFlag(KEY_GUIDE)) return;
-    askedRef.current = true;
-    setAsking(true);
-  }, []);
-
-  const finishIntro = useCallback(({ tutorial } = {}) => {
+  const finishIntro = useCallback(() => {
     writeFlag(KEY_INTRO);
     setIntroPlaying(false);
     window.scrollTo({ top: 0, behavior: 'auto' });
     sceneRef.current?.endTour();
-    if (tutorial) {
-      setAsking(false);
-      setGuideOn(true);
-    }
-  }, []);
-
-  const finishGuide = useCallback(() => {
-    writeFlag(KEY_GUIDE);
-    setGuideOn(false);
-    showToast('引导已结束。右上角的「?」可以重新播放。');
-  }, [showToast]);
-
-  const exitGuide = useCallback(() => {
-    writeFlag(KEY_GUIDE);
-    setGuideOn(false);
-    showToast('引导已退出。右上角的「?」可以随时重新播放。');
-  }, [showToast]);
-
-  const startGuide = useCallback(() => {
-    setAsking(false);
-    setPage('lab');
-    window.scrollTo({ top: 0, behavior: 'auto' });
-    setGuideOn(true);
   }, []);
 
   const replayIntro = useCallback(() => {
-    setAsking(false);
-    setGuideOn(false);
     setPage('lab');
     setIntroPlaying(true);
   }, []);
@@ -266,8 +225,6 @@ export default function App({ mode }) {
 
   const goAuth = useCallback((next, notice = '') => {
     setAuthNotice(notice);
-    setAsking(false);
-    setGuideOn(false);
     setIntroPlaying(false);
     document.body.classList.remove('is-locked');
     setView(gotoRoute(next));
@@ -365,8 +322,6 @@ export default function App({ mode }) {
       }
       goTo(name, params);
       setRoute({ name, path: '', kind: 'app', params });
-      setAsking(false);
-      setGuideOn(false);
       setOnboard(false);
       setPage('lab');
       window.scrollTo({ top: 0, behavior: 'auto' });
@@ -438,14 +393,13 @@ export default function App({ mode }) {
    */
   useEffect(() => {
     if (!session || showAuth) return undefined;
-    if (onboard || guideOn || introPlaying || asking || booting) return undefined;
+    if (onboard || introPlaying || booting) return undefined;
     if (loadState().onboarded) return undefined;
     const timer = setTimeout(() => {
-      setAsking(false);
       setOnboard(true);
     }, 900);
     return () => clearTimeout(timer);
-  }, [session, showAuth, onboard, guideOn, introPlaying, asking, booting]);
+  }, [session, showAuth, onboard, introPlaying, booting]);
 
   const finishOnboard = useCallback(
     (skipped = false) => {
@@ -478,7 +432,7 @@ export default function App({ mode }) {
    */
   useEffect(() => {
     if (!api || !session) return undefined;
-    if (showAuth || onboard || guideOn || introPlaying || alertOff) return undefined;
+    if (showAuth || onboard || introPlaying || alertOff) return undefined;
     if (route?.name === 'radar') return undefined;
     if (!loadState().prefs.bluetooth) return undefined;
 
@@ -548,14 +502,7 @@ export default function App({ mode }) {
       window.clearTimeout(timer);
       controller?.abort();
     };
-  }, [api, session, route, showAuth, onboard, guideOn, introPlaying, alertOff]);
-
-  // ?guide=1：载入层落幕后直接开教程
-  useEffect(() => {
-    if (!FORCE_GUIDE || booting || sceneFailed || introPlaying) return undefined;
-    const timer = setTimeout(() => setGuideOn(true), 600);
-    return () => clearTimeout(timer);
-  }, [booting, sceneFailed, introPlaying]);
+  }, [api, session, route, showAuth, onboard, introPlaying, alertOff]);
 
   // 场景迟迟起不来也不把人锁在门口；正常情况下由载入层自己的节奏收尾
   useEffect(() => {
@@ -566,24 +513,10 @@ export default function App({ mode }) {
   // 载入时锁住页面滚动，避免介绍轨道在遮罩后面被滚走
   useEffect(() => {
     document.body.classList.toggle('is-locked', booting || introPlaying);
-    document.body.classList.toggle('is-guiding', guideOn);
     return () => {
       document.body.classList.remove('is-locked');
-      document.body.classList.remove('is-guiding');
-    };
-  }, [booting, introPlaying, guideOn]);
-
-  // 进屋之后（或老访客回来）问一次要不要教程，只问一次
-  useEffect(() => {
-    // 账号页不弹邀请卡，否则刚打开 /login 就被盖一层。
-    // 注意别在这里加 !session：教程是公开的，没登录的人一样要能被问一次，
-    // 拦掉的话老访客的开场引导就彻底没了。
-    if (showAuth) return undefined;
-    if (booting || introPlaying || guideOn) return undefined;
-    if (askedRef.current || readFlag(KEY_GUIDE)) return undefined;
-    const timer = setTimeout(askLater, 1150);
-    return () => clearTimeout(timer);
-  }, [showAuth, booting, introPlaying, guideOn, askLater]);
+      };
+  }, [booting, introPlaying]);
 
   useEffect(() => () => window.clearTimeout(toastTimer.current), []);
   useEffect(() => () => window.clearTimeout(enterTimer.current), []);
@@ -596,17 +529,11 @@ export default function App({ mode }) {
         setNearPeer(null);
         return;
       }
-      if (guideOn) {
-        exitGuide();
-        return;
-      }
       if (page !== 'lab' || route) goHome();
     }
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [page, route, goHome, guideOn, exitGuide, nearPeer]);
-
-  const tutorialPage = guideOn ? page : null;
+  }, [page, route, goHome, nearPeer]);
 
   // live 却没配后端地址：不静默退回 mock，直接说清楚缺什么
   if (mode === 'live' && !api) {
@@ -779,7 +706,6 @@ export default function App({ mode }) {
           introPlaying={introPlaying}
           sceneReady={sceneReady}
           onIntroDone={finishIntro}
-          onStartGuide={startGuide}
           onReplayIntro={replayIntro}
           user={session?.user || null}
           onAuth={() => goAuth('login')}
@@ -833,14 +759,6 @@ export default function App({ mode }) {
           onDone={() => finishOnboard(false)}
           onSkip={() => finishOnboard(true)}
         />
-      ) : asking && !guideOn ? (
-        <Offer
-          onStart={startGuide}
-          onSkip={() => {
-            setAsking(false);
-            writeFlag(KEY_GUIDE);
-          }}
-        />
       ) : null}
 
       {nearPeer ? (
@@ -868,15 +786,6 @@ export default function App({ mode }) {
         />
       ) : null}
 
-      {guideOn && tutorialPage ? (
-        <Guide
-          page={page}
-          sceneRef={sceneRef}
-          onDone={finishGuide}
-          onExit={exitGuide}
-          onGoto={(next) => navigate({ page: next })}
-        />
-      ) : null}
 
       {toast ? (
         <div className="toast" role="status">

@@ -57,24 +57,27 @@ def issue(db, actor, did, now):
     owner(db, actor["id"], did, "beacon")
     if not actor["discover"]:
         raise ApiError(403, "CONSENT_REQUIRED", "请先主动同意参与附近发现")
+    if db.execute("SELECT 1 FROM managed_device_pairs WHERE beacon=?", (did,)).fetchone():
+        raise ApiError(409, "MANAGED_SESSION_REQUIRED", "该信标由受管配对流程配发会话")
     token = secrets.token_hex(16)
     db.execute("DELETE FROM sessions WHERE did=?", (did,))
     db.execute("INSERT INTO sessions VALUES(?,?,?)", (did, digest(token), now+SESSION_SECONDS))
     return {"token": token, "expires_at": now+SESSION_SECONDS, "ttl_seconds": SESSION_SECONDS}
 
 
-def visible(db, viewer, now, threshold=MATCH_THRESHOLD):
+def visible(db, viewer, now, threshold=MATCH_THRESHOLD, *, pair=None):
     if not viewer["discover"]:
         return [], 0
-    rows = db.execute("""
+    scope = "AND o.host=? AND o.beacon=?" if pair else ""
+    rows = db.execute(f"""
         SELECT u.id,u.nickname,u.tags,o.seen,o.rssi,s.until_s
         FROM observed o JOIN devices h ON h.id=o.host
         JOIN sessions s ON s.did=o.beacon JOIN devices b ON b.id=s.did
         JOIN users u ON u.id=b.uid
         WHERE h.uid=? AND u.id<>? AND u.discover=1 AND u.public=1
-          AND s.until_s>? AND o.seen>?
+          AND s.until_s>? AND o.seen>? {scope}
         ORDER BY o.seen DESC,o.host,o.beacon
-    """, (viewer["id"], viewer["id"], now, now-WINDOW_SECONDS)).fetchall()
+    """, (viewer["id"], viewer["id"], now, now-WINDOW_SECONDS, *(pair or ()))).fetchall()
     left = normalize(json.loads(viewer["tags"]))
     nodes, expirations = {}, []
     for row in rows:
@@ -145,6 +148,7 @@ def accept_batch(db, gateway, events, now, threshold=MATCH_THRESHOLD):
             SELECT s.did FROM sessions s JOIN devices d ON d.id=s.did
             JOIN users u ON u.id=d.uid
             WHERE s.digest=? AND s.until_s>? AND u.discover=1 AND d.uid<>?
+            AND NOT EXISTS (SELECT 1 FROM managed_device_sessions m WHERE m.session_digest=s.digest)
         """, (digest(event.token.lower()), now, gateway["uid"])).fetchone()
         if not candidate:
             continue

@@ -20,8 +20,10 @@ from starlette.exceptions import HTTPException
 
 from database import initialize, transaction
 from discovery import accept_batch, consent, enroll, issue, radar_result
-from schemas import (Availability, Register, Login, Batch, Consent, Device, DeviceResponse, ErrorResponse,
-                     EventResponse, LoginResponse, Profile, RadarResponse, SessionResponse)
+from schemas import (Availability, Register, Login, Consent, Device, DeviceEvents, DeviceResponse, ErrorResponse,
+                     EventResponse, LoginResponse, PairedClear, PairedObservation, Profile, RadarResponse,
+                     SessionResponse)
+from device_v2 import observe as observe_pair, clear as clear_pair, revoke_pair
 from security import ApiError, digest, host, owner, register, sign_in, user
 from study_api import build_router
 from request_limits import RequestLimits
@@ -229,6 +231,12 @@ def create_app(path=None, clock=time.time, allowed_origins=None, *, radar_demo=N
     def set_consent(body: Consent, token: str = Depends(user_token)):
         with transaction(path) as db:
             actor = user(db, token, int(clock()))
+            if not body.enabled:
+                pairs = db.execute("""SELECT p.host,p.beacon FROM managed_device_pairs p
+                    JOIN devices h ON h.id=p.host JOIN devices b ON b.id=p.beacon
+                    WHERE h.uid=? OR b.uid=?""", (actor["id"], actor["id"])).fetchall()
+                for pair in pairs:
+                    revoke_pair(db, pair["host"], pair["beacon"])
             consent(db, actor["id"], body.enabled)
             return {"enabled": body.enabled}
 
@@ -250,6 +258,10 @@ def create_app(path=None, clock=time.time, allowed_origins=None, *, radar_demo=N
         with transaction(path) as db:
             actor = user(db, token, int(clock()))
             owner(db, actor["id"], did)
+            pair = db.execute("SELECT host,beacon FROM managed_device_pairs WHERE host=? OR beacon=?",
+                              (did, did)).fetchone()
+            if pair:
+                revoke_pair(db, pair["host"], pair["beacon"])
             db.execute("DELETE FROM devices WHERE id=?", (did,))
             return {"ok": True}
 
@@ -260,9 +272,14 @@ def create_app(path=None, clock=time.time, allowed_origins=None, *, radar_demo=N
             return issue(db, user(db, token, now), did, now)
 
     @application.post("/api/v1/device/events", response_model=EventResponse, response_model_exclude_none=True, tags=["硬件"])
-    def events(body: Batch, token: str = Depends(device_token)):
+    def events(body: DeviceEvents, token: str = Depends(device_token)):
         with transaction(path) as db:
-            gateway, now = host(db, token), int(clock())
+            now = int(clock())
+            gateway = host(db, token, now)
+            if isinstance(body, PairedClear):
+                return clear_pair(db, gateway, body.revocation, now)
+            if isinstance(body, PairedObservation):
+                return observe_pair(db, gateway, body.events[0], now, match_threshold, matching_version)
             result = accept_batch(db, gateway, body.events, now, match_threshold)
             if matching_version == 'rules':
                 viewer = db.execute('SELECT * FROM users WHERE id=?', (gateway['uid'],)).fetchone()

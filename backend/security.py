@@ -125,11 +125,12 @@ def owner(db, uid, did, kind=None):
     return row
 
 
-def host(db, token):
+def host(db, token, now):
     row = db.execute("""
         SELECT d.*,u.discover FROM devices d JOIN users u ON u.id=d.uid
-        WHERE d.host_digest=? AND d.kind='host'
-    """, (digest(token),)).fetchone()
+        LEFT JOIN expiring_host_credentials x ON x.host=d.id
+        WHERE d.host_digest=? AND d.kind='host' AND (x.host IS NULL OR x.until_s>?)
+    """, (digest(token), now)).fetchone()
     if not row:
         raise ApiError(401, "DEVICE_UNAUTHORIZED", "设备 Token 缺失或无效")
     if not row["discover"]:

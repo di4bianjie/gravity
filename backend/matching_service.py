@@ -42,18 +42,19 @@ def load_inputs(db, uids, now):
     return result
 
 
-def nearby(db, viewer, now, threshold=0.20):
+def nearby(db, viewer, now, threshold=0.20, *, pair=None):
     empty = dict(algorithm_version=VERSION, tag_version='tags-v2', nodes=[], ttl_seconds=0)
     if not viewer['discover'] or not viewer['public']:
         return empty
-    rows = db.execute('''SELECT u.id,u.nickname,o.seen,o.rssi,s.until_s
+    scope = 'AND o.host=? AND o.beacon=?' if pair else ''
+    rows = db.execute(f'''SELECT u.id,u.nickname,o.seen,o.rssi,s.until_s
         FROM observed o JOIN devices h ON h.id=o.host
         JOIN sessions s ON s.did=o.beacon JOIN devices b ON b.id=s.did
         JOIN users u ON u.id=b.uid
         WHERE h.uid=? AND u.id<>? AND u.discover=1 AND u.public=1
-        AND s.until_s>? AND o.seen>?
+        AND s.until_s>? AND o.seen>? {scope}
         ORDER BY o.seen DESC,o.host,o.beacon''',
-        (viewer['id'], viewer['id'], now, now-WINDOW_SECONDS)).fetchall()
+        (viewer['id'], viewer['id'], now, now-WINDOW_SECONDS, *(pair or ()))).fetchall()
     candidates = {}
     for row in rows:
         candidates.setdefault(row['id'], row)

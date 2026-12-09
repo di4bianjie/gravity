@@ -1,5 +1,5 @@
 import re
-from typing import Literal
+from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from discovery import canonical_tags
 
@@ -134,6 +134,30 @@ class Batch(Input):
     events: list[Event] = Field(max_length=32)
 
 
+Generation = Annotated[int, Field(ge=1, le=4294967295)]
+
+
+class PairedEvent(Event):
+    generation: Generation
+
+
+class PairedObservation(Input):
+    events: list[PairedEvent] = Field(min_length=1, max_length=1)
+
+
+class Revocation(Input):
+    token: str = Field(pattern=r"^[0-9a-fA-F]{32}$")
+    generation: Generation
+
+
+class PairedClear(Input):
+    events: list[Event] = Field(max_length=0)
+    revocation: Revocation
+
+
+DeviceEvents = Batch | PairedObservation | PairedClear
+
+
 class ErrorDetail(BaseModel):
     code: str
     message: str
@@ -177,6 +201,9 @@ class EventResponse(BaseModel):
     nodes: list[Node]
     feedback: Feedback
     ttl_seconds: int = Field(ge=0, le=60, description="本次结果最早失效前的剩余秒数；空结果为 0")
+    paired_match: bool | None = None
+    revocation_generation: Generation | None = None
+    revocation_outcome: Literal['applied', 'already_revoked', 'superseded'] | None = None
 
 
 class RadarResponse(BaseModel):

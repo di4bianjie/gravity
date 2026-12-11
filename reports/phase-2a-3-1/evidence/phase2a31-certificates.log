@@ -1,0 +1,5 @@
+2026-12-09T14:56:02.278+08:00 normal SAN=gravity.test issuer=Gravity Phase 2A-3 test CA dates=2026-12-08 06:56:02+00:00..2026-12-10 06:56:02+00:00
+2026-12-09T14:56:02.278+08:00 ca SAN=gravity.test issuer=Untrusted test CA dates=2026-12-08 06:56:02+00:00..2026-12-10 06:56:02+00:00
+2026-12-09T14:56:02.278+08:00 name SAN=different.test issuer=Gravity Phase 2A-3 test CA dates=2026-12-08 06:56:02+00:00..2026-12-10 06:56:02+00:00
+2026-12-09T14:56:02.283+08:00 expired SAN=gravity.test issuer=Gravity Phase 2A-3 test CA dates=2026-12-04 06:56:02+00:00..2026-12-08 06:56:02+00:00
+2026-12-09T14:56:02.284+08:00 future SAN=gravity.test issuer=Gravity Phase 2A-3 test CA dates=2026-12-10 06:56:02+00:00..2026-12-14 06:56:02+00:00

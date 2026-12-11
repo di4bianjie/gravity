@@ -1,0 +1,23 @@
+1: 2026-12-09T15:02:37.242+08:00 CASE P231_power-active START
+2: 2026-12-09T15:02:39.095+08:00 MANUAL_READY power=active generation=183
+3: 2026-12-09T15:03:32.416+08:00 CASE P231_power-active FAIL AssertionError:
+4: 2026-12-09T15:03:36.852+08:00 CASE P231_power-offline START
+5: 2026-12-09T15:03:45.414+08:00 MANUAL_READY power=offline generation=184
+6: 2026-12-09T15:04:12.695+08:00 CASE P231_power-active-reconstructed PASS generation=183 power-on reset reason 1, user confirmed dark, no old observations after boot, B still active
+7: 2026-12-09T15:05:16.767+08:00 CASE P231_power-offline FAIL AssertionError: proxy.log timeout on UPSTREAM code=200 .*gen=184 clear=1 .*outcome=applied
+8: 2026-12-09T15:06:44.078+08:00 CASE P231_power-offline START
+9: 2026-12-09T15:06:46.560+08:00 WIFI_LOSS_DURING_TLS generation=185 handshake_started=2026-12-09T15:06:46.254000+08:00
+10: 2026-12-09T15:06:52.981+08:00 MANUAL_READY power=offline generation=185
+11: 2026-12-09T15:08:12.382+08:00 CASE P231_power-offline PASS generation=185 USB_reenumerated power_on_boot=1 no_old_light offline=True
+12: 2026-12-09T15:08:31.697+08:00 CASE P231_generation START
+13: 2026-12-09T15:08:40.726+08:00 CASE P231_generation PASS seq=35 generation=186 state_change_before_release=0.085s stale_response_led=off
+14: 2026-12-09T15:08:42.091+08:00 CASE P231_ttl START
+15: 2026-12-09T15:09:44.174+08:00 CASE P231_ttl PASS seq=49 generation=188 state_change_before_release=0.235s stale_response_led=off
+16: 2026-12-09T15:09:45.529+08:00 CASE P231_duplicate START
+17: 2026-12-09T15:09:53.783+08:00 CASE P231_duplicate PASS same_body_fingerprint=[redacted] ttl_original=60 ttl_duplicate=58 unchanged_seen_and_deadline led=on serial_deadline_delta_ms=1.0
+18: 2026-12-09T15:10:10.602+08:00 CASE P231_clear START
+19: 2026-12-09T15:10:18.604+08:00 CASE P231_clear PASS seq=66 generation=190 state_change_before_release=0.113s stale_response_led=off
+20: 2026-12-09T15:10:46.666+08:00 CASE SESSION_EXPIRED START
+21: 2026-12-09T15:11:06.207+08:00 CASE SESSION_EXPIRED FAIL AssertionError: A-serial.log timeout on FEEDBACK confirmed=false match_count=0 led=off
+22: 2026-12-09T15:12:03.885+08:00 CASE P231_expired-recheck START
+23: 2026-12-09T15:12:18.235+08:00 CASE P231_expired-recheck PASS old=191 new=192 expired Session did not match across software restart

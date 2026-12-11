@@ -1,0 +1,7 @@
+85: 2026-12-09T15:09:51.286+08:00 RECEIPT seq=54 body_fingerprint=[redacted] seen=1796800191 matched_until=1796800251
+88: 2026-12-09T15:09:53.642+08:00 RECEIPT seq=55 body_fingerprint=[redacted] seen=1796800191 matched_until=1796800251
+112: 2026-12-09T15:10:15.028+08:00 REQUEST seq=66 mode=hold event_id=[redacted] session_sha256_16=[redacted] generation=190 clear=0
+113: 2026-12-09T15:10:15.052+08:00 RESPONSE seq=66 status=200 accepted=1 paired_match=True ttl_seconds=60 revocation_generation=None revocation_outcome=None held=1
+114: 2026-12-09T15:10:18.417+08:00 REQUEST seq=67 mode=mute event_id=[redacted] session_sha256_16=[redacted] generation=190 clear=1
+115: 2026-12-09T15:10:18.442+08:00 RESPONSE seq=67 status=200 accepted=0 paired_match=False ttl_seconds=0 revocation_generation=190 revocation_outcome=applied held=0
+116: 2026-12-09T15:10:18.604+08:00 FINAL seq=66 scenario=clear old_generation=190 stale_response_led=off at=2026-12-09T15:10:17.220000+08:00

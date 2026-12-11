@@ -1,0 +1,23 @@
+[
+  {
+    "env": "gravity_beacon",
+    "name": "firmware.bin",
+    "bytes": 1104960,
+    "sha256": "0edcc3c116d3e61d5cc2cf973b4f98379160a2bc41bcda5bb82d4c16274030b0",
+    "local_path": "firmware/esp32-s3-radar/.pio/build/gravity_beacon/firmware.bin"
+  },
+  {
+    "env": "gravity_beacon",
+    "name": "firmware.elf",
+    "bytes": 24472552,
+    "sha256": "3660d80fd1193892ba33939b94631609c1bd79e3ebbab8bab0ed7c747f7dba24",
+    "local_path": "firmware/esp32-s3-radar/.pio/build/gravity_beacon/firmware.elf"
+  },
+  {
+    "env": "gravity_beacon",
+    "name": "partitions.bin",
+    "bytes": 3072,
+    "sha256": "bd0f7954aca2ef7d925ee21aaa1f3dc8822d1d6ce5cbbd26a135e5886bfff6ce",
+    "local_path": "firmware/esp32-s3-radar/.pio/build/gravity_beacon/partitions.bin"
+  }
+]

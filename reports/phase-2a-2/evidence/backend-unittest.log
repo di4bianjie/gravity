@@ -1,0 +1,497 @@
+test_allowed_cors_preflight_and_error_response (test_accounts.AccountTests.test_allowed_cors_preflight_and_error_response) ... ok
+test_cors_config_requires_explicit_origins (test_accounts.AccountTests.test_cors_config_requires_explicit_origins) ... ok
+test_demo_assets_and_health (test_accounts.AccountTests.test_demo_assets_and_health) ... FAIL
+test_duplicate_and_invalid_credentials (test_accounts.AccountTests.test_duplicate_and_invalid_credentials) ... ok
+test_expiry_at_exact_boundary (test_accounts.AccountTests.test_expiry_at_exact_boundary) ... FAIL
+test_invalid_fields_and_password_lengths (test_accounts.AccountTests.test_invalid_fields_and_password_lengths) ... ok
+test_logout_revokes_only_current_session (test_accounts.AccountTests.test_logout_revokes_only_current_session) ... ERROR
+test_missing_forged_and_device_credentials_are_rejected (test_accounts.AccountTests.test_missing_forged_and_device_credentials_are_rejected) ... ok
+test_register_login_and_profile_contract (test_accounts.AccountTests.test_register_login_and_profile_contract) ... ERROR
+test_restart_preserves_account_and_hashes_not_plaintext (test_accounts.AccountTests.test_restart_preserves_account_and_hashes_not_plaintext) ... ERROR
+test_two_users_receive_their_own_identity (test_accounts.AccountTests.test_two_users_receive_their_own_identity) ... ok
+test_unlisted_cors_origin_is_not_allowed (test_accounts.AccountTests.test_unlisted_cors_origin_is_not_allowed) ... ok
+test_conflict_rolls_back_whole_batch (test_backend.BackendTests.test_conflict_rolls_back_whole_batch) ... ok
+test_duplicate_never_refreshes_timestamp_or_ttl (test_backend.BackendTests.test_duplicate_never_refreshes_timestamp_or_ttl) ... ok
+test_event_id_is_scoped_to_host (test_backend.BackendTests.test_event_id_is_scoped_to_host) ... ok
+test_foreign_key_failure_rolls_back (test_backend.BackendTests.test_foreign_key_failure_rolls_back) ... ok
+test_healthy_openapi_and_empty_batch (test_backend.BackendTests.test_healthy_openapi_and_empty_batch) ... ok
+test_host_revoke_forbids_upload_and_clears_own_observations (test_backend.BackendTests.test_host_revoke_forbids_upload_and_clears_own_observations) ... ok
+test_invalid_json_types_reject_entire_batch (test_backend.BackendTests.test_invalid_json_types_reject_entire_batch) ... ok
+test_logout_and_login_expiry_are_independent_of_discovery (test_backend.BackendTests.test_logout_and_login_expiry_are_independent_of_discovery) ... FAIL
+test_new_event_updates_observation (test_backend.BackendTests.test_new_event_updates_observation) ... ok
+test_ownership_and_explicit_consent (test_backend.BackendTests.test_ownership_and_explicit_consent) ... ok
+test_public_and_viewer_isolation (test_backend.BackendTests.test_public_and_viewer_isolation) ... ok
+test_restart_persists_observation_and_only_digests (test_backend.BackendTests.test_restart_persists_observation_and_only_digests) ... ok
+test_revoke_and_reenable_do_not_revive_old_session (test_backend.BackendTests.test_revoke_and_reenable_do_not_revive_old_session) ... ok
+test_session_replacement_and_exact_expiry (test_backend.BackendTests.test_session_replacement_and_exact_expiry) ... ok
+test_success_and_feedback (test_backend.BackendTests.test_success_and_feedback) ... ok
+test_threshold_equal_point_two_is_hidden (test_backend.BackendTests.test_threshold_equal_point_two_is_hidden) ... ok
+test_unbind_beacon_removes_nodes (test_backend.BackendTests.test_unbind_beacon_removes_nodes) ... ok
+test_unbind_host_invalidates_token (test_backend.BackendTests.test_unbind_host_invalidates_token) ... ok
+test_waiting_upload_sees_committed_revoke (test_backend.BackendTests.test_waiting_upload_sees_committed_revoke) ... ok
+test_wrong_credential_purpose_and_missing_device_token (test_backend.BackendTests.test_wrong_credential_purpose_and_missing_device_token) ... ok
+test_all_channels_merge_single_node_and_notification (test_matching_http.MatchingHTTPTests.test_all_channels_merge_single_node_and_notification) ... ok
+test_all_three_entrypoints_same_and_get_readonly (test_matching_http.MatchingHTTPTests.test_all_three_entrypoints_same_and_get_readonly) ... ok
+test_ble_roundtrip_and_duplicate (test_matching_http.MatchingHTTPTests.test_ble_roundtrip_and_duplicate) ... ok
+test_expiry_and_old_event_no_refresh (test_matching_http.MatchingHTTPTests.test_expiry_and_old_event_no_refresh) ... ok
+test_feedback_is_minimal_and_target_checked (test_matching_http.MatchingHTTPTests.test_feedback_is_minimal_and_target_checked) ... ok
+test_invalid_profile_atomic (test_matching_http.MatchingHTTPTests.test_invalid_profile_atomic) ... ok
+test_legacy_switch_all_three_paths (test_matching_http.MatchingHTTPTests.test_legacy_switch_all_three_paths) ... ok
+test_migration_idempotent_and_foreign_keys (test_matching_http.MatchingHTTPTests.test_migration_idempotent_and_foreign_keys) ... ok
+test_no_observation_no_result_and_no_reverse_fabrication (test_matching_http.MatchingHTTPTests.test_no_observation_no_result_and_no_reverse_fabrication) ... ok
+test_notification_retry_ack_cooldown (test_matching_http.MatchingHTTPTests.test_notification_retry_ack_cooldown) ... ok
+test_pending_conflict_rolls_back_notifications (test_matching_http.MatchingHTTPTests.test_pending_conflict_rolls_back_notifications) ... ok
+test_project_only_and_close_and_ownership (test_matching_http.MatchingHTTPTests.test_project_only_and_close_and_ownership) ... ok
+test_public_off_prevents_pair_information (test_matching_http.MatchingHTTPTests.test_public_off_prevents_pair_information) ... ok
+test_question_only_and_resolve (test_matching_http.MatchingHTTPTests.test_question_only_and_resolve) ... ok
+test_question_publish_not_automatic_optin (test_matching_http.MatchingHTTPTests.test_question_publish_not_automatic_optin) ... ok
+test_revision_conflict_no_partial_save (test_matching_http.MatchingHTTPTests.test_revision_conflict_no_partial_save) ... ok
+test_revoke_blocks_nodes_and_ack (test_matching_http.MatchingHTTPTests.test_revoke_blocks_nodes_and_ack) ... ok
+test_rotated_session_cannot_ack_old_target_handle (test_matching_http.MatchingHTTPTests.test_rotated_session_cannot_ack_old_target_handle) ... ok
+test_short_content_ttl (test_matching_http.MatchingHTTPTests.test_short_content_ttl) ... ok
+test_skill_only_triggers_notification (test_matching_http.MatchingHTTPTests.test_skill_only_triggers_notification) ... ok
+test_upgrade_v6_preserves_data_and_failed_v7_rolls_back (test_matching_http.MatchingHTTPTests.test_upgrade_v6_preserves_data_and_failed_v7_rolls_back) ... ok
+test_wrong_device_cannot_ack (test_matching_http.MatchingHTTPTests.test_wrong_device_cannot_ack) ... ok
+test_aliases_duplicates_and_unknown_rejected (test_matching_rules.RuleTests.test_aliases_duplicates_and_unknown_rejected) ... ok
+test_empty_is_zero (test_matching_rules.RuleTests.test_empty_is_zero) ... ok
+test_full_closed_and_optout_project (test_matching_rules.RuleTests.test_full_closed_and_optout_project) ... ok
+test_help_optout_and_expired_need (test_matching_rules.RuleTests.test_help_optout_and_expired_need) ... ok
+test_jaccard_and_exact_boundary (test_matching_rules.RuleTests.test_jaccard_and_exact_boundary) ... ok
+test_matching_optout_preserves_only_interest (test_matching_rules.RuleTests.test_matching_optout_preserves_only_interest) ... ok
+test_maximum_not_average_and_primary_reason (test_matching_rules.RuleTests.test_maximum_not_average_and_primary_reason) ... ok
+test_missing_mandatory_does_not_inflate_interest (test_matching_rules.RuleTests.test_missing_mandatory_does_not_inflate_interest) ... ok
+test_mutual_help_label (test_matching_rules.RuleTests.test_mutual_help_label) ... ok
+test_project_only_and_mandatory (test_matching_rules.RuleTests.test_project_only_and_mandatory) ... ok
+test_question_only (test_matching_rules.RuleTests.test_question_only) ... ok
+test_skill_only_matches_and_is_symmetric (test_matching_rules.RuleTests.test_skill_only_matches_and_is_symmetric) ... ok
+test_strict_types_and_bounds (test_matching_rules.RuleTests.test_strict_types_and_bounds) ... ok
+test_symmetry_on_varied_inputs (test_matching_rules.RuleTests.test_symmetry_on_varied_inputs) ... ok
+test_unwilling_insufficient_and_parent_tag (test_matching_rules.RuleTests.test_unwilling_insufficient_and_parent_tag) ... ok
+test_weighted_coverage (test_matching_rules.RuleTests.test_weighted_coverage) ... ok
+test_bad_or_expired_device_credential_returns_401 (test_phase2a_device.DeviceV2Tests.test_bad_or_expired_device_credential_returns_401) ... ok
+test_clear_and_new_generation_concurrent_real_transactions (test_phase2a_device.DeviceV2Tests.test_clear_and_new_generation_concurrent_real_transactions) ... ok
+test_clear_before_observation_and_late_old_clear_after_new_generation (test_phase2a_device.DeviceV2Tests.test_clear_before_observation_and_late_old_clear_after_new_generation) ... ok
+test_clear_expires_pending_notification_for_exact_session (test_phase2a_device.DeviceV2Tests.test_clear_expires_pending_notification_for_exact_session) ... ok
+test_clear_repeats_and_keeps_old_observation_revoked (test_phase2a_device.DeviceV2Tests.test_clear_repeats_and_keeps_old_observation_revoked) ... ok
+test_conflicting_id_returns_409_without_partial_mutation (test_phase2a_device.DeviceV2Tests.test_conflicting_id_returns_409_without_partial_mutation) ... ok
+test_either_user_withdrawal_terminates_session_and_cleans_state (test_phase2a_device.DeviceV2Tests.test_either_user_withdrawal_terminates_session_and_cleans_state) ... ok
+test_fresh_same_generation_never_extends_old_receipt (test_phase2a_device.DeviceV2Tests.test_fresh_same_generation_never_extends_old_receipt) ... ok
+test_initial_unmatched_receipt_does_not_turn_positive (test_phase2a_device.DeviceV2Tests.test_initial_unmatched_receipt_does_not_turn_positive) ... ok
+test_normal_observation_is_visible_to_user_and_scoped_to_pair (test_phase2a_device.DeviceV2Tests.test_normal_observation_is_visible_to_user_and_scoped_to_pair) ... ok
+test_operator_provision_and_revoke_without_overwriting_file (test_phase2a_device.DeviceV2Tests.test_operator_provision_and_revoke_without_overwriting_file) ... ok
+test_other_beacon_same_user_cannot_supply_match_to_paired_result (test_phase2a_device.DeviceV2Tests.test_other_beacon_same_user_cannot_supply_match_to_paired_result) ... ok
+test_other_host_cannot_observe_or_clear_same_users_pair (test_phase2a_device.DeviceV2Tests.test_other_host_cannot_observe_or_clear_same_users_pair) ... ok
+test_provision_refuses_same_owner_wrong_role_and_missing_consent (test_phase2a_device.DeviceV2Tests.test_provision_refuses_same_owner_wrong_role_and_missing_consent) ... ok
+test_repeat_after_ten_seconds_cannot_extend_original_deadline (test_phase2a_device.DeviceV2Tests.test_repeat_after_ten_seconds_cannot_extend_original_deadline) ... ok
+test_response_lost_after_commit_then_retried (test_phase2a_device.DeviceV2Tests.test_response_lost_after_commit_then_retried) ... ok
+test_retry_at_exact_expiry_and_after_expiry_is_off (test_phase2a_device.DeviceV2Tests.test_retry_at_exact_expiry_and_after_expiry_is_off) ... ok
+test_rotated_session_clear_isolated_and_old_device_credential_revoked (test_phase2a_device.DeviceV2Tests.test_rotated_session_clear_isolated_and_old_device_credential_revoked) ... ok
+test_schema_is_strict_and_union_members_are_disjoint (test_phase2a_device.DeviceV2Tests.test_schema_is_strict_and_union_members_are_disjoint) ... ok
+test_session_expiry_and_unknown_clear (test_phase2a_device.DeviceV2Tests.test_session_expiry_and_unknown_clear) ... ok
+test_sibling_host_match_does_not_drive_scoped_device_response (test_phase2a_device.DeviceV2Tests.test_sibling_host_match_does_not_drive_scoped_device_response) ... ok
+test_tcp_disconnect_after_commit_then_retry (test_phase2a_device.DeviceV2Tests.test_tcp_disconnect_after_commit_then_retry) ... ok
+test_v1_cannot_bypass_managed_session_or_reuse_same_host_event_id (test_phase2a_device.DeviceV2Tests.test_v1_cannot_bypass_managed_session_or_reuse_same_host_event_id) ... ok
+MIGRATION empty->009: HTTP startup, account/profile, binding, v1/radar, notification/ACK and chat write/read passed
+test_empty_initialization_and_restart (test_phase2a_migration.Phase2AMigrationTests.test_empty_initialization_and_restart) ... ok
+MIGRATION injected post-mapping failure: full schema + row rollback, retry OK
+test_fail_after_sprint5_mapping_rolls_back_schema_data_and_version (test_phase2a_migration.Phase2AMigrationTests.test_fail_after_sprint5_mapping_rolls_back_schema_data_and_version) ... ok
+MIGRATION writer lock: SQLITE_BUSY, version unchanged, retry OK
+test_lock_busy_leaves_copy_unchanged_then_retries (test_phase2a_migration.Phase2AMigrationTests.test_lock_busy_leaves_copy_unchanged_then_retries) ... ok
+MIGRATION official 007->009: HTTP startup, account/profile, binding, v1/radar, notification/ACK and chat write/read passed
+test_official_007_upgrade_preserves_rows (test_phase2a_migration.Phase2AMigrationTests.test_official_007_upgrade_preserves_rows) ... ok
+MIGRATION official 008 snapshot->restore->009: HTTP startup, account/profile, binding, v1/radar, notification/ACK and chat write/read passed
+test_official_008_upgrade_and_snapshot_restore (test_phase2a_migration.Phase2AMigrationTests.test_official_008_upgrade_and_snapshot_restore) ... ok
+MIGRATION sprint5-lab.sqlite3: 008 Sprint 5->009, source SHA-256=3fb92ed45885e09642f446be5d44a902d00bb1f5708e97069d0204b83c40c233, preserved users=2, devices=2, sessions=1, receipts=324, logins=2, archived_order=1, integrity=ok fk=0
+MIGRATION sprint5-lab.sqlite3: HTTP startup, account/profile, binding, v1/radar, notification/ACK and chat write/read passed
+test_sprint5_lab_database_copy (test_phase2a_migration.Phase2AMigrationTests.test_sprint5_lab_database_copy) ... ok
+MIGRATION sprint5-rgb-human.sqlite3: 008 Sprint 5->009, source SHA-256=6a7c6da157b36b0ab9fa108e152a074389b6582f08b0182c720142cb8feb0e06, preserved users=2, devices=2, sessions=1, receipts=424, logins=2, archived_order=1, integrity=ok fk=0
+MIGRATION sprint5-rgb-human.sqlite3: HTTP startup, account/profile, binding, v1/radar, notification/ACK and chat write/read passed
+test_sprint5_rgb_human_database_copy (test_phase2a_migration.Phase2AMigrationTests.test_sprint5_rgb_human_database_copy) ... ok
+test_unknown_mixed_008_refused_and_duplicate_migration_numbers_refused (test_phase2a_migration.Phase2AMigrationTests.test_unknown_mixed_008_refused_and_duplicate_migration_numbers_refused) ... ok
+MIGRATION unknown same-name wrong index: rejected at version 008, unchanged
+test_unknown_partial_structure_and_mislabel_rejected (test_phase2a_migration.Phase2AMigrationTests.test_unknown_partial_structure_and_mislabel_rejected) ... ok
+test_account_isolation (test_study_basics.Basics.test_account_isolation) ... ok
+test_deleted_parent_and_children (test_study_basics.Basics.test_deleted_parent_and_children) ... ok
+test_group_preferences_and_restore (test_study_basics.Basics.test_group_preferences_and_restore) ... ok
+test_migration_failure_and_future_version (test_study_basics.Basics.test_migration_failure_and_future_version) ... ok
+test_migration_is_idempotent_and_preserves_data (test_study_basics.Basics.test_migration_is_idempotent_and_preserves_data) ... ok
+test_revision_and_strict_inputs (test_study_basics.Basics.test_revision_and_strict_inputs) ... ok
+test_task_dates_and_completion (test_study_basics.Basics.test_task_dates_and_completion) ... ok
+test_topic_and_restart (test_study_basics.Basics.test_topic_and_restart) ... ok
+test_vocabulary_and_auth (test_study_basics.Basics.test_vocabulary_and_auth) ... ok
+test_answer_soft_delete_and_contract (test_study_community.Community.test_answer_soft_delete_and_contract) ... ok
+test_deleted_question_hides_answers_and_rejects_new_ones (test_study_community.Community.test_deleted_question_hides_answers_and_rejects_new_ones) ... ok
+test_private_profile_does_not_unpublish_explicit_questions (test_study_community.Community.test_private_profile_does_not_unpublish_explicit_questions) ... ok
+test_publish_copy_does_not_expose_private_source (test_study_community.Community.test_publish_copy_does_not_expose_private_source) ... ok
+test_question_answer_and_author_permissions (test_study_community.Community.test_question_answer_and_author_permissions) ... ok
+test_source_must_belong_to_author (test_study_community.Community.test_source_must_belong_to_author) ... ok
+test_binding_is_atomic_and_owner_checked (test_study_content.Content.test_binding_is_atomic_and_owner_checked) ... ok
+test_database_and_files_restore_together (test_study_content.Content.test_database_and_files_restore_together) ... ok
+test_delete_restore_attachment_changes_parent_revision (test_study_content.Content.test_delete_restore_attachment_changes_parent_revision) ... ok
+test_missing_file_and_required_mistake_image (test_study_content.Content.test_missing_file_and_required_mistake_image) ... ok
+test_notes_resources_and_mistakes (test_study_content.Content.test_notes_resources_and_mistakes) ... ok
+test_quota_and_disk_failure_leave_no_record (test_study_content.Content.test_quota_and_disk_failure_leave_no_record) ... ok
+test_request_body_limit_with_cors (test_study_content.Content.test_request_body_limit_with_cors) ... ok
+test_signature_filename_and_size (test_study_content.Content.test_signature_filename_and_size) ... ok
+test_upload_bind_download_and_deleted_parent (test_study_content.Content.test_upload_bind_download_and_deleted_parent) ... ok
+test_empty_summary_and_invalid_filters (test_study_records.Records.test_empty_summary_and_invalid_filters) ... ok
+test_import_all_content_types_with_explicit_history (test_study_records.Records.test_import_all_content_types_with_explicit_history) ... ok
+test_import_changed_source_and_preview_mismatch (test_study_records.Records.test_import_changed_source_and_preview_mismatch) ... ok
+test_import_errors_and_review_conflict (test_study_records.Records.test_import_errors_and_review_conflict) ... ok
+test_import_failure_rolls_back_whole_batch (test_study_records.Records.test_import_failure_rolls_back_whole_batch) ... ok
+test_import_limits_and_strict_version (test_study_records.Records.test_import_limits_and_strict_version) ... ok
+test_import_preview_has_no_writes_and_retry_idempotent (test_study_records.Records.test_import_preview_has_no_writes_and_retry_idempotent) ... ok
+test_recent_visits_update_and_visibility (test_study_records.Records.test_recent_visits_update_and_visibility) ... ok
+test_reviews_unique_edit_delete_restore (test_study_records.Records.test_reviews_unique_edit_delete_restore) ... ok
+test_week_boundary_and_uncomplete (test_study_records.Records.test_week_boundary_and_uncomplete) ... ok
+test_accept_does_not_grant_private_access (test_study_social.Social.test_accept_does_not_grant_private_access) ... ok
+test_cancel_reject_and_reapply (test_study_social.Social.test_cancel_reject_and_reapply) ... ok
+test_cannot_request_nonpublic_target (test_study_social.Social.test_cannot_request_nonpublic_target) ... ok
+test_duplicate_reverse_and_role_checks (test_study_social.Social.test_duplicate_reverse_and_role_checks) ... ok
+test_private_profile_hidden_and_study_data_stays_private (test_study_social.Social.test_private_profile_hidden_and_study_data_stays_private) ... ok
+test_profile_fields_and_white_list (test_study_social.Social.test_profile_fields_and_white_list) ... ok
+test_third_party_cannot_read_or_handle (test_study_social.Social.test_third_party_cannot_read_or_handle) ... ok
+
+======================================================================
+ERROR: test_logout_revokes_only_current_session (test_accounts.AccountTests.test_logout_revokes_only_current_session)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-2-https\backend\tests\test_accounts.py", line 90, in test_logout_revokes_only_current_session
+    second = self.headers(self.client.post('/api/v1/auth/login', json=self.account).json()['access_token'])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\testclient.py", line 593, in post
+    return super().post(
+           ^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\httpx\_client.py", line 1144, in post
+    return self.request(
+           ^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\testclient.py", line 484, in request
+    return super().request(
+           ^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\httpx\_client.py", line 825, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\testclient.py", line 377, in handle_request
+    raise exc
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\testclient.py", line 374, in handle_request
+    portal.call(self.app, scope, receive, send)
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\anyio\from_thread.py", line 347, in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\.platformio\python3\Lib\concurrent\futures\_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\.platformio\python3\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\anyio\from_thread.py", line 272, in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\middleware\errors.py", line 187, in __call__
+    raise exc
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\middleware\cors.py", line 85, in __call__
+    await self.app(scope, receive, send)
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-2-https\backend\request_limits.py", line 33, in __call__
+    return await self.app(scope, bounded_receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\fastapi\routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-2-https\backend\app.py", line 170, in login
+    return sign_in(db, body.login if body.login is not None else body.account, body.password,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-2-https\backend\security.py", line 75, in sign_in
+    db.execute("INSERT INTO logins VALUES(?,?,?)", (digest(token), row["id"], now+LOGIN_SECONDS))
+sqlite3.IntegrityError: UNIQUE constraint failed: logins.digest
+
+======================================================================
+ERROR: test_register_login_and_profile_contract (test_accounts.AccountTests.test_register_login_and_profile_contract)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-2-https\backend\tests\test_accounts.py", line 46, in test_register_login_and_profile_contract
+    login = self.client.post('/api/v1/auth/login', json=self.account).json()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\testclient.py", line 593, in post
+    return super().post(
+           ^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\httpx\_client.py", line 1144, in post
+    return self.request(
+           ^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\testclient.py", line 484, in request
+    return super().request(
+           ^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\httpx\_client.py", line 825, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\testclient.py", line 377, in handle_request
+    raise exc
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\testclient.py", line 374, in handle_request
+    portal.call(self.app, scope, receive, send)
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\anyio\from_thread.py", line 347, in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\.platformio\python3\Lib\concurrent\futures\_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\.platformio\python3\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\anyio\from_thread.py", line 272, in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\middleware\errors.py", line 187, in __call__
+    raise exc
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\middleware\cors.py", line 85, in __call__
+    await self.app(scope, receive, send)
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-2-https\backend\request_limits.py", line 33, in __call__
+    return await self.app(scope, bounded_receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\fastapi\routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-2-https\backend\app.py", line 170, in login
+    return sign_in(db, body.login if body.login is not None else body.account, body.password,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-2-https\backend\security.py", line 75, in sign_in
+    db.execute("INSERT INTO logins VALUES(?,?,?)", (digest(token), row["id"], now+LOGIN_SECONDS))
+sqlite3.IntegrityError: UNIQUE constraint failed: logins.digest
+
+======================================================================
+ERROR: test_restart_preserves_account_and_hashes_not_plaintext (test_accounts.AccountTests.test_restart_preserves_account_and_hashes_not_plaintext)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-2-https\backend\tests\test_accounts.py", line 107, in test_restart_preserves_account_and_hashes_not_plaintext
+    self.assertEqual(restarted.post('/api/v1/auth/login', json=self.account).status_code, 200)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\testclient.py", line 593, in post
+    return super().post(
+           ^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\httpx\_client.py", line 1144, in post
+    return self.request(
+           ^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\testclient.py", line 484, in request
+    return super().request(
+           ^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\httpx\_client.py", line 825, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\testclient.py", line 377, in handle_request
+    raise exc
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\testclient.py", line 374, in handle_request
+    portal.call(self.app, scope, receive, send)
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\anyio\from_thread.py", line 347, in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\.platformio\python3\Lib\concurrent\futures\_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\.platformio\python3\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\anyio\from_thread.py", line 272, in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\middleware\errors.py", line 187, in __call__
+    raise exc
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\middleware\cors.py", line 85, in __call__
+    await self.app(scope, receive, send)
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-2-https\backend\request_limits.py", line 33, in __call__
+    return await self.app(scope, bounded_receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\fastapi\routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\starlette\concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-1\backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-2-https\backend\app.py", line 170, in login
+    return sign_in(db, body.login if body.login is not None else body.account, body.password,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-2-https\backend\security.py", line 75, in sign_in
+    db.execute("INSERT INTO logins VALUES(?,?,?)", (digest(token), row["id"], now+LOGIN_SECONDS))
+sqlite3.IntegrityError: UNIQUE constraint failed: logins.digest
+
+======================================================================
+FAIL: test_demo_assets_and_health (test_accounts.AccountTests.test_demo_assets_and_health)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-2-https\backend\tests\test_accounts.py", line 148, in test_demo_assets_and_health
+    self.assertIn('javascript', response.headers['content-type'])
+AssertionError: 'javascript' not found in 'text/plain; charset=utf-8'
+
+======================================================================
+FAIL: test_expiry_at_exact_boundary (test_accounts.AccountTests.test_expiry_at_exact_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-2-https\backend\tests\test_accounts.py", line 86, in test_expiry_at_exact_boundary
+    self.assertEqual(self.client.get('/api/v1/me', headers=headers).status_code, 401)
+AssertionError: 200 != 401
+
+======================================================================
+FAIL: test_logout_and_login_expiry_are_independent_of_discovery (test_backend.BackendTests.test_logout_and_login_expiry_are_independent_of_discovery)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[user-dir]\Documents\ChatGPT\Iflink\gravity-phase-2a-2-https\backend\tests\test_backend.py", line 190, in test_logout_and_login_expiry_are_independent_of_discovery
+    self.assertEqual(self.client.get("/api/v1/me", headers=self.b).status_code, 401)
+AssertionError: 200 != 401
+
+----------------------------------------------------------------------
+Ran 143 tests in 596.936s
+
+FAILED (failures=3, errors=3)

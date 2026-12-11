@@ -1,0 +1,16 @@
+test_gateway_status_redirect_chunked_truncated_length_slow (__main__.HttpsLab.test_gateway_status_redirect_chunked_truncated_length_slow) ... ok
+WORKSTATION HTTPS fixture delivery 403 HTML, 429, 502, 302, chunked, truncated, large, slow passed
+test_https_health (__main__.HttpsLab.test_https_health) ... ok
+test_native_mbedtls_with_same_callback (__main__.HttpsLab.test_native_mbedtls_with_same_callback) ... skipped 'native mbedTLS executable not supplied'
+WORKSTATION HTTPS 401, committed lost reply, exact retry/TTL, CLEAR and radar removal passed
+test_real_paired_upload_clear_and_lost_response (__main__.HttpsLab.test_real_paired_upload_clear_and_lost_response) ... ok
+WORKSTATION TLS untrusted rejected, OpenSSL verify_code=20
+WORKSTATION TLS wrong-host rejected, OpenSSL verify_code=62
+WORKSTATION TLS expired rejected, OpenSSL verify_code=10
+WORKSTATION TLS future rejected, OpenSSL verify_code=9
+test_wrong_ca_name_expired_future (__main__.HttpsLab.test_wrong_ca_name_expired_future) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 10.593s
+
+OK (skipped=1)

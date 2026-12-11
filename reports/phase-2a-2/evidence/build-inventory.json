@@ -1,0 +1,22 @@
+[
+  {
+    "environment": "gravity_host",
+    "image_bytes": 1602752,
+    "sha256": "888b304eae57d843141ba01271be3437cf1504f664d65beaa30f02098f6cfcd4"
+  },
+  {
+    "environment": "gravity_beacon",
+    "image_bytes": 1104480,
+    "sha256": "b2cae2727f779206d95f9a12f564fab25abe14087f35e0f733483c5af9d1a7ab"
+  },
+  {
+    "environment": "esp32-s3-devkitc-1",
+    "image_bytes": 819200,
+    "sha256": "ea7b4592b06b7ca4637344cf397e190965255528c28c00231bb348488d109eb7"
+  },
+  {
+    "environment": "gravity_wifi_only",
+    "image_bytes": 700032,
+    "sha256": "14da774113ffa98ac50c30fe42485e153aff335f8e8c6b9ac1285044a7e201c1"
+  }
+]

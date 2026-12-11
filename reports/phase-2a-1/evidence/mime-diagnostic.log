@@ -1,0 +1,8 @@
+Original mimetypes: text/plain
+Process-only override: text/javascript
+test_demo_assets_and_health (test_accounts.AccountTests.test_demo_assets_and_health) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.357s
+
+OK

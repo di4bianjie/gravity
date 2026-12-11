@@ -1,0 +1,6 @@
+2026-12-09T15:03:45.414+08:00 {"label": "before-offline-physical-power-loss", "receipts": 18, "observations": [{"host": 1, "beacon": 2, "seen": 1796799818, "rssi": -8}], "order": [{"host": 1, "beacon": 2, "generation": 184, "revoked": 0, "state": "current"}]}
+2026-12-09T15:06:52.979+08:00 {"label": "before-offline-physical-power-loss", "receipts": 19, "observations": [{"host": 1, "beacon": 2, "seen": 1796800005, "rssi": -34}], "order": [{"host": 1, "beacon": 2, "generation": 185, "revoked": 0, "state": "current"}]}
+2026-12-09T15:08:12.380+08:00 {"label": "offline-physical-power-loss-recovered", "receipts": 19, "observations": [], "order": [{"host": 1, "beacon": 2, "generation": 185, "revoked": 1, "state": "current"}]}
+2026-12-09T15:10:18.603+08:00 {"label": "late-clear", "receipts": 39, "observations": [], "order": [{"host": 1, "beacon": 2, "generation": 190, "revoked": 1, "state": "current"}]}
+2026-12-09T15:12:18.235+08:00 {"label": "expired-session-after-restart", "receipts": 40, "observations": [{"host": 1, "beacon": 2, "seen": 1796800248, "rssi": -31}], "order": [{"host": 1, "beacon": 2, "generation": 191, "revoked": 0, "state": "current"}]}
+2026-12-09T15:12:49.152+08:00 {"label": "phase-2a-3-1-final-revoked", "receipts": 40, "observations": [], "order": [{"host": 1, "beacon": 2, "generation": 192, "revoked": 1, "state": "revoked"}]}

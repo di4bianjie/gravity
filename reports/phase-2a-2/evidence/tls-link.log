@@ -1,0 +1,31 @@
+stock libmbedx509.a SHA256=3d56277224b066118b6c48a973ae18fdf8078448bf54b482ac5557699e52f223
+
+> 00000000 <mbedtls_x509_time_is_past>:
+     0:	004136        	entry	a1, 32
+     3:	020c      	movi.n	a2, 0
+     5:	f01d      	retw.n
+
+> 00000000 <mbedtls_x509_time_is_future>:
+     0:	004136        	entry	a1, 32
+     3:	020c      	movi.n	a2, 0
+     5:	f01d      	retw.n
+
+
+
+A ApiClient target object relocations
+00000068 R_XTENSA_32       gravity::verifyCertificateDates(void*, mbedtls_x509_crt*, int, unsigned int*)
+00000168 R_XTENSA_32       mbedtls_ssl_conf_authmode
+00000174 R_XTENSA_32       mbedtls_ssl_conf_verify
+0000017c R_XTENSA_32       mbedtls_ssl_set_hostname
+00000190 R_XTENSA_32       mbedtls_ssl_handshake
+000004c7 R_XTENSA_ASM_EXPAND  mbedtls_ssl_conf_authmode
+00000503 R_XTENSA_ASM_EXPAND  mbedtls_ssl_conf_verify
+0000052a R_XTENSA_ASM_EXPAND  mbedtls_ssl_set_hostname
+0000057c R_XTENSA_ASM_EXPAND  mbedtls_ssl_handshake
+A final target ELF symbols
+420060b8 T HostNetwork::run(void*)
+420089b0 T WiFiManager::verifiedTime()
+420088bc T gravity::verifyCertificateDates(void*, mbedtls_x509_crt*, int, unsigned int*)
+4211b454 T mbedtls_ssl_conf_verify
+420a3b3c T mbedtls_ssl_handshake
+Final default image has no paired-fixture sentinel

@@ -1,0 +1,5 @@
+33933: 2026-12-09T14:34:29.025+08:00 LAB_DRIVER_OFF clear=182 lag_ms=0
+33936: 2026-12-09T14:34:29.152+08:00 HOST_STATUS wifi=off queued=0 halted=false mode=ble
+33937: 2026-12-09T14:34:29.155+08:00 BLE_PAIR_STATS rounds=3832 valid_rounds=3139 generation=0 revoked=182
+33938: 2026-12-09T14:34:29.156+08:00 LAB_TASKS ble_stack=2900 rgb_stack=1180 alloc_failures=0 clock_ready=0
+33951: 2026-12-09T14:34:34.214+08:00 BLE_REVOKE_SYNCED generation=182 outcome=1

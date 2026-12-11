@@ -1,0 +1,23 @@
+[
+  {
+    "env": "gravity_host",
+    "name": "firmware.bin",
+    "bytes": 1543136,
+    "sha256": "d8759876e3c834ee8129fe95dbb37f21964c0d9a4e6be249a19c3ae793d7b15b",
+    "local_path": "firmware/esp32-s3-radar/.pio/build/gravity_host/firmware.bin"
+  },
+  {
+    "env": "gravity_host",
+    "name": "firmware.elf",
+    "bytes": 30497524,
+    "sha256": "773cd337d055d9e62f919ff46595fd6ea21260478690f5a5d1cf635015e8c27b",
+    "local_path": "firmware/esp32-s3-radar/.pio/build/gravity_host/firmware.elf"
+  },
+  {
+    "env": "gravity_host",
+    "name": "partitions.bin",
+    "bytes": 3072,
+    "sha256": "bd0f7954aca2ef7d925ee21aaa1f3dc8822d1d6ce5cbbd26a135e5886bfff6ce",
+    "local_path": "firmware/esp32-s3-radar/.pio/build/gravity_host/partitions.bin"
+  }
+]

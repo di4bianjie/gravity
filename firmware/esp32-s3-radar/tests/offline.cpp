@@ -75,7 +75,7 @@ int main() {
     FeedbackController feedback; feedback.apply(reply,100);
     check(feedback.led && !feedback.expire(60099) && feedback.expire(60100) && !feedback.led,"TTL expires at exact boundary");
     feedback.apply(reply,UINT32_MAX-500); check(feedback.expire(59499),"feedback TTL handles millis wrap");
-    feedback.apply(reply,10); feedback.clear(); check(!feedback.confirmed && !feedback.led && feedback.matchCount==0,"network failure clears confirmation");
+    feedback.apply(reply,10); feedback.clear(); check(!feedback.confirmed && !feedback.led && feedback.matchCount==0,"explicit clear resets confirmation");
     BeaconLease lease; check(lease.set(7,1000) && lease.remaining(2000)==6 && !lease.active(8000),"beacon uses provided remaining TTL");
     check(!lease.set(0,0) && !lease.set(1801,0),"invalid beacon TTL rejected");
     lease.set(2,UINT32_MAX-500); check(!lease.active(1499),"beacon TTL handles millis wrap");

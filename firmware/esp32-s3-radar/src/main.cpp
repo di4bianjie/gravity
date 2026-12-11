@@ -28,7 +28,7 @@ void loop() {
     wifi.tick(millis());
     const bool connected = wifi.connected();
     if (connected && (!previouslyConnected || uint32_t(millis() - checkedAt) >= 10000)) {
-        ApiClient api(config.backendUrl);
+        ApiClient api(config);
         const HealthResult result = api.health();
         checkedAt = millis();
         Serial.printf("HEALTH http=%d healthy=%s\n", result.httpStatus, result.healthy ? "true" : "false");

@@ -71,8 +71,8 @@ std::vector<Event> EventQueue::batch() const {
 void EventQueue::acknowledge(size_t count) {
     while(count-- && !events_.empty()) events_.pop_front();
 }
-bool serializeEvents(const std::vector<Event>& events, std::string& out) {
-    if (events.size()>32) return false;
+bool serializeEvents(const std::vector<Event>& events, std::string& out, uint32_t generation) {
+    if (events.size()>32 || (generation && events.size()!=1)) return false;
     DynamicJsonDocument doc(8192);
     JsonArray array=doc.createNestedArray("events");
     for(const auto& event:events) {
@@ -81,9 +81,22 @@ bool serializeEvents(const std::vector<Event>& events, std::string& out) {
         item["event_id"]=event.id;
         item["token"]=toHex(event.token);
         item["rssi"]=event.rssi;
+        if (generation) item["generation"]=generation;
     }
     if(doc.overflowed()) return false;
     out.clear(); serializeJson(doc,out); return true;
+}
+bool serializeRevocation(const Token& token, uint32_t generation, std::string& out) {
+    if (!generation) return false;
+    StaticJsonDocument<256> doc;
+    doc.createNestedArray("events");
+    auto revoke = doc.createNestedObject("revocation");
+    revoke["token"] = toHex(token);
+    revoke["generation"] = generation;
+    if (doc.overflowed()) return false;
+    out.clear();
+    serializeJson(doc, out);
+    return true;
 }
 Reply validateReply(JsonVariantConst root, int status) {
     Reply reply;
@@ -104,6 +117,9 @@ Reply validateReply(JsonVariantConst root, int status) {
     if(reply.accepted<0 || reply.accepted>32 || reply.matchCount<0 || ttl<0 || ttl>60 ||
        (led!="on" && led!="off") || (reply.matchCount==0)!=(led=="off") ||
        (reply.matchCount==0 ? ttl!=0 : ttl==0)) return Reply{};
+    if (root["revocation_generation"].is<uint32_t>())
+        reply.revocationGeneration = root["revocation_generation"].as<uint32_t>();
+    if (root["paired_match"].is<bool>()) reply.pairedMatch = root["paired_match"].as<bool>() ? 1 : 0;
     reply.led=led=="on"; reply.ttlSeconds=uint32_t(ttl); reply.valid=true; return reply;
 }
 Action classify(int status,const Reply& reply) {
@@ -116,15 +132,68 @@ bool RetryBudget::failed(uint32_t now) {
     if(attempts_>=4) return false;
     failedAt_=now; delay_=1000u << (attempts_-1); waiting_=true; return true;
 }
-void FeedbackController::clear() { confirmed=false; led=false; matchCount=0; ttlMs_=0; }
-void FeedbackController::apply(const Reply& reply,uint32_t now) {
-    clear();
-    if(!reply.valid) return;
-    confirmed=true; led=reply.led; matchCount=reply.matchCount; at_=now; ttlMs_=reply.ttlSeconds*1000;
+FeedbackController::Request FeedbackController::beginRequest(uint32_t now, bool replay) {
+    pending_ = true;
+    return {++sequence_, now, replay};
 }
+
+bool FeedbackController::finishRequest(const Request& request, const Reply& reply, uint32_t now) {
+    expire(now);
+    if (!pending_ || request.sequence != sequence_) return false;
+    pending_ = false;
+    if (!reply.valid) return false;
+    // Charge the response's remaining lease for the trip. A late positive
+    // response must never resurrect a lease that could already have expired.
+    const uint32_t age = now - request.startedAt;
+    const uint32_t leaseMs = reply.ttlSeconds * 1000u;
+    if (reply.led && age >= leaseMs) return false;
+    const uint32_t previousRemaining = remainingMs(now);
+    const bool duplicate = request.replay && reply.led && reply.accepted == 0;
+    if (duplicate && previousRemaining == 0) return false;
+    apply(reply, request.startedAt);
+    // A retry that wrote no new observation may update the match count, but
+    // cannot extend an existing lease or relight an expired output.
+    if (duplicate && leaseMs - age > previousRemaining) {
+        at_ = now;
+        ttlMs_ = previousRemaining;
+    }
+    return true;
+}
+
+void FeedbackController::clear() {
+    pending_ = false;
+    confirmed = false;
+    led = false;
+    matchCount = 0;
+    ttlMs_ = 0;
+    phase_ = Phase::Cleared;
+}
+
+void FeedbackController::apply(const Reply& reply, uint32_t now) {
+    if (!reply.valid) return;
+    pending_ = false;
+    confirmed = true;
+    led = reply.led;
+    matchCount = reply.matchCount;
+    at_ = now;
+    ttlMs_ = reply.ttlSeconds * 1000u;
+    phase_ = reply.led ? Phase::Active : Phase::Cleared;
+}
+
+uint32_t FeedbackController::remainingMs(uint32_t now) const {
+    const uint32_t elapsed = now - at_;
+    return elapsed < ttlMs_ ? ttlMs_ - elapsed : 0;
+}
+
 bool FeedbackController::expire(uint32_t now) {
-    if(confirmed && ttlMs_ && uint32_t(now-at_)>=ttlMs_) { clear(); return true; }
-    return false;
+    if (phase_ != Phase::Active || remainingMs(now) != 0) return false;
+    // An in-flight refresh may still return a fresh lease or an explicit clear.
+    confirmed = false;
+    led = false;
+    matchCount = 0;
+    ttlMs_ = 0;
+    phase_ = Phase::Expired;
+    return true;
 }
 bool BeaconLease::set(uint32_t remainingSeconds,uint32_t now) {
     if(!remainingSeconds || remainingSeconds>1800) return false;

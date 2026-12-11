@@ -1,0 +1,244 @@
+=== run_host_https ===
+PASS endpoint policy, header token validation and explicit legacy HTTP opt-in
+PASS 200 JSON, application 401, gateway 403 HTML, 429, 502, blocked redirect and exact JSON envelope
+PASS chunked incl trailers, framing ambiguity, truncation, body and header limits, slow read deadline
+PASS exact CLEAR outcome/generation, lost-response duplicate stays inert, stale/wrapped observations
+PASS durable transition publication, write fault, reset on both sides of commit, CLEAR retry and corrupt record
+=== run_offline ===
+PASS token conversion accepts hex
+PASS leading zero and byte order preserved
+PASS bad token rejected
+PASS advertisement exactly matches supplied v1 example
+PASS raw advertisement parsed
+PASS wrong Company ID rejected
+PASS wrong magic rejected
+PASS wrong version rejected
+PASS truncated AD rejected
+PASS wrong manufacturer length rejected
+PASS AD traversal handles changed token offset
+PASS malformed trailing AD rejected
+PASS dedup uses last valid RSSI
+PASS invalid RSSI cannot overwrite valid reading
+PASS 65 observations queued
+PASS batch limited to 32
+PASS timeout retry retains byte-identical payload and IDs
+PASS request is valid JSON
+PASS request has only contracted fields and types
+PASS new observations get new event IDs
+PASS more than 32 split without losing tail
+PASS oversized batch rejected
+PASS request boundary validation
+PASS empty query exact JSON
+PASS LED independent of accepted
+PASS malformed response rejected
+PASS large nodes streamed without caching
+PASS permanent HTTP error stops retries
+PASS permanent HTTP error stops retries
+PASS permanent HTTP error stops retries
+PASS permanent HTTP error stops retries
+PASS contract error code parsed
+PASS contract error code parsed
+PASS contract error code parsed
+PASS contract error code parsed
+PASS contract error code parsed
+PASS contract error code parsed
+PASS contract error code parsed
+PASS network and server errors retry
+PASS first retry waits 1 second
+PASS second retry waits 2 seconds
+PASS four attempts then stop
+PASS TTL expires at exact boundary
+PASS feedback TTL handles millis wrap
+PASS explicit clear resets confirmation
+PASS beacon uses provided remaining TTL
+PASS invalid beacon TTL rejected
+PASS beacon TTL handles millis wrap
+PASS serial numeric input strict
+PASS total=49 (offline shared production core)
+=== run_ble_preflight ===
+PASS public fixture uppercase accepted
+PASS leading zero normalized without reversing bytes
+PASS raw token byte order
+PASS 26 byte packet accepted
+PASS null pointer rejected
+PASS zero length rejected
+PASS all 25 nonempty truncation lengths rejected
+PASS 31 byte packet with zero terminator accepted
+PASS 32 byte packet rejected
+PASS AD length exceeds buffer rejected
+PASS short manufacturer field rejected
+PASS long manufacturer field rejected
+PASS Company ID low byte checked
+PASS Company ID high byte checked
+PASS Magic first byte checked
+PASS Magic second byte checked
+PASS version zero rejected
+PASS future version rejected
+PASS wrong AD type rejected
+PASS multiple unrelated ADs and moved token at size limit
+PASS zero AD terminates before Gravity structure
+PASS Flags alone has no Gravity structure
+PASS manufacturer-only buffer is not full AdvData
+PASS two Beacons collected
+PASS interleaved repeat callbacks accepted
+PASS dedup retains final RSSI per Beacon not strongest
+PASS invalid repeats preserve both observations
+PASS completed round handed to queue once per Beacon
+PASS separate event IDs with final RSSI
+PASS round events serialize
+PASS multi Beacon JSON contains only contracted data
+PASS timeout and server failures preserve exact IDs token RSSI and JSON
+PASS fourth failed attempt exhausts retry budget
+PASS retry exhaustion does not mutate queue payload
+PASS acknowledgement and new round clear observations
+PASS same Beacon in next round gets new event ID
+PASS empty scan round generates no events
+PASS 128 distinct Beacons fit scan round
+PASS 129th distinct Beacon dropped explicitly
+PASS duplicate can update full round at RSSI upper boundary
+PASS RSSI lower boundary accepted
+PASS queue capacity 128 rejects overflow
+PASS 128 events drained in four batches with unique IDs
+PASS invalid boot ID rejected
+PASS different boot ID produces distinct event ID
+PASS total=45 (additional BLE core offline assertions)
+=== run_ble_revocation ===
+PASS authenticated CLEAR round trip
+PASS HMAC tag matches independent vector
+PASS V1 decoder ignores V2
+PASS V2 rejects V1 downgrade
+PASS wrong peer key rejected
+PASS wrong backend session rejected
+PASS event type authenticated
+PASS generation authenticated
+PASS truncated frame rejected
+PASS generation zero rejected
+PASS normal advertising activates generation
+PASS CLEAR closes current generation
+PASS repeated CLEAR idempotent
+PASS early CLEAR cannot be undone by late ACTIVE
+PASS replayed closed generation rejected after reboot
+PASS new advertising after CLEAR
+PASS old CLEAR cannot override new generation
+PASS CLEAR received even if ACTIVE was lost
+PASS offline revocation remains queued across reboot
+PASS revocation framing uses existing upload route
+PASS generation acknowledgement preserves 32 bits
+PASS total=21 (BLE revocation)
+=== run_physical_feedback ===
+Physical feedback test mode: gpio
+PASS IDLE starts off
+PASS valid feedback turns on
+PASS invalid HTTP result preserves a live lease
+PASS failed HTTP leaves old deadline intact
+PASS expired lease turns off
+PASS remaining TTL uses the request's monotonic start
+PASS repeated response cannot refresh the deadline
+PASS valid CLEAR immediately switches off
+PASS out-of-order response cannot override CLEAR
+PASS positive response delivered at its lease boundary is ignored
+PASS explicit local invalidation cancels in-flight response
+PASS request age and lease countdown handle clock wrap
+PASS lease expires once across clock wrap
+PASS new observation after expiry is accepted
+PASS duplicate event uses server remaining TTL, not the full observation window
+PASS duplicate event does not postpone the observation deadline
+PASS original upload starts a lease
+PASS duplicate replay with unchanged TTL keeps the existing deadline
+PASS duplicate replay cannot push out the existing deadline
+PASS duplicate replay cannot relight an expired output
+PASS retry that first reaches the server can start a fresh lease
+PASS explicit clear still applies to a replay
+PASS reboot starts with no old feedback
+PASS output worker starts separately from Host loop
+PASS idle worker waits for a state change
+PASS active-high GPIO is latched low before being configured for output
+PASS parsed HTTP response activates the production output adapter
+PASS worker schedules the monotonic lease deadline
+PASS network request in flight makes no GPIO writes
+PASS network error makes no GPIO writes
+PASS blocked Host preserves GPIO through the last valid millisecond
+PASS worker switches output off during a blocked Host request
+PASS Host consumes one expiry notification
+PASS expired HTTP response produces no new light pulse
+PASS twenty activation and CLEAR cycles each emit exactly two GPIO edges
+PASS output reactivates before simulated driver failure
+PASS failed shutdown is reported and scheduled for retry
+PASS worker retries shutdown even after the lease has expired
+PASS worker start failure keeps output in safe shutdown
+PASS logical feedback cannot drive output without an expiry worker
+PASS paired feedback worker starts
+PASS paired current generation lights output
+PASS BLE CLEAR turns output off before HTTP returns
+PASS HTTP reply in flight cannot relight revoked generation
+PASS stale buffered observation cannot relight newer session
+PASS fresh observation lights new generation
+PASS network failure alone preserves lease
+PASS lost BLE CLEAR still expires naturally
+PASS paired TTL expiry invalidates in-flight success even in the same generation
+PASS current match receives a fresh lease
+PASS network goes offline before CLEAR
+PASS BLE CLEAR also turns output off while offline
+PASS total=52 (physical feedback)
+Physical feedback test mode: ws2812
+PASS IDLE starts off
+PASS valid feedback turns on
+PASS invalid HTTP result preserves a live lease
+PASS failed HTTP leaves old deadline intact
+PASS expired lease turns off
+PASS remaining TTL uses the request's monotonic start
+PASS repeated response cannot refresh the deadline
+PASS valid CLEAR immediately switches off
+PASS out-of-order response cannot override CLEAR
+PASS positive response delivered at its lease boundary is ignored
+PASS explicit local invalidation cancels in-flight response
+PASS request age and lease countdown handle clock wrap
+PASS lease expires once across clock wrap
+PASS new observation after expiry is accepted
+PASS duplicate event uses server remaining TTL, not the full observation window
+PASS duplicate event does not postpone the observation deadline
+PASS original upload starts a lease
+PASS duplicate replay with unchanged TTL keeps the existing deadline
+PASS duplicate replay cannot push out the existing deadline
+PASS duplicate replay cannot relight an expired output
+PASS retry that first reaches the server can start a fresh lease
+PASS explicit clear still applies to a replay
+PASS reboot starts with no old feedback
+PASS output worker starts separately from Host loop
+PASS idle worker waits for a state change
+PASS RGB driver starts by sending a black frame
+PASS parsed HTTP response activates the production output adapter
+PASS worker schedules the monotonic lease deadline
+PASS network request in flight makes no GPIO writes
+PASS network error makes no GPIO writes
+PASS blocked Host preserves GPIO through the last valid millisecond
+PASS worker switches output off during a blocked Host request
+PASS Host consumes one expiry notification
+PASS expired HTTP response produces no new light pulse
+PASS twenty activation and CLEAR cycles each emit exactly two GPIO edges
+PASS output reactivates before simulated driver failure
+PASS failed shutdown is reported and scheduled for retry
+PASS worker retries shutdown even after the lease has expired
+PASS worker start failure keeps output in safe shutdown
+PASS logical feedback cannot drive output without an expiry worker
+PASS paired feedback worker starts
+PASS paired current generation lights output
+PASS BLE CLEAR turns output off before HTTP returns
+PASS HTTP reply in flight cannot relight revoked generation
+PASS stale buffered observation cannot relight newer session
+PASS fresh observation lights new generation
+PASS network failure alone preserves lease
+PASS lost BLE CLEAR still expires naturally
+PASS paired TTL expiry invalidates in-flight success even in the same generation
+PASS current match receives a fresh lease
+PASS network goes offline before CLEAR
+PASS BLE CLEAR also turns output off while offline
+PASS RGB blink worker starts
+PASS green starts on for 500 ms
+PASS confirmed refresh preserves blink phase
+PASS green turns off at half a period
+PASS green toggles back on at one second
+PASS authentication rejection turns off and invalidates the in-flight response
+PASS valid lease can start again
+PASS TTL wins over the next scheduled green pulse
+PASS total=60 (physical feedback)

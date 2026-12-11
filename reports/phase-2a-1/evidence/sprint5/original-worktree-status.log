@@ -1,0 +1,41 @@
+## feat/a-sprint-3-6-acceptance...origin/feat/a-sprint-3-6-acceptance
+ M backend/app.py
+ M backend/discovery.py
+ M backend/schemas.py
+ M backend/tests/test_matching_http.py
+ M firmware/esp32-s3-radar/.gitignore
+ M firmware/esp32-s3-radar/README.md
+ M firmware/esp32-s3-radar/include/BleBeacon.h
+ M firmware/esp32-s3-radar/include/BleScanner.h
+ M firmware/esp32-s3-radar/include/MainStateMachine.h
+ M firmware/esp32-s3-radar/lib/GravityCore/src/GravityCore.cpp
+ M firmware/esp32-s3-radar/lib/GravityCore/src/GravityCore.h
+ M firmware/esp32-s3-radar/platformio.ini
+ M firmware/esp32-s3-radar/src/ApiClient.cpp
+ M firmware/esp32-s3-radar/src/BleBeacon.cpp
+ M firmware/esp32-s3-radar/src/BleScanner.cpp
+ M firmware/esp32-s3-radar/src/MainStateMachine.cpp
+ M firmware/esp32-s3-radar/src/beacon_main.cpp
+ M firmware/esp32-s3-radar/src/host_main.cpp
+ M firmware/esp32-s3-radar/tests/offline.cpp
+?? backend/migrations/008_device_revocation.sql
+?? backend/tests/test_device_revocation.py
+?? firmware/esp32-s3-radar/BLE_REVOKE_PROTOCOL.md
+?? firmware/esp32-s3-radar/PHYSICAL_FEEDBACK.md
+?? firmware/esp32-s3-radar/PHYSICAL_FEEDBACK_TEST_REPORT.md
+?? firmware/esp32-s3-radar/include/BlePairing.h
+?? firmware/esp32-s3-radar/include/FeedbackLed.h
+?? firmware/esp32-s3-radar/include/PhysicalFeedback.h
+?? firmware/esp32-s3-radar/include/ble_pairing.example.h
+?? firmware/esp32-s3-radar/lib/GravityCore/src/BleRevocation.cpp
+?? firmware/esp32-s3-radar/lib/GravityCore/src/BleRevocation.h
+?? firmware/esp32-s3-radar/src/BlePairing.cpp
+?? firmware/esp32-s3-radar/src/FeedbackLed.cpp
+?? firmware/esp32-s3-radar/src/PhysicalFeedback.cpp
+?? firmware/esp32-s3-radar/tests/ble_revocation.cpp
+?? firmware/esp32-s3-radar/tests/build_ab.ps1
+?? firmware/esp32-s3-radar/tests/feedback_stubs/
+?? firmware/esp32-s3-radar/tests/physical_feedback.cpp
+?? firmware/esp32-s3-radar/tests/run_ble_revocation.ps1
+?? firmware/esp32-s3-radar/tests/run_physical_feedback.ps1
+?? reports/

@@ -12,7 +12,7 @@ COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app.py chat_api.py admin_api.py social_api.py community_api.py matching_api.py \
-     study_api.py database.py schemas.py security.py discovery.py \
+     study_api.py database.py schemas.py security.py discovery.py device_v2.py \
      request_limits.py ble_protocol.py \
      study_service.py study_models.py study_records.py study_files.py study_imports.py \
      matching_service.py matching_rules.py matching_models.py \

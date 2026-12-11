@@ -1,0 +1,11 @@
+{
+  "hardware_http_requests": 287,
+  "hardware_http_success": 287,
+  "positive_pair_acks": 287,
+  "unique_events": 287,
+  "rssi_min": -81,
+  "rssi_max": -8,
+  "generations": [
+    3
+  ]
+}

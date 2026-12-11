@@ -1,0 +1,278 @@
+{
+  "backend/Dockerfile": {
+    "source": "gravity-phase-2a-1",
+    "sha256": "e101d25033c90e75c9c9c3507c8f56cad2aaa4e2b9a4489663cf2e574e4e81a9"
+  },
+  "backend/app.py": {
+    "source": "gravity-phase-2a-1",
+    "sha256": "a6695ba076d4920921d06e4ff832d77393f8597ec4726d1b870f8932d56a6d79"
+  },
+  "backend/database.py": {
+    "source": "gravity-phase-2a-1",
+    "sha256": "4b465c1416c61586347e96f44140e2ec0812f649f6a8ab61b0560f0efbbb0591"
+  },
+  "backend/device_v2.py": {
+    "source": "gravity-phase-2a-1",
+    "sha256": "7f649f9a14336e2922ea098b28038da694487c617b8b83ab69eb984a74c9f191"
+  },
+  "backend/discovery.py": {
+    "source": "gravity-phase-2a-1",
+    "sha256": "b9f664478d2138667b1222821915a502b5ae80abcb805fd042300bb7ac0fc508"
+  },
+  "backend/matching_api.py": {
+    "source": "gravity-phase-2a-1",
+    "sha256": "48f749deb161c984c2c24ddc6c783bc157bfc8a30df0cad741fc2c5fa9c8aec4"
+  },
+  "backend/matching_service.py": {
+    "source": "gravity-phase-2a-1",
+    "sha256": "daf662749ce02763abb80b4168bded9653d03de8906f06577b4289c2f0b3f2bc"
+  },
+  "backend/migrations/009_device_pair_sessions.sql": {
+    "source": "gravity-phase-2a-1",
+    "sha256": "2a0bb39cb3b7a24869670901da8755ce17da13d1795647101c42a45b6076c250"
+  },
+  "backend/operator_pair.py": {
+    "source": "gravity-phase-2a-1",
+    "sha256": "c6e34fdb1274889e342db2db175626d22cab966567d42f312b76886ea4962f44"
+  },
+  "backend/schemas.py": {
+    "source": "gravity-phase-2a-1",
+    "sha256": "3117a4cf798bde928030105141a3ef56a081caeb606b531bfdbcc008150779e6"
+  },
+  "backend/security.py": {
+    "source": "gravity-phase-2a-1",
+    "sha256": "44d7a341137ee949083acf4d7a6c8ae6d4f358f7231e31c487a849ae60c38610"
+  },
+  "backend/tests/test_matching_http.py": {
+    "source": "gravity-phase-2a-1",
+    "sha256": "5acc88fb50c50e638be0f72b09b294b5dfe538db385cc68e8fc5dad2b0ba9b40"
+  },
+  "backend/tests/test_phase2a_device.py": {
+    "source": "gravity-phase-2a-1",
+    "sha256": "0e906a169e3e76686d0097d2069516599069e281b4bfa986d6de33a0892d2f05"
+  },
+  "backend/tests/test_phase2a_migration.py": {
+    "source": "gravity-phase-2a-1",
+    "sha256": "cd7fb7961f8264dca6949b4f88e4cf58e643c7c1c85cc77c337b3eae978b76e3"
+  },
+  "reports/phase-2a-1/DATABASE_MIGRATION_REPORT.md": {
+    "source": "gravity-phase-2a-1",
+    "sha256": "4a6b5d8f4a58606277b69fd682cb5dee01a1c610fbca6c46d319fb00c6ee2b7a"
+  },
+  "reports/phase-2a-1/FILE_CHANGE_SUMMARY.md": {
+    "source": "gravity-phase-2a-1",
+    "sha256": "30e58d989939854569e9f4750d1e971d3f73dbf0aaf47436570b5cc07c82940e"
+  },
+  "reports/phase-2a-1/FRONTEND_BACKEND_INTEGRATION_REQUIREMENTS.md": {
+    "source": "gravity-phase-2a-1",
+    "sha256": "67ed12b932e692fdfedf396dd3e27a3c7338f5d7707a99bef0867fd838afa381"
+  },
+  "reports/phase-2a-1/PHASE_2A_1_FINAL_REPORT.md": {
+    "source": "gravity-phase-2a-1",
+    "sha256": "ca91cf7cb74ff5740d71db69c35f1204ec0f5ba4b229644c3817987e9645078a"
+  },
+  "reports/phase-2a-1/PROTOCOL_V1_V2_CONTRACT.md": {
+    "source": "gravity-phase-2a-1",
+    "sha256": "d3eebe26f683ac9dd9afba0130d10ed69ea521e35c1d6b7807f77b1331dea4f6"
+  },
+  "reports/phase-2a-1/REGRESSION_TEST_RESULTS.md": {
+    "source": "gravity-phase-2a-1",
+    "sha256": "1eb4d1b48954665713d075582f6bf570032a9685ba04759d4c082fb18845cc86"
+  },
+  "reports/phase-2a-1/evidence/api-acceptance.log": {
+    "source": "gravity-phase-2a-1",
+    "sha256": "c068256ae6f90e8a5e56416c1087ed3ae5a4b8e73708be03e4fb133c3c8165c0"
+  },
+  "reports/phase-2a-1/evidence/baseline-unittest.log": {
+    "source": "gravity-phase-2a-1",
+    "sha256": "950b31d70d9fa152b508cd3ebd4f7f9531ca17a43a49c64534aa0264e04d2e1b"
+  },
+  "reports/phase-2a-1/evidence/final-unittest.log": {
+    "source": "gravity-phase-2a-1",
+    "sha256": "4750c859dd36f1579e793f72e7a938a264a2dc9a7c7ed3be0d06343eba1e4c04"
+  },
+  "reports/phase-2a-1/evidence/javascript.log": {
+    "source": "gravity-phase-2a-1",
+    "sha256": "1362bc574f6687b6f035ff7b858636e25e542e619f279e68d5b24ab9f93a201f"
+  },
+  "reports/phase-2a-1/evidence/main-sha.txt": {
+    "source": "gravity-phase-2a-1",
+    "sha256": "dedbaa405ce55c535a3a9116db941dcac676a4354863225897b63db91e0942b2"
+  },
+  "reports/phase-2a-1/evidence/migration.log": {
+    "source": "gravity-phase-2a-1",
+    "sha256": "a5d75cc189cf9c3027e8ab5229e4981c99b96222f11ab0495e0ee8dbd943f1c4"
+  },
+  "reports/phase-2a-1/evidence/mime-diagnostic.log": {
+    "source": "gravity-phase-2a-1",
+    "sha256": "0d57316d2c7547541171f7cf443e2a1423d6c82dd5781754784442f9918d8561"
+  },
+  "reports/phase-2a-1/evidence/sprint5/A-host-manifest.json": {
+    "source": "gravity-phase-2a-1",
+    "sha256": "8e2030a0135901a5c862d348c59ed34e26838bedb7eadcb6cc8048d396fc8196"
+  },
+  "reports/phase-2a-1/evidence/sprint5/B-beacon-manifest.json": {
+    "source": "gravity-phase-2a-1",
+    "sha256": "2e6cfe3e285c52861f34ec2b4daab69c48ad36f98bd5784105bb42adf19d1d0e"
+  },
+  "reports/phase-2a-1/evidence/sprint5/FINAL_REPORT.md": {
+    "source": "gravity-phase-2a-1",
+    "sha256": "107639e6fdd7a60cefe1a426c372af53e0d353928cd91bd2457f190c33a70655"
+  },
+  "reports/phase-2a-1/evidence/sprint5/original-worktree-status.log": {
+    "source": "gravity-phase-2a-1",
+    "sha256": "bb4a340c00a3f6ed5db1fae278f63ca556ffe3875a4a70d2d8d82c08847454b9"
+  },
+  "firmware/esp32-s3-radar/.gitignore": {
+    "source": "gravity-fork-pr",
+    "sha256": "a17e5a9da9a162c51bb352632554af16cc4607c9fbffb30166f8da00e9c16b35"
+  },
+  "firmware/esp32-s3-radar/BLE_REVOKE_PROTOCOL.md": {
+    "source": "gravity-fork-pr",
+    "sha256": "b8a3673f9a16991ebd074838419fef827d65abd81e83a946ab959b5fcdac92e5"
+  },
+  "firmware/esp32-s3-radar/PHYSICAL_FEEDBACK.md": {
+    "source": "gravity-fork-pr",
+    "sha256": "65d624616590eb1a6d38a18b9a1c7e4cd8c32d2edeee8d71d045bc9584ee9253"
+  },
+  "firmware/esp32-s3-radar/PHYSICAL_FEEDBACK_TEST_REPORT.md": {
+    "source": "gravity-fork-pr",
+    "sha256": "277ec3f48ce1213127267cbd29925c4d81b36f3b2c4e72dde86812681b2312db"
+  },
+  "firmware/esp32-s3-radar/README.md": {
+    "source": "gravity-fork-pr",
+    "sha256": "ba364f64877148d8eeebc9e027032e8d4517e3379290b3457b7115b5c31c2208"
+  },
+  "firmware/esp32-s3-radar/include/BleBeacon.h": {
+    "source": "gravity-fork-pr",
+    "sha256": "4ed57eb3c223764d72e2875cf109538dedb59d1edfc8b4ce6f332295ceee7190"
+  },
+  "firmware/esp32-s3-radar/include/BlePairing.h": {
+    "source": "gravity-fork-pr",
+    "sha256": "ea322a9ef29f953d3c5c1acce4f828352045e8dad887f5b2cf9dd36e530dbf7a"
+  },
+  "firmware/esp32-s3-radar/include/BleScanner.h": {
+    "source": "gravity-fork-pr",
+    "sha256": "fd14e8283d66c2f7508304cfc567678af621e3acf47526c6dd0a17a5772f78e1"
+  },
+  "firmware/esp32-s3-radar/include/FeedbackLed.h": {
+    "source": "gravity-fork-pr",
+    "sha256": "3edd85c8e9457d06083f2e1d23d86a76b549bafbfbc32296c199a05e4c67cec9"
+  },
+  "firmware/esp32-s3-radar/include/MainStateMachine.h": {
+    "source": "gravity-fork-pr",
+    "sha256": "ec83bac4c49533a5836534feef09365aa3382de4a9b2bcc89cd3309d48099cbf"
+  },
+  "firmware/esp32-s3-radar/include/PhysicalFeedback.h": {
+    "source": "gravity-fork-pr",
+    "sha256": "5508ae52aa03821eb40ca7b99803d16fc6af095b383e1525fbadee0e0e5f7bc2"
+  },
+  "firmware/esp32-s3-radar/include/ble_pairing.example.h": {
+    "source": "gravity-fork-pr",
+    "sha256": "704a50477b91bdb1998addc4dab745b9b0ef9340bfe87746dd982189932c533f"
+  },
+  "firmware/esp32-s3-radar/lib/GravityCore/src/BleRevocation.cpp": {
+    "source": "gravity-fork-pr",
+    "sha256": "821c12363b10f8b920e66729d76de3766ed72490e9c8fcca650d9b843c915260"
+  },
+  "firmware/esp32-s3-radar/lib/GravityCore/src/BleRevocation.h": {
+    "source": "gravity-fork-pr",
+    "sha256": "2d8c86dac7b2210b467fcf4495f1dbd116acad885cf54cedaeed0ae4f09ec6b7"
+  },
+  "firmware/esp32-s3-radar/lib/GravityCore/src/GravityCore.cpp": {
+    "source": "gravity-fork-pr",
+    "sha256": "10741d8024b9c8cda1503e66dba3d470a352d6ce32cd86e8a52d917c0a47244b"
+  },
+  "firmware/esp32-s3-radar/lib/GravityCore/src/GravityCore.h": {
+    "source": "gravity-fork-pr",
+    "sha256": "98bdcda620cadb88fabf7bb3f5e0a59f0a0796e2659874e88cc4662c2f0a2cab"
+  },
+  "firmware/esp32-s3-radar/platformio.ini": {
+    "source": "gravity-fork-pr",
+    "sha256": "87d3156008b69b12a9d2f9c5cb76dbb0b81352b56d344f3b52128929833d4a8f"
+  },
+  "firmware/esp32-s3-radar/src/ApiClient.cpp": {
+    "source": "gravity-fork-pr",
+    "sha256": "f3818351eac55d3398da44e924ffc5ab5892f119405bcc89558920fd10e7ac9b"
+  },
+  "firmware/esp32-s3-radar/src/BleBeacon.cpp": {
+    "source": "gravity-fork-pr",
+    "sha256": "f1482c24fbb14c0bac17a6df4c2ade6905d311b777aa1b2053d6cede37619386"
+  },
+  "firmware/esp32-s3-radar/src/BlePairing.cpp": {
+    "source": "gravity-fork-pr",
+    "sha256": "6a1d3b9a55d90171dce0b0650e84d3bed2b98287738a2d34dc0011c207261d17"
+  },
+  "firmware/esp32-s3-radar/src/BleScanner.cpp": {
+    "source": "gravity-fork-pr",
+    "sha256": "5c42caf85d5790f53fbc1f29245c3fbdfb6068e9672fd3ac3087030bf5b2dc54"
+  },
+  "firmware/esp32-s3-radar/src/FeedbackLed.cpp": {
+    "source": "gravity-fork-pr",
+    "sha256": "ee49281a962a78fb22dc4f9c6331db72f2c8772a3b115d08c1400c80f65b668f"
+  },
+  "firmware/esp32-s3-radar/src/MainStateMachine.cpp": {
+    "source": "gravity-fork-pr",
+    "sha256": "05a59b323ff714e35c0f46a9e6fed0cb3152b5c5ea4b6e64cc728e34760e80e5"
+  },
+  "firmware/esp32-s3-radar/src/PhysicalFeedback.cpp": {
+    "source": "gravity-fork-pr",
+    "sha256": "1ff9e281a4aff8e13c718f26a2886670c46bc5634f1ce28ff7b7a21989313c89"
+  },
+  "firmware/esp32-s3-radar/src/beacon_main.cpp": {
+    "source": "gravity-fork-pr",
+    "sha256": "08b72a1d8d34b5101695dccb47b6d4bdb2cdf69dfe16e9fe6b497cbbdb6eefdc"
+  },
+  "firmware/esp32-s3-radar/src/host_main.cpp": {
+    "source": "gravity-fork-pr",
+    "sha256": "d655810af9530cbe8f7d848796582c34ed9cab4321990aefbf3f927a2dca363e"
+  },
+  "firmware/esp32-s3-radar/tests/ble_revocation.cpp": {
+    "source": "gravity-fork-pr",
+    "sha256": "20c1c4d0356a1b82afd4afa684f3c9a60b634bdcd329e466ad820792fe96b36e"
+  },
+  "firmware/esp32-s3-radar/tests/build_ab.ps1": {
+    "source": "gravity-fork-pr",
+    "sha256": "e23c75101022830e02c1567774587fb0e64ab082bc1a5c97dc307285b444b139"
+  },
+  "firmware/esp32-s3-radar/tests/feedback_stubs/driver/gpio.h": {
+    "source": "gravity-fork-pr",
+    "sha256": "8b4643785159357ff6edaf0c1b0741d5542d6e5651f7da6487320c0aa0404a71"
+  },
+  "firmware/esp32-s3-radar/tests/feedback_stubs/driver/rmt.h": {
+    "source": "gravity-fork-pr",
+    "sha256": "44aaff19573a27ed769026986dda7fbc0da7f76bb6947ea922556cc998cff90b"
+  },
+  "firmware/esp32-s3-radar/tests/feedback_stubs/esp_timer.h": {
+    "source": "gravity-fork-pr",
+    "sha256": "7e2f20038fe51e60a955ffef8e5efcfa83da9ba00b910756ff03b68ad63a1be1"
+  },
+  "firmware/esp32-s3-radar/tests/feedback_stubs/freertos/FreeRTOS.h": {
+    "source": "gravity-fork-pr",
+    "sha256": "ea3422495db8bedadef4301443e43382f104241fd709649c642af4451d099506"
+  },
+  "firmware/esp32-s3-radar/tests/feedback_stubs/freertos/semphr.h": {
+    "source": "gravity-fork-pr",
+    "sha256": "b9acf5ccfc8567f0859b295631783d21a6e6bac24776ad1910e1a9820a97e412"
+  },
+  "firmware/esp32-s3-radar/tests/feedback_stubs/freertos/task.h": {
+    "source": "gravity-fork-pr",
+    "sha256": "7fa7ba443be20f92bd2f4de461077d1308de7f0d6c5e26e53d1b1943a2a001a0"
+  },
+  "firmware/esp32-s3-radar/tests/offline.cpp": {
+    "source": "gravity-fork-pr",
+    "sha256": "90b3277e97eababc095ef98a5377675cb0a8e0f444bd3e92114a38cd7e59c38e"
+  },
+  "firmware/esp32-s3-radar/tests/physical_feedback.cpp": {
+    "source": "gravity-fork-pr",
+    "sha256": "93088ad774fdb1e42d4c346ad2e3f02381eaf6518a9a0deaef52f592a3eb8479"
+  },
+  "firmware/esp32-s3-radar/tests/run_ble_revocation.ps1": {
+    "source": "gravity-fork-pr",
+    "sha256": "e9e38418e05c08c1e428983827e1431c1461b5b0802df39bdf6a0538a4fbe2b6"
+  },
+  "firmware/esp32-s3-radar/tests/run_physical_feedback.ps1": {
+    "source": "gravity-fork-pr",
+    "sha256": "7bf5e4e35193a48753dbd6d05a01e2d129ab4eec6941db61e7d0a32080e1b7d1"
+  }
+}

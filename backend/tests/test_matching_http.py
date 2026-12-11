@@ -197,7 +197,7 @@ class MatchingHTTPTests(unittest.TestCase):
     def test_migration_idempotent_and_foreign_keys(self):
         initialize(self.path); initialize(self.path)
         with transaction(self.path,writing=False) as db:
-            self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0],7)
+            self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0],9)
             self.assertEqual(db.execute('PRAGMA foreign_key_check').fetchall(),[])
             self.assertEqual(db.execute('PRAGMA integrity_check').fetchone()[0],'ok')
 
@@ -241,5 +241,5 @@ class MatchingHTTPTests(unittest.TestCase):
             self.assertIsNone(db.execute("SELECT name FROM sqlite_master WHERE name='must_rollback'").fetchone())
         initialize(old_path)
         with transaction(old_path,writing=False) as db:
-            self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0],7)
+            self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0],9)
             self.assertEqual(db.execute('SELECT tags FROM users WHERE id=?',(uid,)).fetchone()[0],'["深度学习"]')

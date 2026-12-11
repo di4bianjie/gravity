@@ -1,0 +1,21 @@
+CMake Warning:
+  Ignoring extra path from command line:
+
+   ".5"
+
+
+CMake Error at CMakeLists.txt:23 (cmake_minimum_required):
+  Invalid CMAKE_POLICY_VERSION_MINIMUM value "3".  A numeric
+  major.minor[.patch[.tweak]] must be given.
+
+
+-- The C compiler identification is GNU 16.1.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: [user-dir]/AppData/Local/Microsoft/WinGet/Packages/BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe/mingw64/bin/gcc.exe - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Found Python3: [user-dir]/AppData/Local/Python/pythoncore-3.14-64/python.exe (found version "3.14.7") found components: Interpreter
+-- Performing Test C_COMPILER_SUPPORTS_WFORMAT_SIGNEDNESS
+-- Performing Test C_COMPILER_SUPPORTS_WFORMAT_SIGNEDNESS - Success
+-- Configuring incomplete, errors occurred!

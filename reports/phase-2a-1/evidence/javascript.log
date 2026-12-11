@@ -1,0 +1,28 @@
+✔ no saved session does not issue a request (1.4433ms)
+✔ register sends login/password JSON to agreed route (37.3121ms)
+✔ login saves only token and expiration; restore uses Bearer (0.5847ms)
+✔ expired session is cleared without making a request (1.275ms)
+✔ server 401 clears stale credential (0.5113ms)
+✔ network failure preserves credential so restore can be retried (0.3712ms)
+✔ logout network failure does not claim success or remove token (0.678ms)
+✔ logout with already invalid server session clears local state (0.4655ms)
+✔ corrupt saved JSON is removed (0.1862ms)
+✔ invalid login response is not stored (0.324ms)
+✔ duplicate username error preserves backend error code (0.2512ms)
+✔ timeout aborts a hung request (13.7897ms)
+✔ radar maps unified scores to documented radii (0.7788ms)
+✔ matching client shares authenticated requester and never uses device paths (1.7571ms)
+✔ study requests share authentication and preserve false/null/revision (24.7953ms)
+✔ multipart sets browser boundary and download returns Blob (2.8813ms)
+✔ delete and restore carry revision and pagination is encoded (0.9733ms)
+✔ errors remain structured and expired session is cleared (1.1066ms)
+✔ invalid resource identifiers and paths are rejected locally (0.2273ms)
+✔ import execution uses exactly the preview hash and explicit data (0.3921ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 143.938

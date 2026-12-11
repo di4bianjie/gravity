@@ -1,0 +1,22 @@
+2026-12-06T11:17:32.317+00:00 Start planned_seconds=610 rounds=74 valid=64
+2026-12-06T11:18:02.398+00:00 t=30.1s rounds=89 valid=79
+2026-12-06T11:18:32.479+00:00 t=60.2s rounds=103 valid=93
+2026-12-06T11:19:02.560+00:00 t=90.2s rounds=118 valid=108
+2026-12-06T11:19:32.641+00:00 t=120.3s rounds=133 valid=123
+2026-12-06T11:20:02.722+00:00 t=150.4s rounds=148 valid=137
+2026-12-06T11:20:32.803+00:00 t=180.5s rounds=163 valid=150
+2026-12-06T11:21:02.884+00:00 t=210.6s rounds=178 valid=162
+2026-12-06T11:21:32.965+00:00 t=240.7s rounds=192 valid=173
+2026-12-06T11:22:03.046+00:00 t=270.7s rounds=207 valid=187
+2026-12-06T11:22:33.208+00:00 t=300.9s rounds=222 valid=199
+2026-12-06T11:23:03.289+00:00 t=331.0s rounds=237 valid=214
+2026-12-06T11:23:33.370+00:00 t=361.1s rounds=252 valid=229
+2026-12-06T11:24:03.451+00:00 t=391.1s rounds=267 valid=243
+2026-12-06T11:24:33.532+00:00 t=421.2s rounds=281 valid=255
+2026-12-06T11:25:03.613+00:00 t=451.3s rounds=296 valid=270
+2026-12-06T11:25:33.694+00:00 t=481.4s rounds=311 valid=284
+2026-12-06T11:26:03.774+00:00 t=511.5s rounds=326 valid=296
+2026-12-06T11:26:33.855+00:00 t=541.5s rounds=341 valid=310
+2026-12-06T11:27:03.936+00:00 t=571.6s rounds=356 valid=325
+2026-12-06T11:27:34.017+00:00 t=601.7s rounds=370 valid=339
+2026-12-06T11:27:42.397+00:00 {"start_utc": "2026-12-06T11:17:32.317+00:00", "end_utc": "2026-12-06T11:27:42.314+00:00", "elapsed_s": 610.0, "scan_rounds": 301, "valid_scan_rounds": 280, "upload_ok": 287, "upload_error": 0, "paired_match_1": 287, "active_feedback": 308, "reported_rgb_on": 158, "reported_rgb_off": 150, "wifi_connected": 0, "host_boots": 0, "watchdog_markers": 0, "expiry_markers": 0, "clear_rx": 0, "clear_ack": 0}

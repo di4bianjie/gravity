@@ -1,6 +1,9 @@
 .pio/
 .vscode/
 include/secrets.h
+include/feedback_led.local.h
+include/beacon_led.local.h
+include/ble_pairing.local.h
 *.bin
 *.elf
 

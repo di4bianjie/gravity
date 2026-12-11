@@ -147,6 +147,7 @@ def build_matching_router(path, clock, user_token, device_token, threshold, vers
         with transaction(path) as db:
             if version != 'rules':
                 raise ApiError(409, 'MATCHING_DISABLED', '旧算法模式不发送新提醒')
-            return acknowledge(db, host(db, token), nid, body.state, int(clock()), threshold)
+            now = int(clock())
+            return acknowledge(db, host(db, token, now), nid, body.state, now, threshold)
 
     return router

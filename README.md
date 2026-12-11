@@ -45,7 +45,7 @@ B 后端验主机凭据 → 验会话与当前授权 → 写 SQLite → 过滤�
 
 ## 现在能不能跑起来
 
-**当前状态：后端未接入（会议决定「暂时不接后端」），演示走 mock 模式。**
+**当前状态**：前端可用 mock 模式运行。A/B 固件与 Phase 2A 后端已有隔离联调成果，正式公网设备入口仍为 BLOCKED。
 
 ```bash
 cd web
@@ -54,7 +54,9 @@ npm run dev          # http://127.0.0.1:5180，默认 mock，界面标注「模�
 npm run build        # 产物 web/dist，纯静态，可直接托管
 ```
 
-后端接入后排期见 `docs/07_部署与发布.md`；接口未冻结前，任何 live 模式结论都不作为验收证据（见 `docs/04_接口契约.md` 的待确认表）。
+- 固件进入 [PlatformIO 工程](firmware/esp32-s3-radar/README.md)，使用 `pio run -e gravity_host -e gravity_beacon` 编译 A/B。
+- 后端按 [FastAPI 启动与部署](backend/README.md) 安装依赖并在隔离 SQLite 上运行。数据库迁移与回退边界见 [009 迁移记录](reports/phase-2a-1/DATABASE_MIGRATION_REPORT.md)。
+- 联调以 [Phase 2A 设备协议](reports/phase-2a-1/PROTOCOL_V1_V2_CONTRACT.md)和[实物证据](reports/phase-2a-3-1/EVIDENCE.md)为准。
 
 ## 文档索引
 

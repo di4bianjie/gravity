@@ -1,0 +1,164 @@
+CMake Warning (deprecated) at CMakeLists.txt:23 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+-- Configuring done (13.4s)
+-- Generating done (2.7s)
+-- Build files have been written to: [user-dir]/Documents/ChatGPT/Iflink/gravity-phase-2a-2-https/firmware/esp32-s3-radar/.pio/lab-mbedtls/native
+[1/99] Building C object library/CMakeFiles/mbedcrypto.dir/aria.c.obj
+[2/99] Building C object library/CMakeFiles/mbedcrypto.dir/aesni.c.obj
+[3/99] Building C object library/CMakeFiles/mbedcrypto.dir/arc4.c.obj
+[4/99] Building C object library/CMakeFiles/mbedcrypto.dir/asn1parse.c.obj
+[5/99] Building C object library/CMakeFiles/mbedcrypto.dir/asn1write.c.obj
+[6/99] Building C object library/CMakeFiles/mbedcrypto.dir/base64.c.obj
+[7/99] Building C object library/CMakeFiles/mbedcrypto.dir/blowfish.c.obj
+[8/99] Building C object library/CMakeFiles/mbedcrypto.dir/aes.c.obj
+[9/99] Building C object library/CMakeFiles/mbedcrypto.dir/camellia.c.obj
+[10/99] Building C object library/CMakeFiles/mbedcrypto.dir/ccm.c.obj
+[11/99] Building C object library/CMakeFiles/mbedcrypto.dir/chacha20.c.obj
+[12/99] Building C object library/CMakeFiles/mbedcrypto.dir/chachapoly.c.obj
+[13/99] Building C object library/CMakeFiles/mbedcrypto.dir/cipher_wrap.c.obj
+[14/99] Building C object library/CMakeFiles/mbedcrypto.dir/cmac.c.obj
+[15/99] Building C object library/CMakeFiles/mbedcrypto.dir/cipher.c.obj
+[16/99] Building C object library/CMakeFiles/mbedcrypto.dir/constant_time.c.obj
+[17/99] Building C object library/CMakeFiles/mbedcrypto.dir/bignum.c.obj
+[18/99] Building C object library/CMakeFiles/mbedcrypto.dir/ecdh.c.obj
+[19/99] Building C object library/CMakeFiles/mbedcrypto.dir/ctr_drbg.c.obj
+[20/99] Building C object library/CMakeFiles/mbedcrypto.dir/ecjpake.c.obj
+[21/99] Building C object library/CMakeFiles/mbedcrypto.dir/dhm.c.obj
+[22/99] Building C object library/CMakeFiles/mbedcrypto.dir/ecdsa.c.obj
+[23/99] Building C object library/CMakeFiles/mbedcrypto.dir/des.c.obj
+[24/99] Building C object library/CMakeFiles/mbedcrypto.dir/havege.c.obj
+[25/99] Building C object library/CMakeFiles/mbedcrypto.dir/entropy.c.obj
+[26/99] Building C object library/CMakeFiles/mbedcrypto.dir/hkdf.c.obj
+[27/99] Building C object library/CMakeFiles/mbedcrypto.dir/ecp_curves.c.obj
+[28/99] Building C object library/CMakeFiles/mbedcrypto.dir/gcm.c.obj
+[29/99] Building C object library/CMakeFiles/mbedcrypto.dir/error.c.obj
+[30/99] Building C object library/CMakeFiles/mbedcrypto.dir/md2.c.obj
+[31/99] Building C object library/CMakeFiles/mbedcrypto.dir/md4.c.obj
+[32/99] Building C object library/CMakeFiles/mbedcrypto.dir/ecp.c.obj
+[33/99] Building C object library/CMakeFiles/mbedcrypto.dir/hmac_drbg.c.obj
+[34/99] Building C object library/CMakeFiles/mbedcrypto.dir/memory_buffer_alloc.c.obj
+[35/99] Building C object library/CMakeFiles/mbedcrypto.dir/mps_reader.c.obj
+[36/99] Building C object library/CMakeFiles/mbedcrypto.dir/mps_trace.c.obj
+[37/99] Building C object library/CMakeFiles/mbedcrypto.dir/nist_kw.c.obj
+[38/99] Building C object library/CMakeFiles/mbedcrypto.dir/md.c.obj
+[39/99] Building C object library/CMakeFiles/mbedcrypto.dir/padlock.c.obj
+[40/99] Building C object library/CMakeFiles/mbedcrypto.dir/md5.c.obj
+[41/99] Building C object library/CMakeFiles/mbedcrypto.dir/pk.c.obj
+[42/99] Building C object library/CMakeFiles/mbedcrypto.dir/oid.c.obj
+[43/99] Building C object library/CMakeFiles/mbedcrypto.dir/pkcs12.c.obj
+[44/99] Building C object library/CMakeFiles/mbedcrypto.dir/pem.c.obj
+[45/99] Building C object library/CMakeFiles/mbedcrypto.dir/pk_wrap.c.obj
+[46/99] Building C object library/CMakeFiles/mbedcrypto.dir/pkcs5.c.obj
+[47/99] Building C object library/CMakeFiles/mbedcrypto.dir/pkparse.c.obj
+[48/99] Building C object library/CMakeFiles/mbedcrypto.dir/platform.c.obj
+[49/99] Building C object library/CMakeFiles/mbedcrypto.dir/pkwrite.c.obj
+[50/99] Building C object library/CMakeFiles/mbedcrypto.dir/platform_util.c.obj
+[51/99] Building C object library/CMakeFiles/mbedcrypto.dir/poly1305.c.obj
+[52/99] Building C object library/CMakeFiles/mbedcrypto.dir/psa_crypto_aead.c.obj
+[53/99] Building C object library/CMakeFiles/mbedcrypto.dir/psa_crypto_cipher.c.obj
+[54/99] Building C object library/CMakeFiles/mbedcrypto.dir/psa_crypto_client.c.obj
+[55/99] Building C object library/CMakeFiles/mbedcrypto.dir/psa_crypto_driver_wrappers.c.obj
+[56/99] Building C object library/CMakeFiles/mbedcrypto.dir/psa_crypto_hash.c.obj
+[57/99] Building C object library/CMakeFiles/mbedcrypto.dir/psa_crypto_ecp.c.obj
+[58/99] Building C object library/CMakeFiles/mbedcrypto.dir/psa_crypto_se.c.obj
+[59/99] Building C object library/CMakeFiles/mbedcrypto.dir/entropy_poll.c.obj
+[60/99] Building C object library/CMakeFiles/mbedcrypto.dir/psa_crypto_mac.c.obj
+[61/99] Building C object library/CMakeFiles/mbedcrypto.dir/psa_crypto_rsa.c.obj
+[62/99] Building C object library/CMakeFiles/mbedcrypto.dir/rsa_internal.c.obj
+[63/99] Building C object library/CMakeFiles/mbedcrypto.dir/psa_crypto_storage.c.obj
+[64/99] Building C object library/CMakeFiles/mbedcrypto.dir/psa_crypto_slot_management.c.obj
+[65/99] Building C object library/CMakeFiles/mbedcrypto.dir/psa_crypto.c.obj
+[66/99] Building C object library/CMakeFiles/mbedcrypto.dir/ripemd160.c.obj
+[67/99] Building C object library/CMakeFiles/mbedcrypto.dir/threading.c.obj
+[68/99] Building C object library/CMakeFiles/mbedcrypto.dir/version.c.obj
+[69/99] Building C object library/CMakeFiles/mbedcrypto.dir/rsa.c.obj
+[70/99] Building C object library/CMakeFiles/mbedcrypto.dir/sha1.c.obj
+[71/99] Building C object library/CMakeFiles/mbedcrypto.dir/version_features.c.obj
+[72/99] Building C object library/CMakeFiles/mbedcrypto.dir/sha256.c.obj
+[73/99] Building C object library/CMakeFiles/mbedcrypto.dir/sha512.c.obj
+[74/99] Building C object library/CMakeFiles/mbedx509.dir/pkcs11.c.obj
+[75/99] Building C object library/CMakeFiles/mbedx509.dir/certs.c.obj
+[76/99] Building C object library/CMakeFiles/mbedcrypto.dir/xtea.c.obj
+[77/99] Building C object library/CMakeFiles/mbedx509.dir/x509_create.c.obj
+[78/99] Building C object library/CMakeFiles/mbedx509.dir/x509.c.obj
+[79/99] Building C object library/CMakeFiles/mbedx509.dir/x509_csr.c.obj
+[80/99] Building C object library/CMakeFiles/mbedx509.dir/x509write_crt.c.obj
+[81/99] Building C object library/CMakeFiles/mbedx509.dir/x509write_csr.c.obj
+[82/99] Building C object library/CMakeFiles/mbedtls.dir/debug.c.obj
+[83/99] Building C object library/CMakeFiles/mbedtls.dir/ssl_cache.c.obj
+[84/99] Building C object library/CMakeFiles/mbedtls.dir/ssl_ciphersuites.c.obj
+[85/99] Building C object library/CMakeFiles/mbedcrypto.dir/psa_its_file.c.obj
+[86/99] Building C object library/CMakeFiles/mbedtls.dir/ssl_cookie.c.obj
+[87/99] Building C object library/CMakeFiles/mbedcrypto.dir/timing.c.obj
+In function 'mbedtls_timing_get_delay',
+    inlined from 'mbedtls_timing_self_test' at [user-dir]/Documents/ChatGPT/Iflink/gravity-phase-2a-2-https/firmware/esp32-s3-radar/.pio/lab-mbedtls/library/timing.c:427:13:
+[user-dir]/Documents/ChatGPT/Iflink/gravity-phase-2a-2-https/firmware/esp32-s3-radar/.pio/lab-mbedtls/library/timing.c:334:12: warning: 'ctx.fin_ms' may be used uninitialized [-Wmaybe-uninitialized]
+  334 |     if (ctx->fin_ms == 0) {
+      |         ~~~^~~~~~~~
+[user-dir]/Documents/ChatGPT/Iflink/gravity-phase-2a-2-https/firmware/esp32-s3-radar/.pio/lab-mbedtls/library/timing.c: In function 'mbedtls_timing_self_test':
+[user-dir]/Documents/ChatGPT/Iflink/gravity-phase-2a-2-https/firmware/esp32-s3-radar/.pio/lab-mbedtls/library/timing.c:402:34: note: 'ctx' declared here
+  402 |     mbedtls_timing_delay_context ctx;
+      |                                  ^~~
+In function 'mbedtls_timing_get_timer',
+    inlined from 'mbedtls_timing_get_timer' at [user-dir]/Documents/ChatGPT/Iflink/gravity-phase-2a-2-https/firmware/esp32-s3-radar/.pio/lab-mbedtls/library/timing.c:222:15,
+    inlined from 'mbedtls_timing_get_delay' at [user-dir]/Documents/ChatGPT/Iflink/gravity-phase-2a-2-https/firmware/esp32-s3-radar/.pio/lab-mbedtls/library/timing.c:338:18,
+    inlined from 'mbedtls_timing_self_test' at [user-dir]/Documents/ChatGPT/Iflink/gravity-phase-2a-2-https/firmware/esp32-s3-radar/.pio/lab-mbedtls/library/timing.c:427:13:
+[user-dir]/Documents/ChatGPT/Iflink/gravity-phase-2a-2-https/firmware/esp32-s3-radar/.pio/lab-mbedtls/library/timing.c:234:9: warning: 'ctx' may be used uninitialized [-Wmaybe-uninitialized]
+  234 |         memcpy(&t, val, sizeof(struct _hr_time));
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[user-dir]/Documents/ChatGPT/Iflink/gravity-phase-2a-2-https/firmware/esp32-s3-radar/.pio/lab-mbedtls/library/timing.c: In function 'mbedtls_timing_self_test':
+[user-dir]/Documents/ChatGPT/Iflink/gravity-phase-2a-2-https/firmware/esp32-s3-radar/.pio/lab-mbedtls/library/timing.c:402:34: note: 'ctx' declared here
+  402 |     mbedtls_timing_delay_context ctx;
+      |                                  ^~~
+In function 'mbedtls_timing_get_delay',
+    inlined from 'mbedtls_timing_self_test' at [user-dir]/Documents/ChatGPT/Iflink/gravity-phase-2a-2-https/firmware/esp32-s3-radar/.pio/lab-mbedtls/library/timing.c:427:13:
+[user-dir]/Documents/ChatGPT/Iflink/gravity-phase-2a-2-https/firmware/esp32-s3-radar/.pio/lab-mbedtls/library/timing.c:344:26: warning: 'ctx.int_ms' may be used uninitialized [-Wmaybe-uninitialized]
+  344 |     if (elapsed_ms >= ctx->int_ms) {
+      |                       ~~~^~~~~~~~
+[user-dir]/Documents/ChatGPT/Iflink/gravity-phase-2a-2-https/firmware/esp32-s3-radar/.pio/lab-mbedtls/library/timing.c: In function 'mbedtls_timing_self_test':
+[user-dir]/Documents/ChatGPT/Iflink/gravity-phase-2a-2-https/firmware/esp32-s3-radar/.pio/lab-mbedtls/library/timing.c:402:34: note: 'ctx' declared here
+  402 |     mbedtls_timing_delay_context ctx;
+      |                                  ^~~
+[88/99] Building C object library/CMakeFiles/mbedtls.dir/ssl_cli.c.obj
+[89/99] Building C object library/CMakeFiles/mbedtls.dir/ssl_ticket.c.obj
+[90/99] Building C object library/CMakeFiles/mbedx509.dir/x509_crl.c.obj
+[91/99] Building C object library/CMakeFiles/mbedtls.dir/ssl_tls13_keys.c.obj
+[92/99] Building C object library/CMakeFiles/mbedtls.dir/ssl_msg.c.obj
+[93/99] Building C object library/CMakeFiles/mbedtls.dir/ssl_srv.c.obj
+[94/99] Building C object library/CMakeFiles/mbedtls.dir/net_sockets.c.obj
+[95/99] Building C object library/CMakeFiles/mbedx509.dir/x509_crt.c.obj
+[96/99] Linking C static library library\libmbedcrypto.a
+[97/99] Linking C static library library\libmbedx509.a
+[98/99] Building C object library/CMakeFiles/mbedtls.dir/ssl_tls.c.obj
+[99/99] Linking C static library library\libmbedtls.a
+WORKSTATION HTTPS fixture delivery 403 HTML, 429, 502, 302, chunked, truncated, large, slow passed
+test_gateway_status_redirect_chunked_truncated_length_slow (__main__.HttpsLab.test_gateway_status_redirect_chunked_truncated_length_slow) ... ok
+test_https_health (__main__.HttpsLab.test_https_health) ... ok
+NATIVE mbedTLS 2.28.7 policy=ok handshake=0 verify_flags=0x00000000
+NATIVE mbedTLS 2.28.7 policy=ca handshake=-9984 verify_flags=0x00000008
+NATIVE mbedTLS 2.28.7 policy=name handshake=-9984 verify_flags=0x00000004
+NATIVE mbedTLS 2.28.7 policy=expired handshake=-9984 verify_flags=0x00000001
+NATIVE mbedTLS 2.28.7 policy=future handshake=-9984 verify_flags=0x00000200
+NATIVE mbedTLS 2.28.7 policy=stock handshake=0 verify_flags=0x00000000
+NATIVE mbedTLS 2.28.7 policy=unsynced handshake=-9984 verify_flags=0x00000100
+test_native_mbedtls_with_same_callback (__main__.HttpsLab.test_native_mbedtls_with_same_callback) ... ok
+test_real_paired_upload_clear_and_lost_response (__main__.HttpsLab.test_real_paired_upload_clear_and_lost_response) ... ok
+WORKSTATION HTTPS 401, committed lost reply, exact retry/TTL, CLEAR and radar removal passed
+WORKSTATION TLS untrusted rejected, OpenSSL verify_code=20
+WORKSTATION TLS wrong-host rejected, OpenSSL verify_code=62
+WORKSTATION TLS expired rejected, OpenSSL verify_code=10
+WORKSTATION TLS future rejected, OpenSSL verify_code=9
+test_wrong_ca_name_expired_future (__main__.HttpsLab.test_wrong_ca_name_expired_future) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 12.528s
+
+OK

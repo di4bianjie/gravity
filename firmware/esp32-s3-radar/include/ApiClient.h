@@ -1,20 +1,20 @@
 #pragma once
-#include <Arduino.h>
-#include <GravityCore.h>
-
-struct EventResult { int httpStatus = 0; gravity::Reply reply; };
+#include "ConfigStore.h"
+#include "HostProtocol.h"
 
 struct HealthResult {
     int httpStatus = 0;
+    gravity::http::Failure failure = gravity::http::Failure::None;
     bool healthy = false;
 };
 
 class ApiClient {
 public:
-    explicit ApiClient(const String& baseUrl) : baseUrl_(baseUrl) {}
-    HealthResult health(bool verbose = false);
-    EventResult postEvents(const std::string& payload, const String& deviceToken);
+    explicit ApiClient(const ConfigStore& config) : config_(config) {}
+    HealthResult health();
+    gravity::EventResult postEvents(const std::string& payload, gravity::UploadKind kind,
+                                    uint32_t generation, uint32_t capturedAt);
 private:
-    String baseUrl_;
+    const ConfigStore& config_;
 };
 

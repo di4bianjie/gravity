@@ -1,8 +1,10 @@
+import mimetypes
 import sqlite3
 import tempfile
 import unittest
 from contextlib import closing
 from pathlib import Path
+from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
@@ -84,13 +86,46 @@ class AccountTests(unittest.TestCase):
         self.assertEqual(self.client.get('/api/v1/me', headers=headers).status_code, 200)
         self.now += 1
         self.assertEqual(self.client.get('/api/v1/me', headers=headers).status_code, 401)
+        self.now += 1
+        self.assertEqual(self.client.get('/api/v1/me', headers=headers).status_code, 401)
 
     def test_logout_revokes_only_current_session(self):
-        first = self.headers(self.signup_login())
-        second = self.headers(self.client.post('/api/v1/auth/login', json=self.account).json()['access_token'])
+        first_token = self.signup_login()
+        login = self.client.post('/api/v1/auth/login', json=self.account)
+        self.assertEqual(login.status_code, 200)
+        second_token = login.json()['access_token']
+        self.assertNotEqual(first_token, second_token)
+        first, second = self.headers(first_token), self.headers(second_token)
+        self.assertEqual(self.client.get('/api/v1/me', headers=first).status_code, 200)
+        self.assertEqual(self.client.get('/api/v1/me', headers=second).status_code, 200)
+
+        first_digest, second_digest = digest(first_token), digest(second_token)
+        self.assertNotEqual(first_digest, second_digest)
+        with closing(sqlite3.connect(self.path)) as db:
+            self.assertCountEqual(db.execute('SELECT digest FROM logins').fetchall(),
+                                  [(first_digest,), (second_digest,)])
+
         self.assertEqual(self.client.post('/api/v1/auth/logout', headers=first).json(), {'ok': True})
         self.assertEqual(self.client.get('/api/v1/me', headers=first).status_code, 401)
         self.assertEqual(self.client.get('/api/v1/me', headers=second).status_code, 200)
+        with TestClient(create_app(self.path, clock=lambda: self.now)) as restarted:
+            self.assertEqual(restarted.get('/api/v1/me', headers=first).status_code, 401)
+            self.assertEqual(restarted.get('/api/v1/me', headers=second).status_code, 200)
+
+    def test_existing_session_keeps_its_stored_expiry(self):
+        token = self.signup_login()
+        uid = self.client.get('/api/v1/me', headers=self.headers(token)).json()['uid']
+        legacy_token = 'fixture-session.legacy-format'
+        expires_at = self.now + 7200
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute('INSERT INTO logins(digest,uid,until_s) VALUES(?,?,?)',
+                       (digest(legacy_token), uid, expires_at))
+
+        with TestClient(create_app(self.path, clock=lambda: self.now)) as restarted:
+            self.now = expires_at - 1
+            self.assertEqual(restarted.get('/api/v1/me', params={'token': legacy_token}).status_code, 200)
+            self.now = expires_at
+            self.assertEqual(restarted.get('/api/v1/me', params={'token': legacy_token}).status_code, 401)
 
     def test_two_users_receive_their_own_identity(self):
         first = self.signup_login()
@@ -146,6 +181,28 @@ class AccountTests(unittest.TestCase):
             response = self.client.get('/account-demo/' + asset)
             self.assertEqual(response.status_code, 200)
             self.assertIn('javascript', response.headers['content-type'])
+
+    def test_static_asset_types_with_incorrect_js_mapping(self):
+        root = Path(self.folder.name)
+        frontend = root / 'frontend'
+        frontend.mkdir()
+        assets = {
+            'index.html': ('text/html', b'<!doctype html>'),
+            'main.js': ('text/javascript', b'console.log(1)'),
+            'main.css': ('text/css', b'body {}'),
+            'image.png': ('image/png', b'\x89PNG\r\n\x1a\n'),
+        }
+        for filename, (_, content) in assets.items():
+            (frontend / filename).write_bytes(content)
+
+        with patch('app.ROOT', root), patch.dict(mimetypes.types_map, {'.js': 'text/plain'}):
+            with TestClient(create_app(self.path, clock=lambda: self.now)) as client:
+                for filename, (media_type, content) in assets.items():
+                    with self.subTest(filename=filename):
+                        response = client.get(f'/account-demo/{filename}')
+                        self.assertEqual(response.status_code, 200)
+                        self.assertEqual(response.headers['content-type'].split(';', 1)[0], media_type)
+                        self.assertEqual(response.content, content)
 
 
 if __name__ == '__main__':

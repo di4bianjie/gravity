@@ -1,6 +1,7 @@
 """Gravity account integration backend; retains the original device API."""
 import json
 import math
+import mimetypes
 import os
 import sqlite3
 import time
@@ -305,6 +306,8 @@ def create_app(path=None, clock=time.time, allowed_origins=None, *, radar_demo=N
     application.include_router(build_admin_router(path, clock))
     application.include_router(build_community_router(path, clock, user_token))
     application.include_router(build_matching_router(path, clock, user_token, device_token, match_threshold, matching_version))
+    # Windows registry entries can map .js to text/plain.
+    mimetypes.add_type("text/javascript", ".js")
     application.mount("/account-demo", StaticFiles(directory=ROOT / "frontend", html=True), name="account-demo")
     return application
 

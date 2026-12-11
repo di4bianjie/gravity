@@ -29,3 +29,5 @@
 | 2A-3.1/evidence/results.log | [phase2a31-results.log](evidence/phase2a31-results.log) | 8130d3d54e84501d960a618aaf9e424fc376755df87305eda594a026a90e2748 |
 | 2A-3.1/evidence/proxy.log | [phase2a31-proxy.log](evidence/phase2a31-proxy.log) | 8aea15981744b7b35f72144e0e97a109ce143e045ba95ad22381ca2f3625d36d |
 | 2A-3.1/evidence/request-trace.log | [phase2a31-request-trace.log](evidence/phase2a31-request-trace.log) | f0088e07e3fbe06ed9f523ebcd5d286f46c63ead48a60bc47fef8ceb7906dd59 |
+
+另见 [本轮归集软件验证](CONSOLIDATION_VERIFICATION.md)。

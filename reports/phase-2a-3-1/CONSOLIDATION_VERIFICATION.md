@@ -4,7 +4,7 @@
 
 | 检查 | 本轮结果 |
 | --- | --- |
-| PlatformIO 设备构建 | `gravity_host`、`gravity_beacon`、`gravity_host_phase3` 三个环境通过。 |
+| PlatformIO 设备构建 | `gravity_host`、`gravity_beacon`、`gravity_host_phase3` 三个设备环境通过。兼容环境 `esp32-s3-devkitc-1` 与 `gravity_wifi_only` 也通过。 |
 | 固件离线 | 核心 49、BLE v1 45、BLE v2 撤销 21、GPIO 52、WS2812 60 条断言通过。Host HTTPS 的解析、持久化和回执断言通过。 |
 | Phase 2A 后端专项 | 32/32（设备 23，迁移 9）。包含两份 Sprint 5 SQLite 副本、正式 008、故障回滚及写锁重试。 |
 | 回环 HTTPS | 5/5。使用新建隔离 CA、FastAPI 和 SQLite，验证连接、证书拒绝、入库后断连、原样重试与 CLEAR。 |

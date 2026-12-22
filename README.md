@@ -1,5 +1,9 @@
 # Gravity · 学术引力
 
+<p align="center">
+  <img src="docs/readme/logo.jpg" alt="Gravity 学术引力 · 虚拟实验室" width="360" />
+</p>
+
 Gravity 是我们为东南大学在校生开发的学术交流平台。同学们可以在这里分享自己的研究与思考，也能借助「学术雷达」结识身边志同道合的人。
 
 ## 开发初衷
